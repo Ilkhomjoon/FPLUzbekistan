@@ -23,4 +23,7 @@ for i in 1 2 3; do
 done
 
 echo "Ogohlantirish: holatni push qilib bo'lmadi."
+# GitHub sahifasida qizil yozuv — holat saqlanmasa keyingi run postni
+# takrorlashi mumkin, buni jimgina o'tkazib yubormaslik kerak.
+echo "::error::Holat saqlanmadi (${MSG}) — keyingi run postni takrorlashi mumkin"
 exit 0

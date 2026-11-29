@@ -46,7 +46,12 @@ jobs:
     # keyingi cron ishni davom ettiradi (xabar id'si data/live_message.json da).
     timeout-minutes: 330
     steps:
+      # Navbatda turgan run eski commit'ni emas, main'ning ENG SO'NGGI
+      # holatini olsin. Aks holda oldingi run yozgan holat ko'rinmaydi va
+      # post ikkinchi marta chiqadi (21-noyabr, GW11 statistikasi).
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
         with:
