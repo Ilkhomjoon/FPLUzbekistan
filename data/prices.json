@@ -312,7 +312,7 @@
       "team": "CHE"
     },
     "155": {
-      "cost": 69,
+      "cost": 68,
       "name": "Enzo",
       "team": "MCI"
     },
@@ -482,7 +482,7 @@
       "team": "COV"
     },
     "186": {
-      "cost": 53,
+      "cost": 52,
       "name": "Mason-Clark",
       "team": "COV"
     },
@@ -722,7 +722,7 @@
       "team": "EVE"
     },
     "229": {
-      "cost": 62,
+      "cost": 61,
       "name": "Tarkowski",
       "team": "EVE"
     },
@@ -1267,7 +1267,7 @@
       "team": "LEE"
     },
     "327": {
-      "cost": 50,
+      "cost": 49,
       "name": "Bijol",
       "team": "LEE"
     },
@@ -1492,7 +1492,7 @@
       "team": "LIV"
     },
     "368": {
-      "cost": 67,
+      "cost": 68,
       "name": "Szoboszlai",
       "team": "LIV"
     },
@@ -1742,7 +1742,7 @@
       "team": "MCI"
     },
     "412": {
-      "cost": 48,
+      "cost": 47,
       "name": "Lammens",
       "team": "MUN"
     },
@@ -2077,7 +2077,7 @@
       "team": "NFO"
     },
     "473": {
-      "cost": 42,
+      "cost": 41,
       "name": "Aina",
       "team": "NFO"
     },
@@ -3372,5 +3372,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-11-28T01:00:00+00:00"
+  "taken_at": "2026-11-29T01:00:00+00:00"
 }
