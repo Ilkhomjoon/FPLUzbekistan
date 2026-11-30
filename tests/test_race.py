@@ -245,6 +245,50 @@ class TimingTest(unittest.TestCase):
         self.assertIsNone(race.post_moment({"status": []}))
 
 
+class MidweekTest(unittest.TestCase):
+    """Keyingi deadline odatiy vaqtdan oldin kelsa — post oldinga suriladi."""
+
+    def moment(self, last_match_day: str, deadline: str):
+        status = {"status": [{"date": last_match_day}]}
+        got = race.post_moment(status, _utc(deadline))
+        return got.astimezone(ZoneInfo(config.LOCAL_TZ)) if got else None
+
+    def test_gw12_moves_to_the_deadline_day(self):
+        # 30-noyabr: GW12 yakshanba tugadi, ochkolar dushanba 14:00 da yakuniy,
+        # odatiy vaqt chorshanba 20:00 — GW13 deadline'i esa seshanba 23:30
+        got = self.moment("2026-11-29", "2026-12-01T18:30:00Z")
+        self.assertEqual(got.strftime("%Y-%m-%d %H:%M"), "2026-12-01 17:00")
+
+    def test_a_far_deadline_changes_nothing(self):
+        got = self.moment("2026-11-08", "2026-11-14T11:00:00Z")
+        self.assertEqual(got.strftime("%Y-%m-%d %H:%M"), "2026-11-11 20:00")
+
+    def test_an_early_saturday_deadline_pulls_back_a_day(self):
+        # payshanba tugagan tur, juma 14:00 yakuniy, shanba 16:00 deadline:
+        # shanba 17:00 kech -> juma 17:00
+        got = self.moment("2026-12-03", "2026-12-05T11:00:00Z")
+        self.assertEqual(got.strftime("%Y-%m-%d %H:%M"), "2026-12-04 17:00")
+
+    def test_no_room_before_the_deadline(self):
+        # juma 14:00 yakuniy, juma 16:30 deadline — bo'sh 17:00 yo'q
+        self.assertIsNone(self.moment("2026-12-03", "2026-12-04T11:30:00Z"))
+
+    def test_next_deadline_is_read_from_the_following_round(self):
+        bootstrap = {"events": [{"id": 12, "deadline_time": "2026-11-27T18:30:00Z"},
+                                {"id": 13, "deadline_time": "2026-12-01T18:30:00Z"}]}
+        with patch.object(race.fpl_api, "get_bootstrap", return_value=bootstrap):
+            self.assertEqual(race.next_deadline(12), _utc("2026-12-01T18:30:00Z"))
+            self.assertIsNone(race.next_deadline(13))   # mavsum oxiri
+
+    def test_a_failed_request_falls_back_to_the_normal_time(self):
+        with patch.object(race.fpl_api, "get_bootstrap", side_effect=RuntimeError("x")):
+            self.assertIsNone(race.next_deadline(12))
+
+
+def _utc(text: str) -> datetime:
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 class RenderTest(unittest.TestCase):
     def test_chart_file_is_written(self):
         managers = _six()
@@ -317,9 +361,10 @@ class RunTest(unittest.TestCase):
         self.status = {"status": [{"date": "2026-11-08"}]}
         self.moment = race.post_moment(self.status)
 
-    def _run(self, now=None, **kwargs):
+    def _run(self, now=None, deadline=None, **kwargs):
         managers = _six()
         with patch.object(race.fpl_api, "get_event_status", return_value=self.status), \
+             patch.object(race, "next_deadline", return_value=deadline), \
              patch.object(race.fpl_api, "status_verdict", return_value=(10, True, "tayyor")), \
              patch.object(race, "league_top", return_value=("FPLUzbekistan", managers)), \
              patch.object(race, "load_histories"), \
@@ -346,6 +391,20 @@ class RunTest(unittest.TestCase):
 
     def test_alerts_when_the_cron_is_hours_early_on_the_day(self):
         _, photo, alert = self._run(now=self.moment - timedelta(hours=9))
+        photo.assert_not_called()
+        alert.assert_called_once()
+
+    def test_a_midweek_round_posts_before_the_deadline(self):
+        self.status = {"status": [{"date": "2026-11-29"}]}
+        deadline = _utc("2026-12-01T18:30:00Z")
+        early = race.post_moment(self.status, deadline)
+        _, photo, alert = self._run(now=early - timedelta(minutes=10), deadline=deadline)
+        photo.assert_called_once()
+        alert.assert_not_called()
+
+    def test_no_room_alerts_the_admin(self):
+        self.status = {"status": [{"date": "2026-12-03"}]}
+        _, photo, alert = self._run(deadline=_utc("2026-12-04T11:30:00Z"))
         photo.assert_not_called()
         alert.assert_called_once()
 

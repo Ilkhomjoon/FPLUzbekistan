@@ -291,6 +291,11 @@ RACE_NATIONAL_LEAGUE = _int("RACE_NATIONAL_LEAGUE", 0)
 # tur sharhi, differentiallar va harakat charti bilan to'qnashmasligi uchun.
 RACE_LEAD = _int("RACE_LEAD", 48)
 RACE_POST_AT = os.getenv("RACE_POST_AT", "20:00")
+# O'rta hafta turi: odatiy vaqt keyingi deadline'dan keyin tushsa, post
+# deadline'dan kamida shuncha daqiqa oldingi oxirgi RACE_EARLY_AT ga suriladi.
+# 17:00 — harakat charti (19:40) va taqqoslash (20:30) dan oldin.
+RACE_EARLY_AT = os.getenv("RACE_EARLY_AT", "17:00")
+RACE_DEADLINE_GAP = _int("RACE_DEADLINE_GAP", 180)
 RACE_GRACE = _int("RACE_GRACE", 150)          # shuncha kechiksa ham mayli
 RACE_ALERT_WITHIN = _int("RACE_ALERT_WITHIN", 720)  # ogohlantirish oynasi
 RACE_MAX_MINUTES = _int("RACE_MAX_MINUTES", 300)    # jarayon maksimal ish vaqti

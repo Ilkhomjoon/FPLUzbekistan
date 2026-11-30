@@ -23,6 +23,13 @@ Ochkolar rasman yakunlangandan RACE_LEAD soat o'tgach, birinchi
 RACE_POST_AT da chiqadi. Odatiy haftada bu — tur yopilganidan ikki kun
 keyin, ya'ni tur sharhi (shu kuni), differentiallar (shu kuni kechqurun)
 va harakat charti (ertasi kuni) bilan to'qnashmaydi.
+
+O'rta hafta turlarida keyingi deadline bu vaqtdan oldin keladi — 30-noyabrda
+GW12 ochkolari dushanba yakunlandi, poyga chorshanba 20:00 ga tushdi,
+GW13 deadline'i esa seshanba 23:30 edi. Chorshanbaga kelib bot "tur hali
+tugamagan" deb ko'radi va chart umuman chiqmay qolardi. Shunday paytda post
+deadline'dan kamida RACE_DEADLINE_GAP daqiqa oldingi OXIRGI RACE_EARLY_AT ga
+suriladi (odatda deadline kuni 17:00) — kechki postlardan oldin.
 """
 from __future__ import annotations
 
@@ -245,20 +252,57 @@ def caption(managers: list[Manager], events: list[int]) -> str:
 
 # ---------------- vaqt ----------------
 
-def post_moment(status: dict) -> datetime | None:
-    """Ochkolar yakunlangandan RACE_LEAD soat o'tgach — birinchi RACE_POST_AT."""
+def _local_at(moment: datetime, hhmm: str) -> datetime:
+    """`moment` kunining mahalliy HH:MM vaqti."""
+    ref = moment.astimezone(ZoneInfo(config.LOCAL_TZ))
+    hour, _, minute = hhmm.partition(":")
+    return ref.replace(hour=int(hour), minute=int(minute or 0),
+                       second=0, microsecond=0)
+
+
+def next_deadline(gw: int) -> datetime | None:
+    """Keyingi tur deadline'i — poyga undan oldin chiqishi kerak."""
+    try:
+        bootstrap = fpl_api.get_bootstrap()
+    except Exception as exc:
+        log.warning("Keyingi tur deadline'i aniqlanmadi: %s", exc)
+        return None
+    nxt = next((e for e in bootstrap.get("events", []) if e.get("id") == gw + 1), None)
+    if not nxt or not nxt.get("deadline_time"):
+        return None          # mavsum oxiri — shoshilish shart emas
+    return datetime.fromisoformat(nxt["deadline_time"].replace("Z", "+00:00"))
+
+
+def post_moment(status: dict, deadline: datetime | None = None) -> datetime | None:
+    """Ochkolar yakunlangandan RACE_LEAD soat o'tgach — birinchi RACE_POST_AT.
+
+    Agar bu vaqt keyingi deadline'ga sig'masa (o'rta hafta turi), post
+    deadline'dan kamida RACE_DEADLINE_GAP daqiqa oldingi oxirgi
+    RACE_EARLY_AT ga suriladi. Bunday vaqt ochkolar yakunlanishidan oldin
+    tushib qolsa — None: bu tur uchun chart chiqmaydi.
+    """
     final_at = fpl_api.points_final_at(status)
     if final_at is None:
         return None
     ready = final_at + timedelta(hours=config.RACE_LEAD)
-    tz = ZoneInfo(config.LOCAL_TZ)
-    ref = ready.astimezone(tz)
-    hour, _, minute = config.RACE_POST_AT.partition(":")
-    target = ref.replace(hour=int(hour), minute=int(minute or 0),
-                         second=0, microsecond=0)
-    if target < ref:
+    target = _local_at(ready, config.RACE_POST_AT)
+    if target < ready:
         target += timedelta(days=1)
-    return target.astimezone(timezone.utc)
+    normal = target.astimezone(timezone.utc)
+
+    if deadline is None:
+        return normal
+    cutoff = deadline - timedelta(minutes=config.RACE_DEADLINE_GAP)
+    if normal <= cutoff:
+        return normal
+
+    # Odatiy vaqt keyingi tur boshlangandan keyinga tushdi — oldinga suramiz
+    early = _local_at(cutoff, config.RACE_EARLY_AT)
+    if early > cutoff:
+        early -= timedelta(days=1)
+    if early < final_at:
+        return None
+    return early.astimezone(timezone.utc)
 
 
 def local_hhmm(moment: datetime) -> str:
@@ -290,9 +334,19 @@ def run(force: bool = False, keep: bool = False) -> int:
         return 0
 
     if not force:
-        moment = post_moment(status)
-        if moment is None:
+        if fpl_api.points_final_at(status) is None:
             log.warning("Turning tugash sanasi aniqlanmadi — chart chiqmadi.")
+            return 0
+        deadline = next_deadline(gw)
+        moment = post_moment(status, deadline)
+        if moment is None:
+            log.warning("GW%d: keyingi deadline (%s) juda yaqin — poyga uchun "
+                        "vaqt qolmadi.", gw, local_hhmm(deadline) if deadline else "?")
+            telegram.notify_admin(
+                f"⚠️ <b>Poyga charti</b>\nGW{gw} ochkolari yakunlanishi bilan keyingi "
+                "deadline orasida post uchun bo'sh vaqt topilmadi — chart chiqmaydi.\n"
+                "Kerak bo'lsa race.yml ni <code>force</code> bilan qo'lda ishga tushir."
+            )
             return 0
         now = waiter.now_utc()
         drift = (moment - now).total_seconds() / 60

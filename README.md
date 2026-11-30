@@ -213,7 +213,7 @@ Har bir workflow shu tamoyilda ishlaydi:
 | Differentiallar | 15:09 | `DIFF_POST_AT` gacha ushlab turadi | **20:00** |
 | Solishtirish charti | 17:40 | deadline'ni ko'rib, post daqiqasini o'zi hisoblaydi | **20:30** (deadline'dan ≥3 soat oldin) |
 | Harakat charti | 19:30 | `MOVERS_POST_AT` gacha ushlab turadi | **19:40** (tur yopilgandan keyingi kun) |
-| O'zbekiston poygasi | 19:50 | ochkolar yakunlanganini kutadi | **20:00** (tur yopilgandan ikki kun keyin) |
+| O'zbekiston poygasi | 16:50 | ochkolar yakunlanganini kutadi | **20:00** (tur yopilgandan ikki kun keyin); o'rta hafta turida — deadline kuni **17:00** |
 | Tur sharhi | 11:30 | FPL tasdig'ini kuzatadi | **~13:05** (qishda ~14:05) |
 
 **O'yin holati orqaga ketmaydi.** FPL API CDN orqali beriladi va ba'zan eski nusxani qaytaradi — shu sabab tugagan o'yin "hali boshlanmagan" bo'lib qolgan, sarlavha esa `YAKUNLANDI` dan `KUTILMOQDA` ga qaytgan edi. Endi har yangilanishda `merge_fixtures()` eski va yangi nusxani solishtirib, **ilgarilaganini** oladi: boshlangan o'yin qaytib boshlanmagan bo'lmaydi, hisob va statistika kamaymaydi. Yakuniy yangilanish ham tugamagan ko'rinishdagi nusxa kelsa xabarni tegmay qo'yadi.
