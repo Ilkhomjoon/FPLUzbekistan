@@ -217,7 +217,7 @@
       "team": "BHA"
     },
     "138": {
-      "cost": 57,
+      "cost": 56,
       "name": "Kostoulas",
       "team": "BHA"
     },
@@ -297,7 +297,7 @@
       "team": "CHE"
     },
     "152": {
-      "cost": 53,
+      "cost": 52,
       "name": "Palestra",
       "team": "CHE"
     },
@@ -1087,7 +1087,7 @@
       "team": "HUL"
     },
     "295": {
-      "cost": 55,
+      "cost": 56,
       "name": "McBurnie",
       "team": "HUL"
     },
@@ -1132,12 +1132,12 @@
       "team": "IPS"
     },
     "302": {
-      "cost": 40,
+      "cost": 39,
       "name": "Button",
       "team": "IPS"
     },
     "303": {
-      "cost": 39,
+      "cost": 38,
       "name": "Kipré",
       "team": "IPS"
     },
@@ -1462,7 +1462,7 @@
       "team": "LIV"
     },
     "362": {
-      "cost": 51,
+      "cost": 52,
       "name": "Jacquet",
       "team": "LIV"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 76,
+      "cost": 77,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -1552,7 +1552,7 @@
       "team": "LIV"
     },
     "379": {
-      "cost": 94,
+      "cost": 95,
       "name": "Isak",
       "team": "LIV"
     },
@@ -1672,7 +1672,7 @@
       "team": "ARS"
     },
     "40": {
-      "cost": 83,
+      "cost": 82,
       "name": "Rogers",
       "team": "CHE"
     },
@@ -1967,7 +1967,7 @@
       "team": "ARS"
     },
     "453": {
-      "cost": 60,
+      "cost": 61,
       "name": "Barnes",
       "team": "NEW"
     },
@@ -3202,7 +3202,7 @@
       "team": "SUN"
     },
     "68": {
-      "cost": 68,
+      "cost": 69,
       "name": "Tavernier",
       "team": "BOU"
     },
@@ -3267,7 +3267,7 @@
       "team": "BOU"
     },
     "8": {
-      "cost": 59,
+      "cost": 58,
       "name": "Calafiori",
       "team": "ARS"
     },
@@ -3377,5 +3377,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-11-30T01:00:00+00:00"
+  "taken_at": "2026-12-01T01:00:00+00:00"
 }
