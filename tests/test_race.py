@@ -313,6 +313,55 @@ class RenderTest(unittest.TestCase):
                                   gws=[], runners=[])
 
 
+class LayoutTest(unittest.TestCase):
+    """Yozuvlar bir-biriga tegmasin — GitHub Actions'dagi shrift bilan.
+
+    1-dekabrdagi GW12 postida "GW1GW2GW3..." bir-biriga yopishib ketgan,
+    jadvalda esa "Oxirgi turOverall o'rni" bitta so'zdek o'qilardi.
+    """
+
+    def _draw(self, rounds: int):
+        import matplotlib
+        import matplotlib.pyplot as plt
+        gws = list(range(1, rounds + 1))
+        runners = [charts.Runner(f"Menejer {i}", [i] * rounds,
+                                 ("820", "58", "14 491", "-6", "-24", "-96"), f"Jamoa {i}")
+                   for i in range(1, 7)]
+        with matplotlib.rc_context({"font.family": ["DejaVu Sans"]}):
+            fig = plt.figure(figsize=charts.RACE_FIG, dpi=150)
+            self.addCleanup(plt.close, fig)
+            charts._race_panel(fig, gws, runners, charts.PALETTE)
+            charts._race_table(fig, runners, charts.PALETTE)
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+            ticks = [(t.get_text(), t.get_window_extent(renderer))
+                     for t in fig.axes[0].get_xticklabels() if t.get_text()]
+            heads = {h for _, _, h in charts.RACE_COLS if h}
+            boxes = [(t.get_text(), t.get_window_extent(renderer))
+                     for t in fig.texts if t.get_text() in heads]
+        return ticks, boxes
+
+    def _assert_apart(self, items):
+        for i, (name_a, a) in enumerate(items):
+            for name_b, b in items[i + 1:]:
+                self.assertFalse(a.overlaps(b), f"{name_a!r} va {name_b!r} ustma-ust")
+
+    def test_round_labels_fit_at_gw12(self):
+        ticks, _ = self._draw(12)
+        self.assertEqual(len(ticks), 12)            # hammasi ko'rinadi
+        self._assert_apart(ticks)
+
+    def test_round_labels_thin_out_by_the_season_end(self):
+        ticks, _ = self._draw(38)
+        self.assertEqual(ticks[-1][0], "38")        # oxirgi tur doim bor
+        self._assert_apart(ticks)
+
+    def test_table_headers_do_not_touch(self):
+        _, boxes = self._draw(12)
+        self.assertEqual(len(boxes), 6)
+        self._assert_apart(boxes)
+
+
 class PlainTextTest(unittest.TestCase):
     """Emoji matplotlib shriftida yo'q — rasmda bo'sh kvadrat bo'lib chiqadi."""
 

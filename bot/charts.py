@@ -66,14 +66,21 @@ RACE_FIG = (7.6, 10.0)
 RACE_AX = (0.105, 0.480, 0.56, 0.330)
 RACE_TABLE_TOP = 0.368
 RACE_TABLE_STEP = 0.033
+# Uzun sarlavhalar ikki qatorga bo'linadi: bir qatorda "Oxirgi tur" va
+# "Overall o'rni" bir-biriga yopishib qolardi (1-dekabr, GW12 posti).
 RACE_COLS = ((0.065, "left", ""), (0.330, "center", "Jami"),
-             (0.440, "center", "Oxirgi tur"), (0.575, "center", "Overall o'rni"),
-             (0.700, "center", "Liga"), (0.815, "center", "O'zbekiston"),
+             (0.440, "center", "Oxirgi\ntur"), (0.575, "center", "Overall\no'rni"),
+             (0.690, "center", "Liga"), (0.800, "center", "O'zbekiston"),
              (0.935, "center", "Overall"))
+RACE_HEAD_SIZE = 11
 # Oxirgi uchta ustun — uchta turli yetakchidan orqada qolgan ochko. Sarlavhalarni
 # "Ligadan / O'zbekistondan / Overalldan" deb yozsak jadval sig'maydi, shuning
 # uchun ularning ustiga bitta umumiy izoh qo'yiladi.
-RACE_GROUP = (0.818, "yetakchidan orqada", 0.682, 0.975)
+RACE_GROUP = (0.812, "yetakchidan orqada", 0.650, 0.980)
+# Tur yorliqlari: raqamlar orasida kamida shuncha (yorliq kengligiga
+# nisbatan) bo'sh joy qolsin; sig'masa har k-tur ko'rsatiladi.
+RACE_TICK_SIZE = 11
+RACE_TICK_GAP = 0.8
 # Ligaga qo'shilish kodi — jadval bilan logotip orasida.
 RACE_CODE_LABEL_Y = 0.138
 RACE_CODE_Y = 0.107
@@ -414,12 +421,16 @@ def _race_panel(fig, gws: list[int], runners: list[Runner], c: dict) -> None:
                        color=c["ink2"], fontsize=12)
     ax.tick_params(axis="y", length=0, pad=8)
 
-    # turlar ko'payganda yorliqlar bir-biriga tiqilib qolmasin
-    step = 1 if len(gws) <= 12 else (2 if len(gws) <= 24 else 4)
-    ticks = [g for i, g in enumerate(gws) if i % step == 0 or g == gws[-1]]
+    # Yorliqda faqat raqam, "GW" esa bir marta — o'rin raqamlari ustunining
+    # tagida. Har birida "GW12" yozilsa, 12-turdayoq bir-biriga yopishardi.
+    ticks = _gw_ticks(ax, gws)
     ax.set_xticks(ticks)
-    ax.set_xticklabels([f"GW{g}" for g in ticks], color=c["ink2"], fontsize=11)
+    ax.set_xticklabels([str(g) for g in ticks], color=c["ink2"],
+                       fontsize=RACE_TICK_SIZE)
     ax.tick_params(axis="x", length=0, pad=6)
+    ax.annotate("GW", xy=(0, 0), xycoords="axes fraction", xytext=(-8, -6),
+                textcoords="offset points", ha="right", va="top",
+                color=c["ink2"], fontsize=RACE_TICK_SIZE, fontweight="bold")
 
     for runner, colour in zip(runners, SERIES):
         ax.plot(gws, runner.ranks, color=colour, linewidth=2.5, zorder=3)
@@ -432,6 +443,26 @@ def _race_panel(fig, gws: list[int], runners: list[Runner], c: dict) -> None:
                     annotation_clip=False)
 
 
+def _gw_ticks(ax, gws: list[int]) -> list[int]:
+    """Bir-biriga tegmaydigan tur yorliqlari; oxirgi tur doim ko'rinadi.
+
+    Yorliq kengligi va turlar orasidagi masofa piksellarda o'lchanadi —
+    taxminiy "12 tadan ko'p bo'lsa" qoidasi emas. Mavsum oxirida (38 tur)
+    o'zi har 2-3 turni ko'rsatishga o'tadi.
+    """
+    if len(gws) < 2:
+        return list(gws)
+    fig = ax.figure
+    renderer = fig.canvas.get_renderer()
+    probe = ax.text(0, 0, str(max(gws)), fontsize=RACE_TICK_SIZE)
+    width = probe.get_window_extent(renderer).width
+    probe.remove()
+    lo, hi = ax.get_xlim()
+    per_gw = ax.get_window_extent(renderer).width / (hi - lo)
+    step = max(1, math.ceil(width * (1 + RACE_TICK_GAP) / per_gw))
+    return gws[::-1][::step][::-1]
+
+
 def _race_table(fig, runners: list[Runner], c: dict) -> None:
     y = RACE_TABLE_TOP
     group_x, group_text, left, right = RACE_GROUP
@@ -441,8 +472,10 @@ def _race_table(fig, runners: list[Runner], c: dict) -> None:
                           color=c["grid"], linewidth=1))
     for x, align, head in RACE_COLS:
         if head:
-            fig.text(x, y, head, ha=align, color=c["ink2"], fontsize=12,
-                     fontweight="bold")
+            # pastki chetidan tekislanadi — ikki qatorlilar tepaga o'sadi
+            fig.text(x, y - 0.004, head, ha=align, va="bottom", color=c["ink2"],
+                     fontsize=RACE_HEAD_SIZE, fontweight="bold", linespacing=1.1,
+                     multialignment="center")
     fig.add_artist(Line2D([0.03, 0.97], [y - 0.013, y - 0.013],
                           color=c["grid"], linewidth=1))
 
