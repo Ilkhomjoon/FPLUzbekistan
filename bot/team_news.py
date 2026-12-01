@@ -42,6 +42,14 @@ kimga foyda bermaydi, faqat bezovta qiladi. Shuning uchun deadline'dan
 turning ochkolari yakunlanishigacha (oxirgi o'yindan keyingi kun) post
 chiqmaydi. O'sha davrdagi o'zgarishlar yo'qolmaydi: taqqoslash nuqtasi
 joyida turadi va tur yopilgach hammasi birdan chiqadi.
+
+Faqat bitta istisno: tur davomida tuzalib, o'sha turda maydonga ham tushgan
+futbolchi. 30-noyabrda GW12 yopilgach Raya, B.Fernandes va Hall "tayyor
+(ilgari: shubhali)" bo'lib chiqdi — vaholanki uchalasi ham turda o'ynagan,
+buni hamma ko'rgan. Bu eskirgan xabar. Shuning uchun tur yopilgandan keyingi
+birinchi tekshiruvda bunday futbolchilar jimgina taqqoslash nuqtasiga
+yoziladi (`settle_after_round`). Tuzalgan, lekin o'ynamagan futbolchi esa
+odatdagidek chiqadi — bu haqiqiy yangilik.
 """
 from __future__ import annotations
 
@@ -205,6 +213,69 @@ def changes(baseline: dict[str, dict], bootstrap: dict) -> list[Change]:
     return rows_for(loud, baseline, bootstrap)
 
 
+def _fit(state: dict) -> bool:
+    """To'liq tayyor: holat "a" va o'ynash ehtimoli cheklanmagan."""
+    return state.get("status") == "a" and state.get("chance") in (None, 100)
+
+
+def finished_round(bootstrap: dict, now: datetime | None = None) -> int | None:
+    """Deadline'i o'tgan joriy tur raqami (ketyaptimi-yo'qmi — `run` hal qiladi)."""
+    current = next((e for e in bootstrap.get("events", []) if e.get("is_current")), None)
+    if not current or not current.get("deadline_time"):
+        return None
+    deadline = datetime.fromisoformat(current["deadline_time"].replace("Z", "+00:00"))
+    if (now or waiter.now_utc()) < deadline:
+        return None
+    return current.get("id")
+
+
+def minutes_played(gw: int) -> dict[str, int]:
+    """element_id (matn) -> turda o'ynagan daqiqalari."""
+    live = fpl_api.get_live(gw)
+    return {str(e["id"]): int((e.get("stats") or {}).get("minutes") or 0)
+            for e in live.get("elements", [])}
+
+
+def settle_after_round(state: dict, bootstrap: dict,
+                       minutes_of=minutes_played) -> dict | None:
+    """Tur yopilgach: turda o'ynagan va tuzalgan futbolchilarni jim yozib qo'yadi.
+
+    Har tur uchun bir marta ishlaydi (`settled_event`). Shundan keyin
+    odatiy qoidalar qaytadi: tur tugagach yangi jarohat olib, keyin
+    tuzalgan futbolchi yana xabar qilinadi.
+
+    Daqiqalarni olib bo'lmasa None qaytaradi — bu safar post chiqarmaymiz,
+    aks holda o'sha eskirgan xabarlar baribir ketib qolardi. Keyingi cron
+    qayta urinadi.
+    """
+    gw = finished_round(bootstrap)
+    if not gw or state.get("settled_event") == gw:
+        return state
+    baseline = state.get("players") or {}
+    if not baseline:
+        return state            # birinchi ishga tushirish — check_once yozib oladi
+    try:
+        minutes = minutes_of(gw)
+    except Exception as exc:
+        log.warning("GW%d daqiqalari olinmadi — bu safar tekshiruv o'tkazib "
+                    "yuboriladi: %s", gw, exc)
+        return None
+
+    current = snapshot(bootstrap)
+    absorbed = {key: now_state for key, now_state in current.items()
+                if _fit(now_state) and key in baseline
+                and not _fit(baseline[key]) and minutes.get(key, 0) > 0}
+    players = dict(baseline)
+    players.update(absorbed)
+    pending = {k: v for k, v in (state.get("pending") or {}).items()
+               if k not in absorbed}
+    if absorbed:
+        names = {str(p["id"]): p.get("web_name") for p in bootstrap.get("elements", [])}
+        log.info("GW%d da o'ynagan va tuzalganlar jim yozildi: %s", gw,
+                 ", ".join(names.get(k) or k for k in absorbed))
+    return {**state, "players": players, "pending": pending, "settled_event": gw}
+
+
 def next_deadline(bootstrap: dict) -> datetime | None:
     nxt = next((e for e in bootstrap.get("events", []) if e.get("is_next")), None)
     if not nxt or not nxt.get("deadline_time"):
@@ -271,9 +342,12 @@ def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
     current = snapshot(bootstrap)
     now = waiter.now_utc().isoformat(timespec="seconds")
 
+    # Boshqa kalitlar (masalan, `settled_event`) yo'qolmasin
+    keep = {k: v for k, v in state.items() if k not in ("players", "pending", "checked_at")}
+
     if not baseline:
         log.info("Birinchi ishga tushirish — hozirgi holat yozib olindi, post yo'q.")
-        return {"players": current, "pending": {}, "checked_at": now}
+        return {**keep, "players": current, "pending": {}, "checked_at": now}
 
     loud, quiet = candidates(baseline, current)
     ready, waiting = confirm(pending, loud)
@@ -293,7 +367,7 @@ def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
     updated.update({k: v for k, v in current.items() if k not in baseline})
     updated.update(quiet)
     updated.update(ready)
-    return {"players": updated, "pending": waiting, "checked_at": now}
+    return {**keep, "players": updated, "pending": waiting, "checked_at": now}
 
 
 def run(force: bool = False, once: bool = False, window: str | None = None) -> int:
@@ -304,7 +378,8 @@ def run(force: bool = False, once: bool = False, window: str | None = None) -> i
     teams = fpl_api.teams_by_id(bootstrap)
     state = storage.load(config.NEWS_STATE_FILE, {}) or {}
 
-    if not force and round_in_play(bootstrap):
+    in_play = round_in_play(bootstrap)
+    if in_play and not force:
         log.info("Tur ketyapti — tarkiblar qotgan, yangilik posti chiqmaydi. "
                  "Kuzatuv oxirgi o'yindan keyingi kuni davom etadi.")
         return 0
@@ -315,6 +390,12 @@ def run(force: bool = False, once: bool = False, window: str | None = None) -> i
         log.info("Hozir %s — kuzatuv oynasi (%s) tashqarisida va deadline uzoq.",
                  waiter.now_utc().astimezone().strftime("%H:%M"), window)
         return 0
+
+    if not in_play:
+        settled = settle_after_round(state, bootstrap)
+        if settled is None:
+            return 0
+        state = settled
 
     state = check_once(state, bootstrap, teams)
     storage.save(config.NEWS_STATE_FILE, state)

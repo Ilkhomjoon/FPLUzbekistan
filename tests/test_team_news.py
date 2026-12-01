@@ -271,3 +271,81 @@ class InPlayTest(unittest.TestCase):
         now = waiter.now_utc()
         data = self._bootstrap_with_current(now - timedelta(hours=3))
         self.assertFalse(team_news.round_in_play(data, {}, now))
+
+
+class SettleTest(unittest.TestCase):
+    """Tur davomida tuzalib, turda o'ynagan futbolchi — eskirgan xabar."""
+
+    def setUp(self):
+        self.sent = []
+        self._send = team_news.telegram.send_message
+        team_news.telegram.send_message = lambda text, **kw: self.sent.append(text) or {}
+        self.addCleanup(setattr, team_news.telegram, "send_message", self._send)
+
+    def _data(self, players):
+        data = _bootstrap(players)
+        past = waiter.now_utc() - timedelta(days=4)
+        data["events"] = [{"id": 12, "is_current": True,
+                           "deadline_time": past.isoformat().replace("+00:00", "Z")}]
+        return data
+
+    def _before_round(self):
+        """Deadline oldidan kanalga aytilgan holat: Saka shubhali."""
+        doubtful = [HEALTHY[0], _player(2, "Saka", 2, 31.0, "d", 75, "Knock"),
+                    HEALTHY[2], HEALTHY[3]]
+        return team_news.check_once({}, _bootstrap(doubtful), TEAMS)
+
+    def _after_round(self, state, minutes):
+        data = self._data(HEALTHY)
+        state = team_news.settle_after_round(state, data, minutes_of=lambda gw: minutes)
+        for _ in range(2):                      # tasdiq uchun ikki marta
+            state = team_news.check_once(state, data, TEAMS)
+        return state
+
+    def test_a_player_who_played_is_not_announced(self):
+        state = self._after_round(self._before_round(), {"2": 90})
+        self.assertEqual(self.sent, [])
+        self.assertEqual(state["players"]["2"]["status"], "a")
+        self.assertEqual(state["settled_event"], 12)
+
+    def test_a_player_who_did_not_play_is_still_news(self):
+        self._after_round(self._before_round(), {"2": 0})
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("Saka", self.sent[0])
+
+    def test_it_runs_once_per_round(self):
+        state = {**self._before_round(), "settled_event": 12}
+        called = []
+        team_news.settle_after_round(state, self._data(HEALTHY),
+                                     minutes_of=lambda gw: called.append(gw) or {})
+        self.assertEqual(called, [])
+
+    def test_a_new_injury_after_the_round_is_not_hidden(self):
+        state = self._before_round()
+        injured = [HEALTHY[0], _player(2, "Saka", 2, 31.0, "i", 0, "Hamstring"),
+                   HEALTHY[2], HEALTHY[3]]
+        data = self._data(injured)
+        state = team_news.settle_after_round(state, data, minutes_of=lambda gw: {"2": 90})
+        for _ in range(2):
+            state = team_news.check_once(state, data, TEAMS)
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("jarohat", self.sent[0])
+
+    def test_unknown_minutes_skip_the_check(self):
+        def broken(gw):
+            raise RuntimeError("live yo'q")
+        self.assertIsNone(team_news.settle_after_round(
+            self._before_round(), self._data(HEALTHY), minutes_of=broken))
+
+    def test_the_round_marker_survives_later_checks(self):
+        state = self._after_round(self._before_round(), {"2": 90})
+        state = team_news.check_once(state, self._data(HEALTHY), TEAMS)
+        self.assertEqual(state["settled_event"], 12)
+
+    def test_nothing_happens_before_the_round_deadline(self):
+        data = _bootstrap(HEALTHY)
+        future = waiter.now_utc() + timedelta(days=1)
+        data["events"] = [{"id": 12, "is_current": True,
+                           "deadline_time": future.isoformat().replace("+00:00", "Z")}]
+        state = self._before_round()
+        self.assertIs(team_news.settle_after_round(state, data), state)
