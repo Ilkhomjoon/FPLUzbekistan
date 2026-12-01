@@ -1,19 +1,19 @@
 {
   "cohort": 11,
-  "event": 11,
-  "message_id": 4262,
+  "event": 12,
+  "message_id": 4315,
   "players": [
-    "De Cuyper",
-    "Groß",
-    "Isak",
-    "Vuskovic",
-    "Calafiori"
+    "Wirtz",
+    "Calvert-Lewin",
+    "Van Hecke",
+    "Muharemović",
+    "Kinsky"
   ],
-  "posted_at": "2026-11-25T14:40:21+00:00",
-  "survivors": null,
+  "posted_at": "2026-12-01T14:40:01+00:00",
+  "survivors": 671,
   "window": [
-    9,
     10,
-    11
+    11,
+    12
   ]
 }
