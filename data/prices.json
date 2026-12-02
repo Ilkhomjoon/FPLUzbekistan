@@ -1,5 +1,5 @@
 {
-  "event": 12,
+  "event": 13,
   "players": {
     "1": {
       "cost": 62,
@@ -587,7 +587,7 @@
       "team": "CRY"
     },
     "204": {
-      "cost": 44,
+      "cost": 43,
       "name": "Mitchell",
       "team": "CRY"
     },
@@ -912,7 +912,7 @@
       "team": "FUL"
     },
     "263": {
-      "cost": 52,
+      "cost": 51,
       "name": "Kevin",
       "team": "FUL"
     },
@@ -1237,7 +1237,7 @@
       "team": "IPS"
     },
     "321": {
-      "cost": 44,
+      "cost": 43,
       "name": "Walle Egeli",
       "team": "IPS"
     },
@@ -1827,7 +1827,7 @@
       "team": "MUN"
     },
     "428": {
-      "cost": 78,
+      "cost": 77,
       "name": "Cunha",
       "team": "MUN"
     },
@@ -2117,7 +2117,7 @@
       "team": "AVL"
     },
     "480": {
-      "cost": 78,
+      "cost": 79,
       "name": "Gibbs-White",
       "team": "NFO"
     },
@@ -2187,7 +2187,7 @@
       "team": "COV"
     },
     "493": {
-      "cost": 54,
+      "cost": 53,
       "name": "Kalimuendo",
       "team": "NFO"
     },
@@ -2657,7 +2657,7 @@
       "team": "CRY"
     },
     "578": {
-      "cost": 53,
+      "cost": 52,
       "name": "Mudryk",
       "team": "TOT"
     },
@@ -2742,7 +2742,7 @@
       "team": "IPS"
     },
     "593": {
-      "cost": 44,
+      "cost": 43,
       "name": "Dedić",
       "team": "NEW"
     },
@@ -2812,7 +2812,7 @@
       "team": "LEE"
     },
     "605": {
-      "cost": 44,
+      "cost": 43,
       "name": "Yalcouyé",
       "team": "BHA"
     },
@@ -3327,7 +3327,7 @@
       "team": "ARS"
     },
     "90": {
-      "cost": 45,
+      "cost": 44,
       "name": "Hickey",
       "team": "BRE"
     },
@@ -3377,5 +3377,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-01T01:00:00+00:00"
+  "taken_at": "2026-12-02T01:00:00+00:00"
 }
