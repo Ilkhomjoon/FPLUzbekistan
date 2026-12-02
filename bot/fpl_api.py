@@ -29,7 +29,9 @@ def session() -> requests.Session:
         retry = Retry(
             total=4,
             backoff_factor=1.5,
-            status_forcelist=(429, 500, 502, 503, 504),
+            # 403 ham vaqtinchalik bo'ladi: deadline oldidan FPL himoyasi
+            # ba'zan bot so'rovlarini qisqa muddat rad etadi (1-dekabr)
+            status_forcelist=(403, 429, 500, 502, 503, 504),
             allowed_methods=frozenset(["GET"]),
         )
         s.mount("https://", HTTPAdapter(max_retries=retry))

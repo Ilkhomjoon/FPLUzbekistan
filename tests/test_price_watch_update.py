@@ -223,3 +223,79 @@ class NightKeyTest(unittest.TestCase):
 
     def test_state_night_is_none_when_there_is_nothing_to_go_on(self):
         self.assertIsNone(price_watch.state_night({}))
+
+
+class PatienceTest(UpdateTest):
+    """1-dekabr: FPL 23:00 da bitta so'rovga 403 berdi va post chiqmadi."""
+
+    def setUp(self):
+        super().setUp()
+        self._now = price_watch.waiter.now_utc
+        self.clock = {"t": datetime(2026, 12, 1, 18, 0, tzinfo=timezone.utc)}
+        price_watch.waiter.now_utc = lambda: self.clock["t"]
+        self.slept = []
+
+        def fake_sleep(target, **kw):
+            self.slept.append(target)
+            self.clock["t"] = target           # vaqt oldinga siljiydi
+            return True
+        price_watch.waiter.sleep_until = fake_sleep
+        price_watch.waiter.local_time_today = lambda *a, **kw: (
+            self.clock["t"] + timedelta(hours=2))
+
+    def tearDown(self):
+        price_watch.waiter.now_utc = self._now
+        super().tearDown()
+
+    def _flaky(self, failures):
+        calls = {"n": 0}
+
+        def bootstrap():
+            calls["n"] += 1
+            if calls["n"] <= failures:
+                raise RuntimeError("403 Client Error: Forbidden")
+            return _bootstrap(120)
+        price_watch.fpl_api.get_bootstrap = bootstrap
+        return calls
+
+    def test_a_short_refusal_still_gets_the_post_out(self):
+        self._flaky(2)
+        self.assertEqual(price_watch.run(force=True), 0)
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(len(self.slept), 2)
+
+    def test_it_gives_up_after_the_retry_window(self):
+        calls = self._flaky(10_000)
+        with self.assertRaises(RuntimeError):
+            price_watch.run(force=True)
+        self.assertEqual(self.sent, [])
+        expected = config.PRICE_WATCH_RETRY_FOR * 60 // config.PRICE_WATCH_RETRY + 1
+        self.assertEqual(calls["n"], expected)
+
+    def test_a_failed_night_update_does_not_stop_the_rest(self):
+        answers = iter([_bootstrap(120), RuntimeError("403"), _bootstrap(140)])
+
+        def bootstrap():
+            value = next(answers)
+            if isinstance(value, Exception):
+                raise value
+            return value
+        price_watch.fpl_api.get_bootstrap = bootstrap
+        end = self.clock["t"] + timedelta(hours=10)      # 03:30 hali uzoq
+        price_watch.waiter.local_time_today = lambda *a, **kw: end
+        rounds = {"n": 0}
+
+        def fake_sleep(target, **kw):
+            rounds["n"] += 1
+            self.clock["t"] = target
+            return rounds["n"] < 3
+        price_watch.waiter.sleep_until = fake_sleep
+        self.assertEqual(price_watch.run(force=True, update=True), 0)
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(len(self.edited), 1)      # uchinchi aylanishda
+
+
+class RetryStatusTest(unittest.TestCase):
+    def test_forbidden_is_retried_by_the_fpl_client(self):
+        adapter = price_watch.fpl_api.session().get_adapter("https://fantasy.premierleague.com")
+        self.assertIn(403, adapter.max_retries.status_forcelist)

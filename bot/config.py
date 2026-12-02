@@ -151,6 +151,10 @@ PRICE_WATCH_NIGHT_ENDS = os.getenv("PRICE_WATCH_NIGHT_ENDS", "12:00")
 # bashorat foizlari tun davomida o'zgaradi.
 PRICE_WATCH_UPDATE_UNTIL = os.getenv("PRICE_WATCH_UPDATE_UNTIL", "03:30")
 PRICE_WATCH_INTERVAL = _int("PRICE_WATCH_INTERVAL", 3600)   # yangilanishlar orasi, soniya
+# FPL post vaqtida rad etsa (403/5xx): shuncha daqiqa davomida, har
+# PRICE_WATCH_RETRY soniyada qayta so'raymiz
+PRICE_WATCH_RETRY = _int("PRICE_WATCH_RETRY", 180)
+PRICE_WATCH_RETRY_FOR = _int("PRICE_WATCH_RETRY_FOR", 60)
 # Birinchi postdan keyin ro'yxatga qo'shilganlar shu belgi bilan ajratiladi
 PRICE_WATCH_NEW_MARK = os.getenv("PRICE_WATCH_NEW_MARK", "🆕")
 

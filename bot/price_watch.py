@@ -123,6 +123,32 @@ def _snapshot(bootstrap: dict, seen: set[int] | None = None) -> tuple[list, list
     return rises, falls, price_watch_post(rises, falls, stamp)
 
 
+def _patient_bootstrap(budget_end: float | None = None) -> dict:
+    """Post vaqtida FPL vaqtincha rad etsa (403, 5xx) — darhol taslim bo'lmaymiz.
+
+    1-dekabr 23:00 da, GW13 deadline'idan 30 daqiqa oldin, FPL bitta
+    so'rovga 403 qaytardi va kechki post umuman chiqmadi. Endi
+    PRICE_WATCH_RETRY_FOR daqiqa davomida har PRICE_WATCH_RETRY soniyada
+    qayta urinamiz: biroz kech chiqqan post — chiqmaganidan yaxshi.
+    """
+    give_up = waiter.now_utc() + timedelta(minutes=config.PRICE_WATCH_RETRY_FOR)
+    attempt = 0
+    while True:
+        try:
+            return fpl_api.get_bootstrap()
+        except Exception as exc:
+            attempt += 1
+            retry_at = waiter.now_utc() + timedelta(seconds=config.PRICE_WATCH_RETRY)
+            if retry_at > give_up:
+                log.error("FPL %d marta javob bermadi — to'xtaymiz: %s", attempt, exc)
+                raise
+            log.warning("FPL javob bermadi (%d-urinish): %s — %d soniyadan keyin "
+                        "qayta urinamiz.", attempt, exc, config.PRICE_WATCH_RETRY)
+            if not waiter.sleep_until(retry_at, label="FPL'ni qayta so'rash",
+                                      budget_end=budget_end):
+                raise
+
+
 def run(force: bool = False, window: str | None = None, update: bool = False) -> int:
     """Kechqurungi bashorat posti.
 
@@ -171,49 +197,61 @@ def run(force: bool = False, window: str | None = None, update: bool = False) ->
     posted_at = state.get("posted_at") if same_night else None
 
     while True:
-        rises, falls, text = _snapshot(fpl_api.get_bootstrap(), seen)
-        log.info("Ko'tarilishi mumkin: %d ta, tushishi mumkin: %d ta", len(rises), len(falls))
+        try:
+            # Birinchi post — sabr bilan; tungi yangilanish esa bitta urinish:
+            # o'tkazib yuborilsa, keyingi soatda baribir yangilanadi.
+            bootstrap = (_patient_bootstrap(budget_end) if message_id is None
+                         else fpl_api.get_bootstrap())
+        except Exception as exc:
+            if message_id is None:
+                raise
+            log.warning("FPL javob bermadi — bu yangilanish o'tkazib yuborildi: %s", exc)
+            bootstrap = None
 
-        if not rises and not falls and not message_id:
-            log.info("Chegaradan (%d%%) oshgan futbolchi yo'q — post yuborilmaydi.",
-                     config.PRICE_WATCH_MIN)
+        if bootstrap is not None:
+            rises, falls, text = _snapshot(bootstrap, seen)
+            log.info("Ko'tarilishi mumkin: %d ta, tushishi mumkin: %d ta", len(rises), len(falls))
+
+            if not rises and not falls and not message_id:
+                log.info("Chegaradan (%d%%) oshgan futbolchi yo'q — post yuborilmaydi.",
+                         config.PRICE_WATCH_MIN)
+                storage.save(config.PRICE_WATCH_STATE_FILE, {
+                    "date": today, "night": night, "message_id": None,
+                    "posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                })
+                return 0
+
+            if message_id is None:
+                for r in rises + falls:
+                    log.info("  %s %.1f%%", r["label"], r["percent"])
+                # Bu post tunda bir necha marta tahrirlanadi, shuning uchun
+                # javob kelmasa qayta urinamiz: takror nusxa xavfi bor, lekin
+                # kechqurungi postning butunlay yo'qolishi battarroq.
+                message_id = telegram.send_message(text, retry=True).get("message_id")
+                seen = {r["id"] for r in rises + falls}
+                log.info("Narx bashorati posti yuborildi (id=%s)", message_id)
+            elif text != last_text:
+                added = [r["label"] for r in rises + falls if r.get("new")]
+                telegram.edit_message(message_id, text)
+                log.info("Xabar yangilandi (id=%s)%s", message_id,
+                         f" — yangi: {', '.join(added)}" if added else "")
+            else:
+                log.info("O'zgarish yo'q — xabar o'sha holicha qoldi.")
+
+            last_text = text
+            stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            posted_at = posted_at or stamp_now
             storage.save(config.PRICE_WATCH_STATE_FILE, {
-                "date": today, "night": night, "message_id": None,
-                "posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "date": today,
+                "night": night,
+                "message_id": message_id,
+                "last_text": text,
+                "seen": sorted(seen or ()),
+                # `posted_at` — postning o'zi chiqqan vaqt, yangilanishlar uni
+                # oldinga surmaydi; `updated_at` — oxirgi tahrir.
+                "posted_at": posted_at,
+                "updated_at": stamp_now,
             })
-            return 0
-
-        if message_id is None:
-            for r in rises + falls:
-                log.info("  %s %.1f%%", r["label"], r["percent"])
-            # Bu post tunda bir necha marta tahrirlanadi, shuning uchun
-            # javob kelmasa qayta urinamiz: takror nusxa xavfi bor, lekin
-            # kechqurungi postning butunlay yo'qolishi battarroq.
-            message_id = telegram.send_message(text, retry=True).get("message_id")
-            seen = {r["id"] for r in rises + falls}
-            log.info("Narx bashorati posti yuborildi (id=%s)", message_id)
-        elif text != last_text:
-            added = [r["label"] for r in rises + falls if r.get("new")]
-            telegram.edit_message(message_id, text)
-            log.info("Xabar yangilandi (id=%s)%s", message_id,
-                     f" — yangi: {', '.join(added)}" if added else "")
-        else:
-            log.info("O'zgarish yo'q — xabar o'sha holicha qoldi.")
-
-        last_text = text
-        stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        posted_at = posted_at or stamp_now
-        storage.save(config.PRICE_WATCH_STATE_FILE, {
-            "date": today,
-            "night": night,
-            "message_id": message_id,
-            "last_text": text,
-            "seen": sorted(seen or ()),
-            # `posted_at` — postning o'zi chiqqan vaqt, yangilanishlar uni
-            # oldinga surmaydi; `updated_at` — oxirgi tahrir.
-            "posted_at": posted_at,
-            "updated_at": stamp_now,
-        })
 
         if not update:
             return 0
