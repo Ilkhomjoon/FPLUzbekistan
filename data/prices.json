@@ -22,7 +22,7 @@
       "team": "CHE"
     },
     "102": {
-      "cost": 47,
+      "cost": 46,
       "name": "Yarmoliuk",
       "team": "BRE"
     },
@@ -167,12 +167,12 @@
       "team": "BHA"
     },
     "129": {
-      "cost": 55,
+      "cost": 54,
       "name": "Ayari",
       "team": "BHA"
     },
     "13": {
-      "cost": 75,
+      "cost": 74,
       "name": "Rice",
       "team": "ARS"
     },
@@ -207,7 +207,7 @@
       "team": "BHA"
     },
     "136": {
-      "cost": 58,
+      "cost": 57,
       "name": "Welbeck",
       "team": "CHE"
     },
@@ -307,7 +307,7 @@
       "team": "CRY"
     },
     "154": {
-      "cost": 97,
+      "cost": 96,
       "name": "Palmer",
       "team": "CHE"
     },
@@ -317,7 +317,7 @@
       "team": "MCI"
     },
     "156": {
-      "cost": 66,
+      "cost": 65,
       "name": "Neto",
       "team": "CHE"
     },
@@ -372,7 +372,7 @@
       "team": "CHE"
     },
     "166": {
-      "cost": 73,
+      "cost": 72,
       "name": "N.Jackson",
       "team": "AVL"
     },
@@ -1142,7 +1142,7 @@
       "team": "IPS"
     },
     "304": {
-      "cost": 40,
+      "cost": 39,
       "name": "O'Shea",
       "team": "IPS"
     },
@@ -1427,7 +1427,7 @@
       "team": "LIV"
     },
     "356": {
-      "cost": 64,
+      "cost": 65,
       "name": "Virgil",
       "team": "LIV"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 77,
+      "cost": 78,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -1662,7 +1662,7 @@
       "team": "MCI"
     },
     "399": {
-      "cost": 77,
+      "cost": 76,
       "name": "Cherki",
       "team": "MCI"
     },
@@ -1672,7 +1672,7 @@
       "team": "ARS"
     },
     "40": {
-      "cost": 82,
+      "cost": 81,
       "name": "Rogers",
       "team": "CHE"
     },
@@ -1967,7 +1967,7 @@
       "team": "ARS"
     },
     "453": {
-      "cost": 61,
+      "cost": 62,
       "name": "Barnes",
       "team": "NEW"
     },
@@ -2012,7 +2012,7 @@
       "team": "NEW"
     },
     "461": {
-      "cost": 57,
+      "cost": 56,
       "name": "Touré",
       "team": "NEW"
     },
@@ -2392,7 +2392,7 @@
       "team": "SUN"
     },
     "53": {
-      "cost": 62,
+      "cost": 63,
       "name": "Manzambi",
       "team": "AVL"
     },
@@ -2782,7 +2782,7 @@
       "team": "ARS"
     },
     "60": {
-      "cost": 57,
+      "cost": 58,
       "name": "Hill",
       "team": "BOU"
     },
@@ -2902,7 +2902,7 @@
       "team": "BRE"
     },
     "621": {
-      "cost": 44,
+      "cost": 43,
       "name": "McAidoo",
       "team": "MCI"
     },
@@ -3201,6 +3201,16 @@
       "name": "Proctor",
       "team": "SUN"
     },
+    "676": {
+      "cost": 40,
+      "name": "G. Pickford",
+      "team": "EVE"
+    },
+    "677": {
+      "cost": 40,
+      "name": "Jones",
+      "team": "SUN"
+    },
     "68": {
       "cost": 69,
       "name": "Tavernier",
@@ -3227,7 +3237,7 @@
       "team": "BOU"
     },
     "72": {
-      "cost": 48,
+      "cost": 47,
       "name": "Gannon-Doak",
       "team": "BOU"
     },
@@ -3307,7 +3317,7 @@
       "team": "BRE"
     },
     "87": {
-      "cost": 45,
+      "cost": 46,
       "name": "Ajer",
       "team": "BRE"
     },
@@ -3377,5 +3387,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-02T01:00:00+00:00"
+  "taken_at": "2026-12-03T01:00:00+00:00"
 }
