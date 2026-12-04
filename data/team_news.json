@@ -1,6 +1,63 @@
 {
-  "checked_at": "2026-12-01T18:26:05+00:00",
-  "pending": {},
+  "checked_at": "2026-12-04T09:35:26+00:00",
+  "pending": {
+    "106": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "204": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Unspecified injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "295": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Suspended until 14 Dec",
+        "status": "s"
+      }
+    },
+    "330": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "418": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "481": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Hip injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "552": {
+      "seen": 1,
+      "state": {
+        "chance": 50,
+        "news": "Muscular injury - 50% chance of playing",
+        "status": "d"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
@@ -53,9 +110,9 @@
       "status": "a"
     },
     "13": {
-      "chance": 75,
-      "news": "Leg injury - 75% chance of playing",
-      "status": "d"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "138": {
       "chance": null,
@@ -103,6 +160,11 @@
       "status": "a"
     },
     "175": {
+      "chance": 100,
+      "news": "",
+      "status": "a"
+    },
+    "183": {
       "chance": 100,
       "news": "",
       "status": "a"
@@ -303,9 +365,9 @@
       "status": "a"
     },
     "397": {
-      "chance": 0,
-      "news": "Knee injury - Expected back 2 Dec",
-      "status": "i"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "399": {
       "chance": null,
@@ -418,9 +480,9 @@
       "status": "a"
     },
     "504": {
-      "chance": 75,
-      "news": "Ankle injury - 75% chance of playing",
-      "status": "d"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "53": {
       "chance": 100,
@@ -528,5 +590,5 @@
       "status": "a"
     }
   },
-  "settled_event": 12
+  "settled_event": 13
 }
