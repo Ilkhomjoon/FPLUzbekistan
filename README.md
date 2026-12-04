@@ -212,7 +212,7 @@ Har bir workflow shu tamoyilda ishlaydi:
 | Narx bashorati | 22:50 | `--post-at 23:00`, so'ng 03:30 gacha yangilaydi | **23:00** |
 | Differentiallar | 15:09 | `DIFF_POST_AT` gacha ushlab turadi | **20:00** |
 | Solishtirish charti | 17:40 | deadline'ni ko'rib, post daqiqasini o'zi hisoblaydi | **20:30** (deadline'dan ≥3 soat oldin) |
-| Harakat charti | 19:30 | `MOVERS_POST_AT` gacha ushlab turadi | **19:40** (tur yopilgandan keyingi kun) |
+| Harakat charti | 10:50, 19:30 | `MOVERS_POST_AT` gacha ushlab turadi | **19:40** (tur yopilgandan keyingi kun); deadline'ga sig'masa — o'sha kuni **11:00** |
 | O'zbekiston poygasi | 16:50 | ochkolar yakunlanganini kutadi | **20:00** (tur yopilgandan ikki kun keyin); o'rta hafta turida — deadline kuni **17:00** |
 | Tur sharhi | 11:30 | FPL tasdig'ini kuzatadi | **~13:05** (qishda ~14:05) |
 
@@ -453,6 +453,8 @@ Barcha sozlamalar `.env` yoki GitHub Secrets/Variables orqali:
 | `MOVERS_MIN_RISE` | `3` | Shundan kam o'sgani "harakat" hisoblanmaydi, % |
 | `MOVERS_TOP_N` | `5` | Chartdagi futbolchilar soni |
 | `MOVERS_POST_AT` | `19:40` | Harakat charti qachon chiqadi |
+| `MOVERS_EARLY_AT` | `11:00` | 19:40 keyingi deadline'ga sig'masa — shu vaqtda |
+| `MOVERS_DEADLINE_GAP` | `180` | Post deadline'dan kamida necha daqiqa oldin chiqishi kerak |
 | `RACE_TOP_N` | `6` | Poyga chartidagi menejerlar soni (ranglar soni bilan chegaralangan) |
 | `RACE_LEAD` | `48` | Ochkolar yakunlangandan shuncha soat o'tgach chiqadi |
 | `RACE_POST_AT` | `20:00` | Poyga charti qachon chiqadi |

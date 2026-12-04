@@ -58,6 +58,7 @@ Har bir yozuv uchun bir xil sozlama:
 | 8 | `team-news.yml` | **har soat** (:35) | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | 9 | `compare.yml` | har kuni **17:40** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | 10 | `elite-movers.yml` | har kuni **19:30** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+| 10a | `elite-movers.yml` | har kuni **10:50** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | 11 | `race.yml` | har kuni **16:50** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 
 5–7-yozuvlarda cron-job.org jadval oynasida kerakli **soatlarni belgilab**,
@@ -75,7 +76,7 @@ jarayonning o'zi kutadi**:
 - `live-bonus` har soat tekshiradi; o'yin yo'q bo'lsa 20 soniyada chiqadi
 - `deadline-stats` deadline yaqinlashganini o'zi hisoblaydi
 - `team-news` har soat uyg'onadi: oyna tashqarisida darhol chiqadi, deadline yaqin bo'lsa jarayon ichida har 10 daqiqada tekshiradi
-- `elite-movers` 19:30 da uyg'onadi — differentiallardan (19:50) oldin. Tur yopilgan kuni tarixda yangi tur hali yo'q, demak jim chiqadi; differentiallar uni o'sha kechqurun yozadi; **ertasi kuni** chart chiqadi. Shu tufayli ikkita post bir kechada to'planmaydi
+- `elite-movers` 19:30 da uyg'onadi — differentiallardan (19:50) oldin. Tur yopilgan kuni tarixda yangi tur hali yo'q, demak jim chiqadi; differentiallar uni o'sha kechqurun yozadi; **ertasi kuni** chart chiqadi. Shu tufayli ikkita post bir kechada to'planmaydi. Ertasi kungi 19:40 keyingi deadline'dan 3 soat oldin sig'masa (masalan, tur payshanba tugab, deadline shanba 16:00), chart o'sha kuni **11:00** da chiqadi — uni 10:50 dagi ikkinchi uyg'onish ushlaydi. Odatiy kunlarda 10:50 dagi run 20 soniyada jim chiqib ketadi
 - `race` har kuni 16:50 da uyg'onadi. Post vaqtini o'zi hisoblaydi: ochkolar rasman yakunlangandan 48 soat o'tgach, birinchi 20:00 da. Odatiy haftada bu tur yopilganidan ikki kun keyin bo'ladi — ya'ni tur sharhi, differentiallar va harakat charti bilan to'qnashmaydi. O'rta hafta turida 20:00 keyingi deadline'dan keyin tushib qoladi — unda post deadline'dan kamida 3 soat oldingi oxirgi 17:00 ga suriladi (odatda deadline kuni). 16:50 dagi uyg'onish ikkala holatni ham qamraydi: 17:00 gacha 10 daqiqa, 20:00 gacha 190 daqiqa kutadi
 - `compare` har kuni 17:40 da uyg'onadi, lekin chart haftada bir marta chiqadi: jarayonning o'zi deadline'ga qarab post daqiqasini hisoblaydi (deadline'dan kamida 3 soat oldingi **oxirgi 20:30**). Post kuni bo'lmasa jimgina chiqib ketadi — ogohlantirish yubormaydi
 

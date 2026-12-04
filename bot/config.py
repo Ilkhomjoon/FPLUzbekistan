@@ -273,6 +273,10 @@ MOVERS_MIN_RISE = _float("MOVERS_MIN_RISE", 3.0)   # shundan kam o'sgani "haraka
 # Shu tufayli ikkita post bir kechada to'planib qolmaydi.
 MOVERS_POST_AT = os.getenv("MOVERS_POST_AT", "19:40")
 MOVERS_LATEST = os.getenv("MOVERS_LATEST", "23:00")   # bundan kech bo'lsa ertaga
+# 19:40 keyingi deadline'dan shuncha daqiqa oldin sig'masa — post o'sha kuni
+# MOVERS_EARLY_AT da chiqadi (cron 10:50 da ham uyg'otadi)
+MOVERS_EARLY_AT = os.getenv("MOVERS_EARLY_AT", "11:00")
+MOVERS_DEADLINE_GAP = _int("MOVERS_DEADLINE_GAP", 180)
 MOVERS_MAX_MINUTES = _int("MOVERS_MAX_MINUTES", 300)  # jarayon maksimal ish vaqti
 # Kogorta yangilanganda yangi ro'yxat bo'yicha faqat bitta tur bo'lib qoladi.
 # Chart uzilib qolmasligi uchun yetishmayotgan turlar o'sha zahoti to'ldiriladi

@@ -28,6 +28,14 @@ Cron har kuni MOVERS_POST_AT (19:40) ga qo'yiladi — differentiallardan
 demak jim chiqib ketadi; differentiallar uni o'sha kechqurun yozadi; ertasi
 kuni esa shu post uni ko'radi va chiqaradi. Ya'ni ikkita post bir kechada
 to'planib qolmaydi va buning uchun alohida kelishuv kodi yozilmagan.
+
+Bu post transfer qarori uchun — deadline'dan keyin foydasi yo'q. Tur
+payshanba tugab, deadline shanba 16:00 bo'lsa (4-5 dekabr), "ertasi kuni
+19:40" deadline'dan keyinga tushardi. Shuning uchun 19:40 keyingi tur
+deadline'idan MOVERS_DEADLINE_GAP daqiqa oldin sig'masa, post o'sha kuni
+MOVERS_EARLY_AT (11:00) da chiqadi. Buning uchun cron kuniga ikki marta
+uyg'otadi: 10:50 va 19:30. Deadline yaqinlashib qolgan bo'lsa-yu, post hali
+chiqmagan bo'lsa — tur o'tkazib yuboriladi va admin ogohlantiriladi.
 """
 from __future__ import annotations
 
@@ -35,7 +43,7 @@ import argparse
 import logging
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import charts, config, differentials, elite_cohort, fpl_api, storage, telegram, waiter
@@ -245,6 +253,34 @@ def fill_missing(history: dict, cohort: int, latest: int,
     return done
 
 
+# ---------------- vaqt ----------------
+
+def next_deadline(bootstrap: dict, latest: int) -> datetime | None:
+    """`latest` dan keyingi tur deadline'i — post undan oldin chiqishi kerak."""
+    event = next((e for e in bootstrap.get("events", []) if e.get("id") == latest + 1), None)
+    if not event or not event.get("deadline_time"):
+        return None          # mavsum oxiri yoki ma'lumot yo'q — cheklov yo'q
+    return datetime.fromisoformat(event["deadline_time"].replace("Z", "+00:00"))
+
+
+def post_slot(deadline: datetime | None, now: datetime | None = None) -> datetime | None:
+    """Bugungi post vaqti.
+
+    Odatda MOVERS_POST_AT (19:40). U keyingi deadline'dan MOVERS_DEADLINE_GAP
+    daqiqa oldin sig'masa — MOVERS_EARLY_AT (11:00). Bugun ikkalasi ham
+    sig'masa — None.
+    """
+    now = now or waiter.now_utc()
+    normal = waiter.local_time_today(config.MOVERS_POST_AT, base=now)
+    if deadline is None:
+        return normal
+    cutoff = deadline - timedelta(minutes=config.MOVERS_DEADLINE_GAP)
+    if normal <= cutoff:
+        return normal
+    early = waiter.local_time_today(config.MOVERS_EARLY_AT, base=now)
+    return early if early <= cutoff else None
+
+
 # ---------------- asosiy ----------------
 
 def run(force: bool = False, keep: bool = False) -> int:
@@ -264,23 +300,35 @@ def run(force: bool = False, keep: bool = False) -> int:
         log.info("GW%d bo'yicha harakat charti allaqachon chiqarilgan.", latest)
         return 0
 
+    bootstrap = fpl_api.get_bootstrap()
     if not force:
-        post_at = waiter.local_time_today(config.MOVERS_POST_AT)
         now = waiter.now_utc()
-        if now < post_at:
-            minutes = (post_at - now).total_seconds() / 60
+        deadline = next_deadline(bootstrap, latest)
+        if deadline and now >= deadline - timedelta(minutes=config.MOVERS_DEADLINE_GAP):
+            log.warning("GW%d deadline'i yaqin yoki o'tgan — GW%d harakat charti endi "
+                        "foydasiz, o'tkazib yuboramiz.", latest + 1, latest)
+            storage.save(config.MOVERS_STATE_FILE, {"event": latest, "skipped": True})
+            telegram.notify_admin(
+                f"⚠️ <b>Harakat charti</b>\nGW{latest} charti GW{latest + 1} deadline'idan "
+                "oldin chiqmadi, shuning uchun o'tkazib yuborildi.\n"
+                "Baribir kerak bo'lsa — elite-movers.yml ni <code>force</code> bilan ishga tushir."
+            )
+            return 0
+
+        slot = post_slot(deadline, now)
+        if slot is None:
+            log.info("Bugun deadline'gacha post uchun bo'sh vaqt yo'q.")
+            return 0
+        if now < slot:
+            minutes = (slot - now).total_seconds() / 60
             if minutes > config.MOVERS_MAX_MINUTES:
-                log.warning("Post vaqtigacha (%s) %.1f soat bor — cron juda erta "
-                            "ishga tushgan.", config.MOVERS_POST_AT, minutes / 60)
-                telegram.notify_admin(
-                    f"⚠️ <b>Harakat charti</b>\nPost vaqti {config.MOVERS_POST_AT}, "
-                    f"cron esa undan {minutes / 60:.1f} soat oldin ishga tushdi — "
-                    "jarayon shuncha kuta olmaydi."
-                )
+                # Kuniga ikki uyg'onishdan biri — odatiy hol, ogohlantirish shart emas
+                log.info("Post vaqti (%s) hali uzoq — %.1f soat. Keyingi uyg'onish "
+                         "chiqaradi.", slot.isoformat(), minutes / 60)
                 return 0
-            waiter.sleep_until(post_at, label="Harakat charti",
+            waiter.sleep_until(slot, label="Harakat charti",
                                budget_end=waiter.budget(config.MOVERS_MAX_MINUTES))
-        elif now > waiter.local_time_today(config.MOVERS_LATEST):
+        elif now > waiter.local_time_today(config.MOVERS_LATEST, base=now):
             log.info("Kech bo'ldi (%s dan keyin) — post ertaga chiqadi.",
                      config.MOVERS_LATEST)
             return 0
@@ -297,7 +345,6 @@ def run(force: bool = False, keep: bool = False) -> int:
                  cohort, len(events), max(config.MOVERS_WINDOW, config.MOVERS_MIN_EVENTS))
         return 0
 
-    bootstrap = fpl_api.get_bootstrap()
     picked = window(events)
     rows = movers(history, picked, bootstrap)
     if not rows:

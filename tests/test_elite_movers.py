@@ -233,12 +233,86 @@ class RunTest(unittest.TestCase):
         # holat yozilmaydi — ertaga yana urinadi
         self.assertEqual(storage.load(config.MOVERS_STATE_FILE, {}), {})
 
-    def test_alerts_when_the_cron_is_far_too_early(self):
+    def test_an_early_wake_on_a_normal_day_is_quiet(self):
+        """10:50 dagi uyg'onish odatiy kunda 19:40 ni kutmaydi va bezovta qilmaydi."""
         early = (elite_movers.waiter.local_time_today(config.MOVERS_POST_AT)
                  - timedelta(hours=9))
         _, photo, alert, _ = self._run(now=early)
         photo.assert_not_called()
+        alert.assert_not_called()
+
+
+def _tashkent(text: str) -> datetime:
+    from zoneinfo import ZoneInfo
+    return datetime.fromisoformat(text).replace(tzinfo=ZoneInfo(config.LOCAL_TZ))
+
+
+def _with_deadline(deadline_utc: str) -> dict:
+    return {**BOOTSTRAP, "events": [{"id": 12, "deadline_time": deadline_utc}]}
+
+
+class DeadlineTest(RunTest):
+    """4-5 dekabr: tur payshanba tugadi, GW14 deadline'i shanba 16:00 (Toshkent)."""
+
+    SATURDAY = "2026-12-05T11:00:00Z"            # 16:00 Toshkent
+
+    def _run_at(self, local: str, deadline: str):
+        with patch.object(elite_movers.fpl_api, "get_bootstrap",
+                          return_value=_with_deadline(deadline)):
+            # _run ichidagi get_bootstrap patch'i buni bosib ketmasin
+            return self._run_patched(_tashkent(local))
+
+    def _run_patched(self, now):
+        with patch.object(differentials, "recent_form", return_value={}), \
+             patch.object(differentials, "scan_picks",
+                          return_value=(Counter({1: 300}), 1000)), \
+             patch.object(elite_movers.waiter, "now_utc", return_value=now), \
+             patch.object(elite_movers.waiter, "sleep_until", return_value=True) as sleep, \
+             patch.object(elite_movers.telegram, "send_photo",
+                          return_value={"message_id": 5}) as photo, \
+             patch.object(elite_movers.telegram, "notify_admin") as alert:
+            elite_movers.run()
+        return photo, alert, sleep
+
+    def test_the_slot_moves_to_the_morning(self):
+        slot = elite_movers.post_slot(datetime.fromisoformat(self.SATURDAY.replace("Z", "+00:00")),
+                                      _tashkent("2026-12-05T10:50"))
+        self.assertEqual(slot, _tashkent("2026-12-05T11:00"))
+
+    def test_a_far_deadline_keeps_the_evening_slot(self):
+        far = datetime.fromisoformat("2026-12-12T13:30:00+00:00")
+        slot = elite_movers.post_slot(far, _tashkent("2026-12-07T19:30"))
+        self.assertEqual(slot, _tashkent("2026-12-07T19:40"))
+
+    def test_no_room_today(self):
+        tight = datetime.fromisoformat("2026-12-05T07:00:00+00:00")    # 12:00 Toshkent
+        self.assertIsNone(elite_movers.post_slot(tight, _tashkent("2026-12-05T08:00")))
+
+    def test_next_deadline_comes_from_the_following_round(self):
+        data = {"events": [{"id": 12, "deadline_time": self.SATURDAY}]}
+        self.assertEqual(elite_movers.next_deadline(data, 11),
+                         datetime.fromisoformat("2026-12-05T11:00:00+00:00"))
+        self.assertIsNone(elite_movers.next_deadline(data, 12))
+
+    def test_the_saturday_morning_wake_posts_before_the_deadline(self):
+        photo, alert, sleep = self._run_at("2026-12-05T10:50", self.SATURDAY)
+        photo.assert_called_once()
+        alert.assert_not_called()
+        self.assertEqual(sleep.call_args.args[0], _tashkent("2026-12-05T11:00"))
+
+    def test_after_the_cutoff_the_round_is_skipped(self):
+        photo, alert, _ = self._run_at("2026-12-05T19:30", self.SATURDAY)
+        photo.assert_not_called()
         alert.assert_called_once()
+        self.assertTrue(storage.load(config.MOVERS_STATE_FILE, {}).get("skipped"))
+        photo, alert, _ = self._run_at("2026-12-06T19:30", self.SATURDAY)
+        alert.assert_not_called()                 # ikkinchi marta ogohlantirmaydi
+
+    def test_force_ignores_the_deadline(self):
+        with patch.object(elite_movers.fpl_api, "get_bootstrap",
+                          return_value=_with_deadline(self.SATURDAY)):
+            _, photo, _, _ = self._run(now=_tashkent("2026-12-05T19:30"), force=True)
+        photo.assert_called_once()
 
 
 class BackfillTest(unittest.TestCase):
