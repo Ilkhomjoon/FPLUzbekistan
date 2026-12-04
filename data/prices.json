@@ -282,7 +282,7 @@
       "team": "CHE"
     },
     "15": {
-      "cost": 67,
+      "cost": 66,
       "name": "Ødegaard",
       "team": "ARS"
     },
@@ -717,7 +717,7 @@
       "team": "EVE"
     },
     "228": {
-      "cost": 45,
+      "cost": 44,
       "name": "King",
       "team": "EVE"
     },
@@ -747,7 +747,7 @@
       "team": "EVE"
     },
     "233": {
-      "cost": 46,
+      "cost": 45,
       "name": "Mykolenko",
       "team": "EVE"
     },
@@ -1052,7 +1052,7 @@
       "team": "HUL"
     },
     "289": {
-      "cost": 44,
+      "cost": 43,
       "name": "Crooks",
       "team": "HUL"
     },
@@ -1172,7 +1172,7 @@
       "team": "IPS"
     },
     "31": {
-      "cost": 49,
+      "cost": 48,
       "name": "Konsa",
       "team": "ARS"
     },
@@ -1307,7 +1307,7 @@
       "team": "LEE"
     },
     "334": {
-      "cost": 52,
+      "cost": 53,
       "name": "Muharemović",
       "team": "LEE"
     },
@@ -1727,7 +1727,7 @@
       "team": "MCI"
     },
     "41": {
-      "cost": 58,
+      "cost": 57,
       "name": "Buendía",
       "team": "AVL"
     },
@@ -2132,7 +2132,7 @@
       "team": "NFO"
     },
     "483": {
-      "cost": 55,
+      "cost": 54,
       "name": "Ndoye",
       "team": "NFO"
     },
@@ -2362,7 +2362,7 @@
       "team": "TOT"
     },
     "524": {
-      "cost": 44,
+      "cost": 43,
       "name": "Olusesi",
       "team": "TOT"
     },
@@ -2462,7 +2462,7 @@
       "team": "SUN"
     },
     "542": {
-      "cost": 57,
+      "cost": 56,
       "name": "E.Le Fée",
       "team": "SUN"
     },
@@ -2592,7 +2592,7 @@
       "team": "BRE"
     },
     "566": {
-      "cost": 51,
+      "cost": 52,
       "name": "Silva",
       "team": "BOU"
     },
@@ -3027,7 +3027,7 @@
       "team": "CRY"
     },
     "644": {
-      "cost": 50,
+      "cost": 49,
       "name": "Timber",
       "team": "CRY"
     },
@@ -3277,7 +3277,7 @@
       "team": "BOU"
     },
     "8": {
-      "cost": 58,
+      "cost": 57,
       "name": "Calafiori",
       "team": "ARS"
     },
@@ -3387,5 +3387,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-03T01:00:00+00:00"
+  "taken_at": "2026-12-04T01:00:00+00:00"
 }
