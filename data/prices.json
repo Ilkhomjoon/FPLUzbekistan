@@ -217,7 +217,7 @@
       "team": "BHA"
     },
     "138": {
-      "cost": 56,
+      "cost": 55,
       "name": "Kostoulas",
       "team": "BHA"
     },
@@ -487,7 +487,7 @@
       "team": "COV"
     },
     "187": {
-      "cost": 48,
+      "cost": 47,
       "name": "Eccles",
       "team": "COV"
     },
@@ -612,7 +612,7 @@
       "team": "CRY"
     },
     "209": {
-      "cost": 58,
+      "cost": 57,
       "name": "Johnson",
       "team": "EVE"
     },
@@ -962,7 +962,7 @@
       "team": "FUL"
     },
     "272": {
-      "cost": 43,
+      "cost": 42,
       "name": "Kusi-Asare",
       "team": "FUL"
     },
@@ -987,7 +987,7 @@
       "team": "HUL"
     },
     "277": {
-      "cost": 40,
+      "cost": 39,
       "name": "Egan",
       "team": "HUL"
     },
@@ -1372,7 +1372,7 @@
       "team": "LEE"
     },
     "346": {
-      "cost": 61,
+      "cost": 62,
       "name": "Calvert-Lewin",
       "team": "LEE"
     },
@@ -1482,12 +1482,12 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 78,
+      "cost": 79,
       "name": "Wirtz",
       "team": "LIV"
     },
     "367": {
-      "cost": 71,
+      "cost": 70,
       "name": "Gakpo",
       "team": "LIV"
     },
@@ -1567,7 +1567,7 @@
       "team": "LIV"
     },
     "381": {
-      "cost": 50,
+      "cost": 49,
       "name": "Koumas",
       "team": "LIV"
     },
@@ -1587,7 +1587,7 @@
       "team": "MCI"
     },
     "385": {
-      "cost": 51,
+      "cost": 52,
       "name": "Trafford",
       "team": "LEE"
     },
@@ -1667,7 +1667,7 @@
       "team": "MCI"
     },
     "4": {
-      "cost": 81,
+      "cost": 82,
       "name": "Gabriel",
       "team": "ARS"
     },
@@ -1967,7 +1967,7 @@
       "team": "ARS"
     },
     "453": {
-      "cost": 62,
+      "cost": 63,
       "name": "Barnes",
       "team": "NEW"
     },
@@ -2042,7 +2042,7 @@
       "team": "NEW"
     },
     "467": {
-      "cost": 50,
+      "cost": 49,
       "name": "Sels",
       "team": "NFO"
     },
@@ -2207,7 +2207,7 @@
       "team": "TOT"
     },
     "497": {
-      "cost": 39,
+      "cost": 38,
       "name": "Dubravka",
       "team": "TOT"
     },
@@ -2287,7 +2287,7 @@
       "team": "AVL"
     },
     "510": {
-      "cost": 40,
+      "cost": 39,
       "name": "Rowswell",
       "team": "TOT"
     },
@@ -2297,7 +2297,7 @@
       "team": "TOT"
     },
     "512": {
-      "cost": 66,
+      "cost": 65,
       "name": "Kudus",
       "team": "TOT"
     },
@@ -2332,12 +2332,12 @@
       "team": "TOT"
     },
     "519": {
-      "cost": 53,
+      "cost": 52,
       "name": "Gallagher",
       "team": "TOT"
     },
     "52": {
-      "cost": 49,
+      "cost": 50,
       "name": "Alysson",
       "team": "AVL"
     },
@@ -2472,7 +2472,7 @@
       "team": "SUN"
     },
     "544": {
-      "cost": 53,
+      "cost": 52,
       "name": "Xhaka",
       "team": "SUN"
     },
@@ -2667,7 +2667,7 @@
       "team": "LIV"
     },
     "58": {
-      "cost": 40,
+      "cost": 39,
       "name": "Forster",
       "team": "BOU"
     },
@@ -2807,7 +2807,7 @@
       "team": "LEE"
     },
     "604": {
-      "cost": 45,
+      "cost": 44,
       "name": "Cresswell",
       "team": "LEE"
     },
@@ -2827,7 +2827,7 @@
       "team": "AVL"
     },
     "608": {
-      "cost": 50,
+      "cost": 49,
       "name": "Jebbison",
       "team": "BOU"
     },
@@ -3212,7 +3212,7 @@
       "team": "SUN"
     },
     "68": {
-      "cost": 69,
+      "cost": 70,
       "name": "Tavernier",
       "team": "BOU"
     },
@@ -3257,7 +3257,7 @@
       "team": "BOU"
     },
     "76": {
-      "cost": 49,
+      "cost": 48,
       "name": "Tóth.A",
       "team": "BOU"
     },
@@ -3272,7 +3272,7 @@
       "team": "BOU"
     },
     "79": {
-      "cost": 67,
+      "cost": 68,
       "name": "Evanilson",
       "team": "BOU"
     },
@@ -3357,7 +3357,7 @@
       "team": "BRE"
     },
     "94": {
-      "cost": 60,
+      "cost": 59,
       "name": "Schade",
       "team": "BRE"
     },
@@ -3387,5 +3387,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-04T01:00:00+00:00"
+  "taken_at": "2026-12-05T01:00:00+00:00"
 }
