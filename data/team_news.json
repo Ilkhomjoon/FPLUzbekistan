@@ -1,6 +1,39 @@
 {
-  "checked_at": "2026-12-05T10:56:09+00:00",
-  "pending": {},
+  "checked_at": "2026-12-07T09:35:37+00:00",
+  "pending": {
+    "229": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "367": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Calf injury - Expected back 12 Dec",
+        "status": "i"
+      }
+    },
+    "418": {
+      "seen": 1,
+      "state": {
+        "chance": 50,
+        "news": "Unspecified injury - 50% chance of playing",
+        "status": "d"
+      }
+    },
+    "627": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Suspended until 19 Dec",
+        "status": "s"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
@@ -199,6 +232,11 @@
     },
     "290": {
       "chance": null,
+      "news": "",
+      "status": "a"
+    },
+    "295": {
+      "chance": 100,
       "news": "",
       "status": "a"
     },
@@ -407,6 +445,11 @@
       "news": "",
       "status": "a"
     },
+    "502": {
+      "chance": 100,
+      "news": "",
+      "status": "a"
+    },
     "503": {
       "chance": 100,
       "news": "",
@@ -463,9 +506,9 @@
       "status": "a"
     },
     "586": {
-      "chance": 75,
-      "news": "Head injury - 75% chance of playing",
-      "status": "d"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "597": {
       "chance": null,
@@ -523,5 +566,5 @@
       "status": "a"
     }
   },
-  "settled_event": 13
+  "settled_event": 14
 }
