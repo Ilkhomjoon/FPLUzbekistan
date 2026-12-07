@@ -372,7 +372,7 @@
       "team": "CHE"
     },
     "166": {
-      "cost": 72,
+      "cost": 71,
       "name": "N.Jackson",
       "team": "AVL"
     },
@@ -1322,7 +1322,7 @@
       "team": "LEE"
     },
     "337": {
-      "cost": 52,
+      "cost": 51,
       "name": "Aaronson",
       "team": "LEE"
     },
@@ -1372,7 +1372,7 @@
       "team": "LEE"
     },
     "346": {
-      "cost": 62,
+      "cost": 63,
       "name": "Calvert-Lewin",
       "team": "LEE"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 79,
+      "cost": 80,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -1552,7 +1552,7 @@
       "team": "LIV"
     },
     "379": {
-      "cost": 95,
+      "cost": 94,
       "name": "Isak",
       "team": "LIV"
     },
@@ -1662,7 +1662,7 @@
       "team": "MCI"
     },
     "399": {
-      "cost": 76,
+      "cost": 75,
       "name": "Cherki",
       "team": "MCI"
     },
@@ -1737,7 +1737,7 @@
       "team": "MCI"
     },
     "411": {
-      "cost": 157,
+      "cost": 158,
       "name": "Haaland",
       "team": "MCI"
     },
@@ -1947,7 +1947,7 @@
       "team": "NEW"
     },
     "45": {
-      "cost": 55,
+      "cost": 54,
       "name": "McGinn",
       "team": "AVL"
     },
@@ -1977,7 +1977,7 @@
       "team": "NEW"
     },
     "455": {
-      "cost": 53,
+      "cost": 52,
       "name": "Tonali",
       "team": "TOT"
     },
@@ -2152,7 +2152,7 @@
       "team": "NFO"
     },
     "487": {
-      "cost": 48,
+      "cost": 47,
       "name": "Dominguez",
       "team": "NFO"
     },
@@ -2587,7 +2587,7 @@
       "team": "IPS"
     },
     "565": {
-      "cost": 53,
+      "cost": 52,
       "name": "M.Sangaré",
       "team": "BRE"
     },
@@ -2632,7 +2632,7 @@
       "team": "HUL"
     },
     "573": {
-      "cost": 44,
+      "cost": 43,
       "name": "Sanchez",
       "team": "BOU"
     },
@@ -3242,7 +3242,7 @@
       "team": "BOU"
     },
     "71": {
-      "cost": 49,
+      "cost": 48,
       "name": "Cook",
       "team": "BOU"
     },
@@ -3362,7 +3362,7 @@
       "team": "BRE"
     },
     "93": {
-      "cost": 44,
+      "cost": 43,
       "name": "Schuster",
       "team": "BRE"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-06T01:00:00+00:00"
+  "taken_at": "2026-12-07T01:00:00+00:00"
 }
