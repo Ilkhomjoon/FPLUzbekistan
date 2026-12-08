@@ -1,19 +1,19 @@
 {
-  "cohort": 11,
-  "event": 13,
-  "message_id": 4348,
+  "cohort": 14,
+  "event": 14,
+  "message_id": 4371,
   "players": [
-    "Wirtz",
-    "Jacquet",
-    "Calvert-Lewin",
-    "Kinsky",
-    "Muharemović"
+    "Barnes",
+    "B.Fernandes",
+    "Hill",
+    "Silva",
+    "Wirtz"
   ],
-  "posted_at": "2026-12-05T06:00:30+00:00",
-  "survivors": 531,
+  "posted_at": "2026-12-08T14:40:43+00:00",
+  "survivors": null,
   "window": [
-    11,
     12,
-    13
+    13,
+    14
   ]
 }
