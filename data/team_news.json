@@ -1,6 +1,15 @@
 {
-  "checked_at": "2026-12-08T14:35:32+00:00",
-  "pending": {},
+  "checked_at": "2026-12-08T15:35:27+00:00",
+  "pending": {
+    "367": {
+      "seen": 1,
+      "state": {
+        "chance": 50,
+        "news": "Calf injury - 50% chance of playing",
+        "status": "d"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
