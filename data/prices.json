@@ -7,7 +7,7 @@
       "team": "ARS"
     },
     "10": {
-      "cost": 53,
+      "cost": 52,
       "name": "White",
       "team": "ARS"
     },
@@ -137,7 +137,7 @@
       "team": "BHA"
     },
     "123": {
-      "cost": 59,
+      "cost": 58,
       "name": "Hinshelwood",
       "team": "BHA"
     },
@@ -462,7 +462,7 @@
       "team": "COV"
     },
     "182": {
-      "cost": 39,
+      "cost": 38,
       "name": "Amenda",
       "team": "COV"
     },
@@ -492,7 +492,7 @@
       "team": "COV"
     },
     "188": {
-      "cost": 53,
+      "cost": 52,
       "name": "Torp",
       "team": "COV"
     },
@@ -862,7 +862,7 @@
       "team": "FUL"
     },
     "254": {
-      "cost": 44,
+      "cost": 43,
       "name": "Robinson",
       "team": "FUL"
     },
@@ -2002,7 +2002,7 @@
       "team": "NEW"
     },
     "46": {
-      "cost": 49,
+      "cost": 48,
       "name": "Barkley",
       "team": "AVL"
     },
@@ -2117,7 +2117,7 @@
       "team": "AVL"
     },
     "480": {
-      "cost": 79,
+      "cost": 80,
       "name": "Gibbs-White",
       "team": "NFO"
     },
@@ -2607,7 +2607,7 @@
       "team": "CHE"
     },
     "569": {
-      "cost": 57,
+      "cost": 56,
       "name": "Gonzalo",
       "team": "FUL"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-07T01:00:00+00:00"
+  "taken_at": "2026-12-08T01:00:00+00:00"
 }
