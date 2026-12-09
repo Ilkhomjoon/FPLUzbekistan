@@ -1282,7 +1282,7 @@
       "team": "LEE"
     },
     "33": {
-      "cost": 45,
+      "cost": 44,
       "name": "Mings",
       "team": "AVL"
     },
@@ -3322,7 +3322,7 @@
       "team": "BRE"
     },
     "86": {
-      "cost": 55,
+      "cost": 56,
       "name": "Lewis-Potter",
       "team": "BRE"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-08T01:00:00+00:00"
+  "taken_at": "2026-12-09T01:00:00+00:00"
 }
