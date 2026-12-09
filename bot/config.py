@@ -1,6 +1,7 @@
 """Sozlamalar — hammasi environment variable (.env yoki GitHub Secrets) orqali."""
 from __future__ import annotations
 
+import html
 import os
 from pathlib import Path
 
@@ -58,6 +59,9 @@ TELEGRAM_TIMEOUT = _int("TELEGRAM_TIMEOUT", 120)
 ERROR_ALERT_AFTER = _int("ERROR_ALERT_AFTER", 3)  # necha marta ketma-ket xatodan keyin xabar berilsin
 DRY_RUN = _bool("DRY_RUN", False)          # True bo'lsa Telegramga yubormaydi, terminalga chiqaradi
 CHANNEL_TAG = os.getenv("CHANNEL_TAG", "@FPLUzbekistan")
+# Kanal nomidan oldin turadigan iqtibos — botimiz reklamasi. Bo'sh qilib
+# qo'yilsa, postlar avvalgidek faqat kanal nomi bilan tugaydi.
+BOT_PROMO = os.getenv("BOT_PROMO", "@FPLUzbekistan_bot — Sizning tahlillaringizga ko'makchi")
 # Har bir postning oxirida turadigan umumiy hashtag. Telegram qidiruvi
 # hashtaglar bo'yicha ishlaydi: "#PriceChanges" ni faqat FPL biladigan odam
 # qidiradi, "#FPL" ni esa o'yinni endi boshlagan ham. Yangi obunachi aynan
@@ -79,6 +83,24 @@ def tags(*names: str) -> str:
     return " ".join(out)
 LOCAL_TZ = os.getenv("LOCAL_TZ", "Asia/Tashkent")        # vaqtlarni ko'rsatish uchun
 MATCHDAY_TZ = os.getenv("MATCHDAY_TZ", "Europe/London")  # "o'yin kuni" shu zona bo'yicha aniqlanadi
+
+
+def footer() -> str:
+    """Har bir postning eng oxiri: bot reklamasi (iqtibos), bo'sh qator, kanal nomi.
+
+    Hashtaglar bilan orasidagi bo'sh qatorni chaqiruvchi o'zi qo'yadi —
+    ya'ni post shunday tugaydi:
+
+        #PriceChanges #FPL
+        (bo'sh qator)
+        ┃ @FPLUzbekistan_bot — Sizning tahlillaringizga ko'makchi
+        (bo'sh qator)
+        @FPLUzbekistan
+    """
+    if not BOT_PROMO:
+        return CHANNEL_TAG
+    return f"<blockquote>{html.escape(BOT_PROMO, quote=False)}</blockquote>\n\n{CHANNEL_TAG}"
+
 
 # --- Narx o'zgarishlari ---
 PRICE_STATE_FILE = DATA_DIR / "prices.json"

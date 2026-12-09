@@ -386,8 +386,8 @@ class CaptionTest(unittest.TestCase):
         self.assertIn("Team 101", text)      # jamoa nomi ham ko'rinadi
         self.assertIn(config.RACE_HASHTAG, text)
         self.assertLessEqual(len(text), 1024)
-        self.assertEqual(text.splitlines()[-3:],
-                         [config.tags(config.RACE_HASHTAG), "", config.CHANNEL_TAG])
+        self.assertEqual(text.splitlines()[-5:],
+                         [config.tags(config.RACE_HASHTAG), ""] + config.footer().splitlines())
 
     def test_join_code_appears_only_when_set(self):
         managers = _six()

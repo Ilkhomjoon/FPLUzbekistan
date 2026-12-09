@@ -276,7 +276,7 @@ def caption(gw: int, a: Player, b: Player, teams: dict) -> str:
         "",
         config.tags(config.COMPARE_HASHTAG),
         "",
-        config.CHANNEL_TAG,
+        config.footer(),
     ]
     return "\n".join(lines)
 

@@ -178,8 +178,8 @@ class CaptionTest(unittest.TestCase):
         self.assertIn(config.COMPARE_HASHTAG, text)
         self.assertLessEqual(len(text), 1024)   # Telegram izoh chegarasi
         # kanal nomi oxirida, hashtaglardan bo'sh qator bilan ajratilgan
-        self.assertEqual(text.splitlines()[-3:],
-                         [config.tags(config.COMPARE_HASHTAG), "", config.CHANNEL_TAG])
+        self.assertEqual(text.splitlines()[-5:],
+                         [config.tags(config.COMPARE_HASHTAG), ""] + config.footer().splitlines())
 
 
 class RenderTest(unittest.TestCase):

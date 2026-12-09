@@ -216,7 +216,7 @@ def caption(rows: list[Mover], events: list[int], cohort: int = 0,
         lines += ["", note + "."]
     # Hashtaglar va kanal nomi alohida qatorlarda — matnli postlarda ham
     # shunday, rasm izohi ulardan farq qilib turmasin
-    lines += ["", config.tags(config.MOVERS_HASHTAG), "", config.CHANNEL_TAG]
+    lines += ["", config.tags(config.MOVERS_HASHTAG), "", config.footer()]
     return "\n".join(lines)
 
 

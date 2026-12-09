@@ -381,6 +381,7 @@ Barcha sozlamalar `.env` yoki GitHub Secrets/Variables orqali:
 |---|---|---|
 | `DRY_RUN` | `false` | `true` — Telegramga yubormaydi |
 | `CHANNEL_TAG` | `@FPLUzbekistan` | Post oxiridagi taq |
+| `BOT_PROMO` | `@FPLUzbekistan_bot — Sizning tahlillaringizga ko'makchi` | Kanal nomidan oldingi iqtibos; bo'sh bo'lsa chiqmaydi |
 | `PRICE_HASHTAG` | `#PriceChanges` | Narx posti hashtagi |
 | `PRICE_SHOW_TEAM` | `false` | `true` — `Cherki (MCI) (£6.5M)` ko'rinishi |
 | `PRICE_POST_AT` | `06:00` | `--watch` rejimida post aynan shu vaqtda chiqadi |

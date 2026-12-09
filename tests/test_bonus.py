@@ -115,7 +115,8 @@ class BpsNoteTest(unittest.TestCase):
         original = config.BPS_NOTE
         config.BPS_NOTE = ""
         try:
-            self.assertNotIn("<blockquote>", self._post())
+            # pastdagi bot iqtibosi qoladi — faqat BPS izohi yo'qolishi kerak
+            self.assertNotIn(original, self._post())
         finally:
             config.BPS_NOTE = original
 

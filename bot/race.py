@@ -245,7 +245,7 @@ def caption(managers: list[Manager], events: list[int]) -> str:
     lines += [
         config.tags(config.RACE_HASHTAG),
         "",
-        config.CHANNEL_TAG,
+        config.footer(),
     ]
     return "\n".join(lines)
 
