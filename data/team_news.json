@@ -1,15 +1,6 @@
 {
-  "checked_at": "2026-12-09T12:35:27+00:00",
-  "pending": {
-    "418": {
-      "seen": 1,
-      "state": {
-        "chance": 100,
-        "news": "",
-        "status": "a"
-      }
-    }
-  },
+  "checked_at": "2026-12-09T13:35:24+00:00",
+  "pending": {},
   "players": {
     "1": {
       "chance": 100,
@@ -347,9 +338,9 @@
       "status": "a"
     },
     "418": {
-      "chance": 50,
-      "news": "Unspecified injury - 50% chance of playing",
-      "status": "d"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "426": {
       "chance": 100,
