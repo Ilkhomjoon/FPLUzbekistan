@@ -1,6 +1,15 @@
 {
-  "checked_at": "2026-12-08T17:35:28+00:00",
-  "pending": {},
+  "checked_at": "2026-12-09T12:35:27+00:00",
+  "pending": {
+    "418": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
