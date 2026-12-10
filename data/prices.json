@@ -552,7 +552,7 @@
       "team": "CRY"
     },
     "199": {
-      "cost": 45,
+      "cost": 44,
       "name": "Benitez",
       "team": "CRY"
     },
@@ -737,7 +737,7 @@
       "team": "EVE"
     },
     "231": {
-      "cost": 47,
+      "cost": 46,
       "name": "Keane",
       "team": "EVE"
     },
@@ -802,7 +802,7 @@
       "team": "EVE"
     },
     "243": {
-      "cost": 48,
+      "cost": 47,
       "name": "Alcaraz",
       "team": "EVE"
     },
@@ -3287,7 +3287,7 @@
       "team": "BOU"
     },
     "8": {
-      "cost": 57,
+      "cost": 56,
       "name": "Calafiori",
       "team": "ARS"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-09T01:00:00+00:00"
+  "taken_at": "2026-12-10T01:00:00+00:00"
 }
