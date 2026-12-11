@@ -1,6 +1,47 @@
 {
-  "checked_at": "2026-12-10T17:35:27+00:00",
-  "pending": {},
+  "checked_at": "2026-12-11T14:35:23+00:00",
+  "pending": {
+    "12": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Thigh injury - Expected back 27 Dec",
+        "status": "i"
+      }
+    },
+    "200": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "204": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Knee injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "356": {
+      "seen": 1,
+      "state": {
+        "chance": 50,
+        "news": "Knee injury - 50% chance of playing",
+        "status": "d"
+      }
+    },
+    "552": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Muscular injury - 75% chance of playing",
+        "status": "d"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
