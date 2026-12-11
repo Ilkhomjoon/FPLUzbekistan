@@ -252,7 +252,7 @@
       "team": "CHE"
     },
     "144": {
-      "cost": 48,
+      "cost": 47,
       "name": "Gusto",
       "team": "CHE"
     },
@@ -577,7 +577,7 @@
       "team": "NFO"
     },
     "202": {
-      "cost": 49,
+      "cost": 48,
       "name": "Richards",
       "team": "CRY"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-10T01:00:00+00:00"
+  "taken_at": "2026-12-11T01:00:00+00:00"
 }
