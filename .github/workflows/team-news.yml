@@ -64,6 +64,10 @@ jobs:
           NEWS_CONFIRM: "2"
           # job timeout 340 daqiqa — jarayon undan oldin o'zi chiqsin
           NEWS_MAX_MINUTES: "300"
+          # Kanaldagi oxirgi postdan kamida shuncha daqiqa o'tsin (0 — o'chiq)
+          NEWS_POST_GAP: "60"
+          # Deadline'ga shuncha daqiqa qolganda oraliq qoidasi ishlamaydi
+          NEWS_GAP_FREE_LEAD: "60"
         run: |
           ARGS=""
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="--force"; fi

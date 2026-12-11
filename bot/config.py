@@ -198,6 +198,13 @@ NEWS_CONFIRM = _int("NEWS_CONFIRM", 2)
 # kechikish, avvalgi 600 s da esa 10 daqiqa bo'lardi.
 NEWS_INTERVAL = _int("NEWS_INTERVAL", 300)       # intensiv rejimdagi tekshiruv oralig'i
 NEWS_MAX_MINUTES = _int("NEWS_MAX_MINUTES", 300)  # jarayon maksimal ish vaqti
+# Kanaldagi oxirgi postdan (har qanday — botniki ham, qo'lda chiqarilgani ham)
+# kamida shuncha daqiqa o'tgandan keyingina yangilik chiqadi: muhim post
+# darhol ostida qolib ketmasin. 0 — qoida o'chiq.
+NEWS_POST_GAP = _int("NEWS_POST_GAP", 60)
+# Deadline'ga shuncha daqiqadan kam qolganda oraliq qoidasi ishlamaydi:
+# o'sha paytdagi jarohat xabari kechiksa, foydasi qolmaydi.
+NEWS_GAP_FREE_LEAD = _int("NEWS_GAP_FREE_LEAD", 60)
 
 # --- Deadline statistikasi (sardorlar va chiplar) ---
 STATS_STATE_FILE = DATA_DIR / "deadline_stats.json"

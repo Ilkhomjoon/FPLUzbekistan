@@ -43,6 +43,15 @@ turning ochkolari yakunlanishigacha (oxirgi o'yindan keyingi kun) post
 chiqmaydi. O'sha davrdagi o'zgarishlar yo'qolmaydi: taqqoslash nuqtasi
 joyida turadi va tur yopilgach hammasi birdan chiqadi.
 
+Kanaldagi oxirgi postdan keyin kamida 1 soat
+------------------------------------------
+Admin muhim xabar chiqarsa, u darhol yangilik posti ostida qolib ketmasligi
+kerak. Shuning uchun tasdiqlangan yangilik kanaldagi OXIRGI postdan (kim
+chiqargan bo'lishidan qat'i nazar) NEWS_POST_GAP daqiqa o'tgachgina chiqadi
+(`publish_gate`). Ungacha u navbatda turadi — yo'qolmaydi, shu orada kelgan
+boshqa o'zgarishlar bilan bitta postga qo'shiladi. Deadline'ga
+NEWS_GAP_FREE_LEAD daqiqadan kam qolganda qoida ishlamaydi.
+
 Faqat bitta istisno: tur davomida tuzalib, o'sha turda maydonga ham tushgan
 futbolchi. 30-noyabrda GW12 yopilgach Raya, B.Fernandes va Hall "tayyor
 (ilgari: shubhali)" bo'lib chiqdi — vaholanki uchalasi ham turda o'ynagan,
@@ -60,7 +69,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from . import config, fpl_api, storage, telegram, waiter
+from . import channel_feed, config, fpl_api, storage, telegram, waiter
 from .formatting import team_news_post
 
 log = logging.getLogger("team_news")
@@ -308,6 +317,36 @@ def round_in_play(bootstrap: dict, status: dict | None = None,
     return bool(final_at and now < final_at)
 
 
+def publish_gate(bootstrap: dict, now: datetime | None = None,
+                 last_post=None) -> datetime | None:
+    """Yangilik qachondan chiqishi mumkin: None — hozir, aks holda shu vaqtdan.
+
+    `last_post` — sinov uchun; odatda kanal sahifasidan o'qiladi.
+    """
+    if config.NEWS_POST_GAP <= 0:
+        return None
+    now = now or waiter.now_utc()
+    deadline = next_deadline(bootstrap)
+    if deadline:
+        left = (deadline - now).total_seconds() / 60
+        if 0 < left <= config.NEWS_GAP_FREE_LEAD:
+            return None                      # deadline oldi — kutib bo'lmaydi
+    last = last_post() if callable(last_post) else (
+        last_post if last_post is not None else channel_feed.last_post_at())
+    if last is None:
+        return None                          # noma'lum — yangilikni to'xtatmaymiz
+    log.info("Kanaldagi oxirgi post: %s", last.isoformat(timespec="minutes"))
+    allowed = last + timedelta(minutes=config.NEWS_POST_GAP)
+    if allowed <= now:
+        return None
+    # Deadline oldidagi erkin oyna oraliq tugashidan oldin boshlansa — o'sha paytda
+    if deadline:
+        free_from = deadline - timedelta(minutes=config.NEWS_GAP_FREE_LEAD)
+        if now < free_from < allowed:
+            return free_from
+    return allowed
+
+
 def rush_mode(bootstrap: dict, now: datetime | None = None) -> bool:
     """Deadline yaqinmi? Unda tez-tez tekshiramiz."""
     deadline = next_deadline(bootstrap)
@@ -330,12 +369,16 @@ def _publish(rows: list[Change], teams: dict, deadline: datetime | None) -> None
                  c.status, c.chance)
 
 
-def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
+def check_once(state: dict, bootstrap: dict, teams: dict, gate=None) -> dict:
     """Bitta tekshiruv: tasdiqlangan o'zgarishlarni chiqaradi va holatni qaytaradi.
 
     `players` — taqqoslash nuqtasi, ya'ni kanalga nima aytilgani. U faqat
     post chiqqanda (yoki jim o'zgarishlarda) yangilanadi, shuning uchun
     aynan bir xil xabar ikki marta chiqa olmaydi.
+
+    `gate` — post chiqishi mumkinmi degan savol (`publish_gate`). Vaqt
+    qaytarsa, tasdiqlangan o'zgarishlar chiqmaydi, navbatda qoladi va
+    holatga `hold_until` yoziladi.
     """
     baseline = state.get("players") or {}
     pending = state.get("pending") or {}
@@ -343,7 +386,8 @@ def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
     now = waiter.now_utc().isoformat(timespec="seconds")
 
     # Boshqa kalitlar (masalan, `settled_event`) yo'qolmasin
-    keep = {k: v for k, v in state.items() if k not in ("players", "pending", "checked_at")}
+    keep = {k: v for k, v in state.items()
+            if k not in ("players", "pending", "checked_at", "hold_until")}
 
     if not baseline:
         log.info("Birinchi ishga tushirish — hozirgi holat yozib olindi, post yo'q.")
@@ -355,7 +399,16 @@ def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
     if waiting:
         log.info("%d ta o'zgarish tasdiq kutmoqda.", len(waiting))
     rows = rows_for(ready, baseline, bootstrap) if ready else []
-    if rows:
+    hold = gate() if (rows and gate is not None) else None
+    if hold:
+        # Tasdiqlanganlar navbatda qoladi: tasdiq soni to'la, ya'ni ruxsat
+        # berilgan zahoti (holati o'zgarmagan bo'lsa) darhol chiqadi.
+        log.info("%d ta tasdiqlangan o'zgarish kanaldagi oxirgi postdan keyingi "
+                 "oraliqni kutmoqda — %s gacha.", len(rows), hold.isoformat(timespec="minutes"))
+        for key, st in ready.items():
+            waiting[key] = {"state": st, "seen": config.NEWS_CONFIRM}
+        ready = {}
+    elif rows:
         log.info("%d ta tasdiqlangan o'zgarish — xabar yuborilmoqda.", len(rows))
         _publish(rows, teams, next_deadline(bootstrap))
     elif not waiting:
@@ -367,7 +420,10 @@ def check_once(state: dict, bootstrap: dict, teams: dict) -> dict:
     updated.update({k: v for k, v in current.items() if k not in baseline})
     updated.update(quiet)
     updated.update(ready)
-    return {**keep, "players": updated, "pending": waiting, "checked_at": now}
+    out = {**keep, "players": updated, "pending": waiting, "checked_at": now}
+    if hold:
+        out["hold_until"] = hold.isoformat(timespec="seconds")
+    return out
 
 
 def run(force: bool = False, once: bool = False, window: str | None = None) -> int:
@@ -397,10 +453,26 @@ def run(force: bool = False, once: bool = False, window: str | None = None) -> i
             return 0
         state = settled
 
-    state = check_once(state, bootstrap, teams)
+    # Kanaldagi oxirgi postdan keyingi oraliq. `force` uni chetlab o'tadi.
+    gate = None if force else (lambda: publish_gate(bootstrap))
+
+    state = check_once(state, bootstrap, teams, gate)
     storage.save(config.NEWS_STATE_FILE, state)
 
-    if once or force or not rush:
+    if once or force:
+        return 0
+    if not rush:
+        # Yangilik oraliqni kutyapti — keyingi soatlik cron'ni kutib o'tirmay,
+        # ruxsat berilgan daqiqada shu jarayonning o'zi chiqaradi.
+        while state.get("hold_until"):
+            until = datetime.fromisoformat(state["hold_until"])
+            if not waiter.sleep_until(until, label="Jamoa yangiliklari (oraliq)",
+                                      budget_end=started):
+                log.info("Jarayon vaqti tugadi — keyingi cron davom ettiradi.")
+                return 0
+            bootstrap = fpl_api.get_bootstrap()
+            state = check_once(state, bootstrap, teams, gate)
+            storage.save(config.NEWS_STATE_FILE, state)
         return 0
 
     # Deadline yaqin — jarayon yashab qoladi va tez-tez tekshiradi
@@ -418,7 +490,7 @@ def run(force: bool = False, once: bool = False, window: str | None = None) -> i
             return 0
         try:
             bootstrap = fpl_api.get_bootstrap()
-            state = check_once(state, bootstrap, teams)
+            state = check_once(state, bootstrap, teams, gate)
             storage.save(config.NEWS_STATE_FILE, state)
         except Exception as exc:
             log.warning("Tekshiruvda xatolik: %s", exc)

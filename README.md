@@ -414,6 +414,8 @@ Barcha sozlamalar `.env` yoki GitHub Secrets/Variables orqali:
 | `NEWS_INTERVAL` | `300` | Intensiv rejimdagi tekshiruv oralig'i (soniya) |
 | `NEWS_CONFIRM` | `2` | O'zgarish shuncha marta ketma-ket tasdiqlansagina chiqadi |
 | `NEWS_MAX_ROWS` | `12` | Bitta postdagi maksimal qator |
+| `NEWS_POST_GAP` | `60` | Kanaldagi oxirgi postdan (har qanday) keyin kamida necha daqiqa o'tsin; 0 — o'chiq |
+| `NEWS_GAP_FREE_LEAD` | `60` | Deadline'ga shuncha daqiqa qolganda oraliq qoidasi ishlamaydi |
 | `TELEGRAM_TIMEOUT` | `120` | Telegram javobini shuncha soniya kutadi |
 | `ERROR_ALERT_AFTER` | `3` | Necha marta ketma-ket xatodan keyin ogohlantirsin |
 | `CRON_ALERT_MINUTES` | `20` (workflow'da `90`) | Cron kechikishi haqida ogohlantirish chegarasi |
