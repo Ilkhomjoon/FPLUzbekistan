@@ -1,47 +1,6 @@
 {
-  "checked_at": "2026-12-11T14:35:23+00:00",
-  "pending": {
-    "12": {
-      "seen": 1,
-      "state": {
-        "chance": 0,
-        "news": "Thigh injury - Expected back 27 Dec",
-        "status": "i"
-      }
-    },
-    "200": {
-      "seen": 1,
-      "state": {
-        "chance": 100,
-        "news": "",
-        "status": "a"
-      }
-    },
-    "204": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Knee injury - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "356": {
-      "seen": 1,
-      "state": {
-        "chance": 50,
-        "news": "Knee injury - 50% chance of playing",
-        "status": "d"
-      }
-    },
-    "552": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Muscular injury - 75% chance of playing",
-        "status": "d"
-      }
-    }
-  },
+  "checked_at": "2026-12-11T15:35:29+00:00",
+  "pending": {},
   "players": {
     "1": {
       "chance": 100,
@@ -80,7 +39,7 @@
     },
     "12": {
       "chance": 0,
-      "news": "Thigh injury - Expected back 20 Dec",
+      "news": "Thigh injury - Expected back 27 Dec",
       "status": "i"
     },
     "124": {
@@ -149,9 +108,9 @@
       "status": "a"
     },
     "200": {
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "status": "i"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "201": {
       "chance": null,
@@ -160,7 +119,7 @@
     },
     "204": {
       "chance": 75,
-      "news": "Unspecified injury - 75% chance of playing",
+      "news": "Knee injury - 75% chance of playing",
       "status": "d"
     },
     "212": {
@@ -289,8 +248,8 @@
       "status": "a"
     },
     "356": {
-      "chance": 75,
-      "news": "Knee injury - 75% chance of playing",
+      "chance": 50,
+      "news": "Knee injury - 50% chance of playing",
       "status": "d"
     },
     "362": {
@@ -469,8 +428,8 @@
       "status": "a"
     },
     "552": {
-      "chance": 50,
-      "news": "Muscular injury - 50% chance of playing",
+      "chance": 75,
+      "news": "Muscular injury - 75% chance of playing",
       "status": "d"
     },
     "557": {
