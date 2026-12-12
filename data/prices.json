@@ -57,12 +57,12 @@
       "team": "BRE"
     },
     "109": {
-      "cost": 48,
+      "cost": 49,
       "name": "Verbruggen",
       "team": "BHA"
     },
     "11": {
-      "cost": 51,
+      "cost": 50,
       "name": "Mosquera",
       "team": "ARS"
     },
@@ -72,7 +72,7 @@
       "team": "COV"
     },
     "111": {
-      "cost": 39,
+      "cost": 38,
       "name": "Steele",
       "team": "BHA"
     },
@@ -142,7 +142,7 @@
       "team": "BHA"
     },
     "124": {
-      "cost": 64,
+      "cost": 63,
       "name": "Groß",
       "team": "BHA"
     },
@@ -217,7 +217,7 @@
       "team": "BHA"
     },
     "138": {
-      "cost": 55,
+      "cost": 54,
       "name": "Kostoulas",
       "team": "BHA"
     },
@@ -767,7 +767,7 @@
       "team": "EVE"
     },
     "237": {
-      "cost": 57,
+      "cost": 56,
       "name": "Ndiaye",
       "team": "MCI"
     },
@@ -822,7 +822,7 @@
       "team": "EVE"
     },
     "247": {
-      "cost": 53,
+      "cost": 52,
       "name": "Hackney",
       "team": "EVE"
     },
@@ -1172,7 +1172,7 @@
       "team": "IPS"
     },
     "31": {
-      "cost": 48,
+      "cost": 47,
       "name": "Konsa",
       "team": "ARS"
     },
@@ -1232,7 +1232,7 @@
       "team": "AVL"
     },
     "320": {
-      "cost": 50,
+      "cost": 49,
       "name": "Akpom",
       "team": "IPS"
     },
@@ -1677,7 +1677,7 @@
       "team": "CHE"
     },
     "400": {
-      "cost": 75,
+      "cost": 74,
       "name": "Doku",
       "team": "MCI"
     },
@@ -1822,12 +1822,12 @@
       "team": "MUN"
     },
     "427": {
-      "cost": 77,
+      "cost": 76,
       "name": "Mbeumo",
       "team": "MUN"
     },
     "428": {
-      "cost": 77,
+      "cost": 78,
       "name": "Cunha",
       "team": "MUN"
     },
@@ -2252,7 +2252,7 @@
       "team": "TOT"
     },
     "504": {
-      "cost": 54,
+      "cost": 55,
       "name": "Vuskovic",
       "team": "BHA"
     },
@@ -2282,7 +2282,7 @@
       "team": "TOT"
     },
     "51": {
-      "cost": 43,
+      "cost": 42,
       "name": "George Hemmings",
       "team": "AVL"
     },
@@ -2537,7 +2537,7 @@
       "team": "CRY"
     },
     "556": {
-      "cost": 39,
+      "cost": 38,
       "name": "Targett",
       "team": "HUL"
     },
@@ -2572,7 +2572,7 @@
       "team": "CHE"
     },
     "562": {
-      "cost": 52,
+      "cost": 51,
       "name": "Maeda",
       "team": "IPS"
     },
@@ -2932,7 +2932,7 @@
       "team": "FUL"
     },
     "627": {
-      "cost": 81,
+      "cost": 80,
       "name": "Barcola",
       "team": "LIV"
     },
@@ -3397,5 +3397,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-11T01:00:00+00:00"
+  "taken_at": "2026-12-12T01:00:00+00:00"
 }
