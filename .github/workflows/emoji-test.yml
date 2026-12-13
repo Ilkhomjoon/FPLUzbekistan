@@ -1,0 +1,40 @@
+name: Klub logotiplari sinovi
+
+# Faqat qo'lda. Jonli bonusga klub logotiplarini (custom emoji) qo'shishdan
+# oldin Telegram ularni kanal postida ko'rsatadimi — shuni aniqlaydi.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Kanalga ham ovozsiz yuborilsin (60 soniyadan keyin o'chiriladi)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Logotiplarni sinash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.channel }}" = "true" ]; then ARGS="--channel"; fi
+          python -m scripts.emoji_test $ARGS
