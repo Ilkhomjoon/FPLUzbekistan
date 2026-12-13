@@ -60,6 +60,7 @@ Har bir yozuv uchun bir xil sozlama:
 | 10 | `elite-movers.yml` | har kuni **19:30** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | 10a | `elite-movers.yml` | har kuni **10:50** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | 11 | `race.yml` | har kuni **16:50** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+| 12 | `battle.yml` | har kuni **17:50** | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 
 5–7-yozuvlarda cron-job.org jadval oynasida kerakli **soatlarni belgilab**,
 daqiqa sifatida bittasini (`10` yoki `20`) tanlang.

@@ -213,6 +213,7 @@ Har bir workflow shu tamoyilda ishlaydi:
 | Differentiallar | 15:09 | `DIFF_POST_AT` gacha ushlab turadi | **20:00** |
 | Solishtirish charti | 17:40 | deadline'ni ko'rib, post daqiqasini o'zi hisoblaydi | **20:30** (deadline'dan ≥3 soat oldin) |
 | Harakat charti | 10:50, 19:30 | `MOVERS_POST_AT` gacha ushlab turadi | **19:40** (tur yopilgandan keyingi kun); deadline'ga sig'masa — o'sha kuni **11:00** |
+| The Battle | 17:50 | tur sharhi chiqqanini kutadi | **18:00** (sharhdan kamida 1 soat keyin) |
 | O'zbekiston poygasi | 16:50 | ochkolar yakunlanganini kutadi | **20:00** (tur yopilgandan ikki kun keyin); o'rta hafta turida — deadline kuni **17:00** |
 | Tur sharhi | 11:30 | FPL tasdig'ini kuzatadi | **~13:05** (qishda ~14:05) |
 
@@ -382,6 +383,7 @@ Barcha sozlamalar `.env` yoki GitHub Secrets/Variables orqali:
 | `DRY_RUN` | `false` | `true` — Telegramga yubormaydi |
 | `CHANNEL_TAG` | `@FPLUzbekistan` | Post oxiridagi taq |
 | `BOT_PROMO` | `@FPLUzbekistan_bot — Sizning tahlillaringizga ko'makchi` | Kanal nomidan oldingi iqtibos; bo'sh bo'lsa chiqmaydi |
+| `BATTLE_LINKS` | `1125484=https://t.me/msafff` | The Battle postida jamoa nomlariga havola: `entry=havola,…`; ekspertlar jamoasi doim kanalimizga |
 | `PRICE_HASHTAG` | `#PriceChanges` | Narx posti hashtagi |
 | `PRICE_SHOW_TEAM` | `false` | `true` — `Cherki (MCI) (£6.5M)` ko'rinishi |
 | `PRICE_POST_AT` | `06:00` | `--watch` rejimida post aynan shu vaqtda chiqadi |

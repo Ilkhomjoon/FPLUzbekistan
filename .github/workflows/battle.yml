@@ -1,0 +1,68 @@
+name: The Battle x FPLUzbekistan
+
+on:
+  # Jadval bo'yicha ishga tushirish tashqi cron (cron-job.org) orqali —
+  # `scheduled: true` kirituvchisi bilan. Sozlash: docs/tashqi-cron.md
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Telegramga yubormasdan sinash"
+        type: boolean
+        default: false
+      force:
+        description: "Vaqt tekshiruvini e'tiborsiz qoldirib, hoziroq chiqarish"
+        type: boolean
+        default: false
+      scheduled:
+        description: "Tashqi cron chaqirdi — jadval bo'yicha ishlasin"
+        type: boolean
+        default: false
+
+concurrency:
+  group: fpl-battle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  battle:
+    runs-on: ubuntu-latest
+    # post vaqtigacha kutish (BATTLE_MAX_MINUTES) + 2-3 ta so'rov
+    timeout-minutes: 340
+    steps:
+      # Navbatda turgan run eski commit'ni emas, main'ning ENG SO'NGGI
+      # holatini olsin. Aks holda oldingi run yozgan holat ko'rinmaydi va
+      # post ikkinchi marta chiqadi (21-noyabr, GW11 statistikasi).
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Postni tayyorlash va yuborish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          BATTLE_LEAGUE: "503479"
+          # Ekspertlar jamoasi — kanalimizga bog'lanadi
+          BATTLE_SELF: "715763"
+          # Qatnashchilar kanallari: "entry=havola,entry=havola"
+          BATTLE_LINKS: "1125484=https://t.me/msafff"
+          BATTLE_POST_AT: "18:00"
+          BATTLE_GAP: "60"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="--force"; fi
+          python -m bot.battle $ARGS
+
+      - name: Holatni saqlash (commit)
+        if: always()
+        run: bash scripts/commit_state.sh "update battle state"

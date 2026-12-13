@@ -63,13 +63,19 @@ class LeagueReview:
 
 # ---------------- ma'lumot yig'ish ----------------
 
-def standings_rows(league_id: int) -> tuple[str, list[Manager]]:
-    """Ligadagi barcha jamoalar (reyting tartibida)."""
+def standings_rows(league_id: int, phase: int | None = None) -> tuple[str, list[Manager]]:
+    """Ligadagi barcha jamoalar (reyting tartibida).
+
+    `phase` — FPL'ning oylik jadvali (bootstrap'dagi `phases`); berilsa,
+    `total` o'sha oy ichidagi ochko bo'ladi.
+    """
     name = f"#{league_id}"
     rows: list[Manager] = []
     page = 1
+    extra = {"phase": phase} if phase else {}
     while True:
-        data = fpl_api._get(f"/leagues-classic/{league_id}/standings/", page_standings=page)
+        data = fpl_api._get(f"/leagues-classic/{league_id}/standings/",
+                            page_standings=page, **extra)
         name = data.get("league", {}).get("name", name)
         results = data.get("standings", {}).get("results", [])
         for r in results:

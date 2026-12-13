@@ -315,6 +315,21 @@ MOVERS_BACKFILL_MAX = _int("MOVERS_BACKFILL_MAX", 3)  # bitta jarayonda ko'pi bi
 
 
 
+# --- The Battle x FPLUzbekistan (kanallar va jamoalar ekspertlarga qarshi) ---
+BATTLE_STATE_FILE = DATA_DIR / "battle.json"
+BATTLE_HASHTAG = os.getenv("BATTLE_HASHTAG", "#TheBattle")
+BATTLE_LEAGUE = _int("BATTLE_LEAGUE", 503479)
+BATTLE_SELF = _int("BATTLE_SELF", 715763)          # ekspertlar jamoasi (FPLUzbekistan)
+# Jamoa nomlariga havola: "entry=havola,entry=havola". Bizning jamoa
+# ko'rsatilmasa ham kanalimizga bog'lanadi.
+BATTLE_LINKS = os.getenv("BATTLE_LINKS", "")
+# Tur sharhidan keyin: eng erta shu soatda va sharhdan kamida BATTLE_GAP
+# daqiqa o'tgach. BATTLE_LATEST dan kech bo'lsa — ertasiga.
+BATTLE_POST_AT = os.getenv("BATTLE_POST_AT", "18:00")
+BATTLE_GAP = _int("BATTLE_GAP", 60)
+BATTLE_LATEST = os.getenv("BATTLE_LATEST", "23:00")
+BATTLE_MAX_MINUTES = _int("BATTLE_MAX_MINUTES", 300)
+
 # --- O'zbekiston poygasi (liga yetakchilari, rasm) ---
 RACE_STATE_FILE = DATA_DIR / "race.json"
 RACE_HASHTAG = os.getenv("RACE_HASHTAG", "#Poyga")
