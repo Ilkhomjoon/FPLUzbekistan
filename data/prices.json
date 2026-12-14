@@ -167,7 +167,7 @@
       "team": "BHA"
     },
     "129": {
-      "cost": 54,
+      "cost": 53,
       "name": "Ayari",
       "team": "BHA"
     },
@@ -917,7 +917,7 @@
       "team": "FUL"
     },
     "264": {
-      "cost": 55,
+      "cost": 54,
       "name": "Bobb",
       "team": "FUL"
     },
@@ -952,7 +952,7 @@
       "team": "ARS"
     },
     "270": {
-      "cost": 43,
+      "cost": 42,
       "name": "Reed",
       "team": "FUL"
     },
@@ -1247,7 +1247,7 @@
       "team": "IPS"
     },
     "323": {
-      "cost": 43,
+      "cost": 42,
       "name": "McAteer",
       "team": "IPS"
     },
@@ -1372,7 +1372,7 @@
       "team": "LEE"
     },
     "346": {
-      "cost": 63,
+      "cost": 64,
       "name": "Calvert-Lewin",
       "team": "LEE"
     },
@@ -1552,7 +1552,7 @@
       "team": "LIV"
     },
     "379": {
-      "cost": 94,
+      "cost": 93,
       "name": "Isak",
       "team": "LIV"
     },
@@ -2642,7 +2642,7 @@
       "team": "HUL"
     },
     "575": {
-      "cost": 47,
+      "cost": 46,
       "name": "Yirenkyi",
       "team": "COV"
     },
@@ -2782,7 +2782,7 @@
       "team": "ARS"
     },
     "60": {
-      "cost": 58,
+      "cost": 59,
       "name": "Hill",
       "team": "BOU"
     },
@@ -3241,6 +3241,11 @@
       "name": "Ndiaye",
       "team": "LIV"
     },
+    "683": {
+      "cost": 40,
+      "name": "Armer",
+      "team": "MUN"
+    },
     "69": {
       "cost": 59,
       "name": "Scott",
@@ -3382,7 +3387,7 @@
       "team": "BRE"
     },
     "94": {
-      "cost": 59,
+      "cost": 58,
       "name": "Schade",
       "team": "BRE"
     },
@@ -3412,5 +3417,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-13T01:00:00+00:00"
+  "taken_at": "2026-12-14T01:00:00+00:00"
 }
