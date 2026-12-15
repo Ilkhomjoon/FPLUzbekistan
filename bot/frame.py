@@ -15,6 +15,7 @@ og'irligi ishlamaydi, Pillow da esa ishlaydi.
 from __future__ import annotations
 
 import io
+import os
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -22,11 +23,20 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from . import ads, config
 
 FONTS = config.ROOT / "assets" / "fonts"
-BG = (11, 7, 24)
-PANEL = (23, 17, 43)
-LINE = (48, 38, 86)
-INK = (247, 245, 255)
-MUTED = (176, 166, 214)
+# Ikki mavzu: "dark" (standart — post kechqurun chiqadi) va "light" (oq fon). Muhitdan: CHART_THEME=light
+THEMES = {
+    "dark": dict(bg=(11, 7, 24), panel=(23, 17, 43), line=(48, 38, 86), ink=(247, 245, 255),
+                 muted=(176, 166, 214), glow=((58, 28, 128), (0, 74, 58), (44, 22, 104))),
+    "light": dict(bg=(240, 236, 251), panel=(255, 255, 255), line=(224, 216, 242), ink=(23, 15, 51),
+                  muted=(117, 106, 156), glow=((214, 198, 255), (196, 244, 226), (226, 214, 255))),
+}
+THEME = os.getenv("CHART_THEME", "dark").strip().lower()
+
+
+def theme(name: str | None = None) -> dict:
+    return THEMES.get(name or THEME, THEMES["dark"])
+
+
 MINT, CYAN, DEEP = (0, 245, 160), (34, 211, 255), (23, 15, 51)
 HEADER = 0.118       # tasma balandligi — rasm eniga nisbatan
 SIDE = 0.045
@@ -51,12 +61,13 @@ def _gradient(size: tuple[int, int], left: tuple, right: tuple) -> Image.Image:
     return Image.composite(Image.new("RGB", size, right), Image.new("RGB", size, left), ramp)
 
 
-def _background(w: int, h: int) -> Image.Image:
-    img = Image.new("RGB", (w, h), BG)
+def _background(w: int, h: int, t: dict) -> Image.Image:
+    img = Image.new("RGB", (w, h), t["bg"])
     d = ImageDraw.Draw(img)
-    d.ellipse((-w * .30, h * .08, w * .46, h * .08 + w * .78), fill=(58, 28, 128))
-    d.ellipse((w * .62, h * .46, w * 1.28, h * .46 + w * .70), fill=(0, 74, 58))
-    d.ellipse((-w * .32, h - w * .62, w * .34, h + w * .04), fill=(44, 22, 104))
+    violet, mint, violet2 = t["glow"]
+    d.ellipse((-w * .30, h * .08, w * .46, h * .08 + w * .78), fill=violet)
+    d.ellipse((w * .62, h * .46, w * 1.28, h * .46 + w * .70), fill=mint)
+    d.ellipse((-w * .32, h - w * .62, w * .34, h + w * .04), fill=violet2)
     return img.filter(ImageFilter.GaussianBlur(w * .15))
 
 
@@ -95,8 +106,10 @@ def _header(img: Image.Image, w: int, hh: int, tag: str = "") -> None:
 
 
 def compose(body: Image.Image, out_path: str | Path, title: str, subtitle: str = "",
-            tag: str = "") -> Path:
+            tag: str = "", theme_name: str | None = None) -> Path:
     """Matplotlib chizgan shaffof `body` ni ramkaga joylab, PNG qilib saqlaydi."""
+    t = theme(theme_name)
+    PANEL, LINE, INK, MUTED = t["panel"], t["line"], t["ink"], t["muted"]
     body = body.convert("RGBA")
     w = body.width
     side, hh = round(w * SIDE), round(w * HEADER)
@@ -118,7 +131,7 @@ def compose(body: Image.Image, out_path: str | Path, title: str, subtitle: str =
     gap = round(w * .026)
     total = panel_top + panel_h + (gap + strip.height if strip else 0) + gap
 
-    img = _background(w, total)
+    img = _background(w, total, t)
     _header(img, w, hh, tag)
     d = ImageDraw.Draw(img, "RGBA")
     d.text((w / 2, title_top + title_h / 2), title, font=tf, fill=INK, anchor="mm")

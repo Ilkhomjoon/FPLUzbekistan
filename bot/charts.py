@@ -49,6 +49,26 @@ PALETTE = {
     "s2": "#ff5c8f",        # ikkinchi futbolchi
 }
 
+# Oq fondagi mavzu (CHART_THEME=light): oq panel, to'qroq chiziqlar
+PALETTE_LIGHT = {
+    "surface": "#ffffff",
+    "ink": "#170f33",
+    "ink2": "#6f6596",
+    "grid": "#e2daf3",
+    "s1": "#00a86b",
+    "s2": "#dc2468",
+}
+SERIES_LIGHT = ("#00a86b", "#0a86c2", "#d68a00", "#dc2468", "#7c4dff", "#e2703f")
+
+
+def _palette(palette: dict | None) -> dict:
+    return {**(PALETTE_LIGHT if frame.THEME == "light" else PALETTE), **(palette or {})}
+
+
+def _series() -> tuple:
+    return SERIES_LIGHT if frame.THEME == "light" else SERIES
+
+
 # Shriftlar: Barlow Condensed (assets/fonts, OFL). Tor shrift — shuning uchun
 # hamma yozuv FONT_SCALE marta kattalashtiriladi (o'lchamlar DejaVu ga mo'ljallangan edi).
 FONT_FAMILY = "Barlow Condensed"
@@ -395,7 +415,7 @@ def movers_chart(out_path: str | Path, title: str, subtitle: str,
     if not rows:
         raise ValueError("Chart uchun kamida bitta qator kerak")
 
-    c = {**PALETTE, **(palette or {})}
+    c = _palette(palette)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -450,7 +470,7 @@ def _race_panel(fig, gws: list[int], runners: list[Runner], c: dict) -> None:
                 textcoords="offset points", ha="right", va="top",
                 color=c["ink2"], fontsize=RACE_TICK_SIZE, fontweight="bold")
 
-    for runner, colour in zip(runners, SERIES):
+    for runner, colour in zip(runners, _series()):
         ax.plot(gws, runner.ranks, color=colour, linewidth=2.5, zorder=3)
         ax.plot(gws, runner.ranks, "o", color=colour, markersize=7,
                 markeredgecolor=c["surface"], markeredgewidth=1.8, zorder=4)
@@ -498,7 +518,7 @@ def _race_table(fig, runners: list[Runner], c: dict) -> None:
                           color=c["grid"], linewidth=1))
 
     y -= 0.043
-    for index, (runner, colour) in enumerate(zip(runners, SERIES), start=1):
+    for index, (runner, colour) in enumerate(zip(runners, _series()), start=1):
         fig.add_artist(Line2D([0.035, 0.058], [y + 0.005, y + 0.005],
                               color=colour, linewidth=4, solid_capstyle="round"))
         fig.text(RACE_COLS[0][0], y, f"{index}. {plain(runner.name)}", ha="left",
@@ -531,7 +551,7 @@ def race_chart(out_path: str | Path, title: str, subtitle: str,
         raise ValueError(f"Ko'pi bilan {len(SERIES)} ta menejer "
                          f"(berildi: {len(runners)})")
 
-    c = {**PALETTE, **(palette or {})}
+    c = _palette(palette)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -569,7 +589,7 @@ def comparison_chart(out_path: str | Path, title: str, subtitle: str,
         raise ValueError(f"Radar uchun kamida {MIN_METRICS} ko'rsatkich kerak "
                          f"(berildi: {len(metrics)})")
 
-    c = {**PALETTE, **(palette or {})}
+    c = _palette(palette)
     colours = (c["s1"], c["s2"])
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
