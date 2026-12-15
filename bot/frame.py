@@ -49,8 +49,8 @@ def font(kind: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
             f = ImageFont.truetype(str(FONTS / "Unbounded.ttf"), size)
             f.set_variation_by_axes([800])
             return f
-        name = "BarlowCondensed-ExtraBold.ttf" if kind == "tag" else "BarlowCondensed-SemiBold.ttf"
-        return ImageFont.truetype(str(FONTS / name), size)
+        name = {"tag": "ExtraBold", "xb": "ExtraBold", "b": "Bold", "m": "Medium"}.get(kind, "SemiBold")
+        return ImageFont.truetype(str(FONTS / f"BarlowCondensed-{name}.ttf"), size)
     except OSError:                         # shrift fayli yo'q — post baribir chiqsin
         return ImageFont.load_default()
 
@@ -105,53 +105,80 @@ def _header(img: Image.Image, w: int, hh: int, tag: str = "") -> None:
         d.text((w - side - tw / 2, hh / 2), tag, font=f, fill=DEEP, anchor="mm")
 
 
-def compose(body: Image.Image, out_path: str | Path, title: str, subtitle: str = "",
-            tag: str = "", theme_name: str | None = None) -> Path:
-    """Matplotlib chizgan shaffof `body` ni ramkaga joylab, PNG qilib saqlaydi."""
+def canvas(w: int, content_h: int, title: str, subtitle: str = "", tag: str = "",
+           theme_name: str | None = None) -> tuple[Image.Image, int]:
+    """Tayyor ramka: fon, tasma, sarlavha, izoh va ostida homiylar qatori.
+
+    (rasm, mazmun boshlanadigan y) ni qaytaradi; mazmun uchun `content_h` piksel joy
+    qoldirilgan. `title` bo'sh bo'lsa sarlavha qatori chizilmaydi (poster o'zi chizadi).
+    """
     t = theme(theme_name)
-    PANEL, LINE, INK, MUTED = t["panel"], t["line"], t["ink"], t["muted"]
-    body = body.convert("RGBA")
-    w = body.width
     side, hh = round(w * SIDE), round(w * HEADER)
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
-
     size = round(w * .043)                                  # sarlavha eniga sig'guncha kichrayadi
     while size > 16 and probe.textlength(title, font=font("title", size)) > w - 2 * side:
         size -= 1
-    tf = font("title", size)
     sf = font("text", round(w * .0265))
     sub_lines = [line.strip() for line in (subtitle or "").splitlines() if line.strip()]
     sub_step = round(w * .036)
-    title_top = hh + round(w * .040)
-    title_h = round(size * 1.25)
-    panel_top = title_top + title_h + (round(w * .012) + sub_step * len(sub_lines) if sub_lines else 0) + round(w * .030)
-    pad = round(w * .012)
-    panel_h = body.height + 2 * pad
-    strip = ads.render(w - 2 * side, PANEL, INK, LINE) if ads.ENABLED else None
+    y = hh + round(w * .036)
+    title_h = round(size * 1.25) if title else 0
+    sub_h = sub_step * len(sub_lines)
+    top = y + title_h + (round(w * .010) if title and sub_lines else 0) + sub_h + round(w * .028)
+    strip = ads.render(w - 2 * side, t["panel"], t["ink"], t["line"]) if ads.ENABLED else None
     gap = round(w * .026)
-    total = panel_top + panel_h + (gap + strip.height if strip else 0) + gap
+    total = top + content_h + (gap + strip.height if strip else 0) + gap
 
     img = _background(w, total, t)
     _header(img, w, hh, tag)
     d = ImageDraw.Draw(img, "RGBA")
-    d.text((w / 2, title_top + title_h / 2), title, font=tf, fill=INK, anchor="mm")
-    y = title_top + title_h + round(w * .012) + sub_step // 2
+    if title:
+        d.text((w / 2, y + title_h / 2), title, font=font("title", size), fill=t["ink"], anchor="mm")
+        y += title_h + (round(w * .010) if sub_lines else 0)
+    y += sub_step // 2
     for line in sub_lines:
         text = line
         while len(text) > 4 and d.textlength(text, font=sf) > w - 2 * side:
             text = text[:-2].rstrip() + "…"
-        d.text((w / 2, y), text, font=sf, fill=MUTED, anchor="mm")
+        d.text((w / 2, y), text, font=sf, fill=t["muted"], anchor="mm")
         y += sub_step
-
-    radius = round(w * .028)
-    d.rounded_rectangle((side // 2, panel_top, w - side // 2, panel_top + panel_h), radius,
-                        fill=PANEL, outline=LINE, width=2)
-    img.paste(body, (0, panel_top + pad), body)
     if strip:
-        img.paste(strip, (side, panel_top + panel_h + gap), strip)
+        img.paste(strip, (side, top + content_h + gap), strip)
+    return img, top
+
+
+def watermark(img: Image.Image, cx: float, cy: float, width: float, alpha: float = 0.09) -> None:
+    """Xira logotip (suv belgisi) — mazmunning o'rtasida turadi, rasmni kesib olib tashlab bo'lmaydi."""
+    logo_file = Path(config.CHART_LOGO)
+    if not logo_file.is_file():
+        return
+    logo = Image.open(logo_file).convert("RGBA")
+    k = width / logo.width
+    logo = logo.resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS)
+    logo.putalpha(logo.getchannel("A").point(lambda v: round(v * alpha)))
+    img.paste(logo, (round(cx - logo.width / 2), round(cy - logo.height / 2)), logo)
+
+
+def save(img: Image.Image, out_path: str | Path) -> Path:
     out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path)
     return out_path
+
+
+def compose(body: Image.Image, out_path: str | Path, title: str, subtitle: str = "",
+            tag: str = "", theme_name: str | None = None) -> Path:
+    """Matplotlib chizgan shaffof `body` ni ramkaga joylab, PNG qilib saqlaydi (eski uslub)."""
+    t = theme(theme_name)
+    body = body.convert("RGBA")
+    w = body.width
+    side, pad = round(w * SIDE), round(w * .012)
+    img, top = canvas(w, body.height + 2 * pad, title, subtitle, tag, theme_name)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle((side // 2, top, w - side // 2, top + body.height + 2 * pad), round(w * .028),
+                        fill=t["panel"], outline=t["line"], width=2)
+    img.paste(body, (0, top + pad), body)
+    return save(img, out_path)
 
 
 def body_image(fig, crop: tuple[float, float]) -> Image.Image:

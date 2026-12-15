@@ -33,7 +33,9 @@ import matplotlib.pyplot as plt
 import matplotlib.text
 from matplotlib.lines import Line2D
 
-from . import config, frame
+import os
+
+from . import config, frame, posters
 
 log = logging.getLogger(__name__)
 
@@ -67,6 +69,11 @@ def _palette(palette: dict | None) -> dict:
 
 def _series() -> tuple:
     return SERIES_LIGHT if frame.THEME == "light" else SERIES
+
+
+# Uslub: "poster" (standart) — to'liq Pillow bilan chizilgan infografika (bot/posters.py);
+# "classic" — matplotlib grafigi ramka ichida. Muhitdan: CHART_STYLE=classic
+STYLE = os.getenv("CHART_STYLE", "poster").strip().lower()
 
 
 # Shriftlar: Barlow Condensed (assets/fonts, OFL). Tor shrift — shuning uchun
@@ -418,6 +425,9 @@ def movers_chart(out_path: str | Path, title: str, subtitle: str,
     c = _palette(palette)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if STYLE != "classic":
+        return posters.movers(out_path, plain(title), plain(subtitle), rows, legend,
+                              tuple(head for _, _, head in MOVERS_COLS[1:]))
 
     fig = plt.figure(figsize=MOVERS_FIG, dpi=150, facecolor=c["surface"])
     try:
@@ -554,6 +564,10 @@ def race_chart(out_path: str | Path, title: str, subtitle: str,
     c = _palette(palette)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if STYLE != "classic":
+        clean = [Runner(plain(r.name), r.ranks, r.cells, plain(r.label)) for r in runners]
+        return posters.race(out_path, plain(title), plain(subtitle), gws, clean,
+                            tuple(head for _, _, head in RACE_COLS[1:]), code)
 
     fig = plt.figure(figsize=RACE_FIG, dpi=150, facecolor=c["surface"])
     try:
@@ -593,6 +607,9 @@ def comparison_chart(out_path: str | Path, title: str, subtitle: str,
     colours = (c["s1"], c["s2"])
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if STYLE != "classic":
+        return posters.compare(out_path, plain(title), plain(subtitle), plain(name_a), plain(name_b), metrics,
+                               gws, series_a, series_b, trend_title)
 
     fig = plt.figure(figsize=(FIG_W, FIG_H), dpi=150, facecolor=c["surface"])
     try:
