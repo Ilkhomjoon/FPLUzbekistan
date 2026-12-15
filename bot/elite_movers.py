@@ -1,4 +1,4 @@
-"""“Kuchlilar nimani olyapti” — top-1000 egaligidagi harakat charti.
+"""“Yetakchilar kimlarni olyapti” — top-1000 egaligidagi harakat charti.
 
 Nima ko'rsatiladi
 -----------------
@@ -183,7 +183,7 @@ def build(rows: list[Mover], events: list[int], out_path: Path,
         subtitle += f"\nHisob GW{cohort}dagi TOP-1000 asosida"
     return charts.movers_chart(
         out_path,
-        title="Kuchlilar kimlarni olyapti?",
+        title="Yetakchilar kimlarni olyapti?",
         subtitle=subtitle,
         rows=moves,
         # ikkita doira — bitta ko'rsatkich ikki paytda, romb esa boshqasi

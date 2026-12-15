@@ -290,7 +290,7 @@ ELITE_HISTORY_MIN = _float("ELITE_HISTORY_MIN", 1.0)   # shundan past egalik yoz
 ELITE_HISTORY_KEEP = _int("ELITE_HISTORY_KEEP", 15)    # oxirgi nechta tur saqlansin
 
 
-# --- "Kuchlilar nimani olyapti" (top-1000 egaligidagi harakat) ---
+# --- "Yetakchilar kimlarni olyapti" (top-1000 egaligidagi harakat) ---
 MOVERS_STATE_FILE = DATA_DIR / "elite_movers.json"
 MOVERS_HASHTAG = os.getenv("MOVERS_HASHTAG", "#TopMovers")
 MOVERS_WINDOW = _int("MOVERS_WINDOW", 3)           # necha turlik o'zgarishga qaraymiz

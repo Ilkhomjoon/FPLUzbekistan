@@ -90,7 +90,7 @@ RACE_CODE_Y = 0.107
 RACE_CODE_FONT = "DejaVu Sans Mono"
 
 
-# "Kuchlilar nimani olyapti" charti — pastroq, chunki radar yo'q
+# "Yetakchilar kimlarni olyapti" charti — pastroq, chunki radar yo'q
 MOVERS_FIG = (7.6, 8.4)
 MOVERS_AX = (0.30, 0.480, 0.60, 0.300)
 MOVERS_LEGEND_Y = 0.804
