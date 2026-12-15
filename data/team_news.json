@@ -1,39 +1,6 @@
 {
-  "checked_at": "2026-12-15T09:35:33+00:00",
-  "pending": {
-    "112": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Illness - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "295": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Thigh injury - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "428": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Unspecified injury - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "87": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Illness - 75% chance of playing",
-        "status": "d"
-      }
-    }
-  },
+  "checked_at": "2026-12-15T10:35:31+00:00",
+  "pending": {},
   "players": {
     "1": {
       "chance": 100,
@@ -61,9 +28,9 @@
       "status": "a"
     },
     "112": {
-      "chance": 100,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Illness - 75% chance of playing",
+      "status": "d"
     },
     "115": {
       "chance": null,
@@ -236,9 +203,9 @@
       "status": "a"
     },
     "295": {
-      "chance": 100,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Thigh injury - 75% chance of playing",
+      "status": "d"
     },
     "305": {
       "chance": 100,
@@ -386,9 +353,9 @@
       "status": "a"
     },
     "428": {
-      "chance": null,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Unspecified injury - 75% chance of playing",
+      "status": "d"
     },
     "449": {
       "chance": 100,
@@ -541,9 +508,9 @@
       "status": "a"
     },
     "87": {
-      "chance": null,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Illness - 75% chance of playing",
+      "status": "d"
     },
     "88": {
       "chance": null,
