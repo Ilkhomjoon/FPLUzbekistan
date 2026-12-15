@@ -31,7 +31,7 @@ import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from . import config
+from . import ads, config
 
 log = logging.getLogger(__name__)
 
@@ -400,6 +400,7 @@ def movers_chart(out_path: str | Path, title: str, subtitle: str,
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
         fig.savefig(out_path, facecolor=c["surface"])
+        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
     finally:
         plt.close(fig)
     return out_path
@@ -542,6 +543,7 @@ def race_chart(out_path: str | Path, title: str, subtitle: str,
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
         fig.savefig(out_path, facecolor=c["surface"])
+        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
     finally:
         plt.close(fig)
     return out_path
@@ -596,6 +598,7 @@ def comparison_chart(out_path: str | Path, title: str, subtitle: str,
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
         fig.savefig(out_path, facecolor=c["surface"])
+        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
     finally:
         plt.close(fig)
     return out_path
