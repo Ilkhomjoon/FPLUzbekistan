@@ -58,8 +58,13 @@ def _cell(path: Path, w: int, h: int) -> Image.Image:
     flat = Image.new("RGBA", ad.size, (255, 255, 255, 255))
     flat.alpha_composite(ad)
     ad = flat.convert("RGB")
-    cell = Image.new("RGB", (w, h), ad.getpixel((min(2, ad.width - 1), min(2, ad.height - 1))))
-    k = min(w * LOGO_BOX[0] / ad.width, h * LOGO_BOX[1] / ad.height)
+    # to'rt burchagi bir xil rangda bo'lsa — katak foni o'sha, aks holda oq (shaffof logo katakni bo'yab qo'ymasin)
+    corners = [ad.getpixel((x, y)) for x in (min(2, ad.width - 1), max(0, ad.width - 3))
+               for y in (min(2, ad.height - 1), max(0, ad.height - 3))]
+    plain = all(abs(p - q) <= 12 for c in corners[1:] for p, q in zip(c, corners[0]))
+    cell = Image.new("RGB", (w, h), corners[0] if plain else (255, 255, 255))
+    wide = 0.80 if ad.width > 4 * ad.height else LOGO_BOX[0]      # cho'zinchoq logo mayda chiqmasin
+    k = min(w * wide / ad.width, h * LOGO_BOX[1] / ad.height)
     ad = ad.resize((max(1, round(ad.width * k)), max(1, round(ad.height * k))), Image.LANCZOS)
     cell.paste(ad, ((w - ad.width) // 2, (h - ad.height) // 2))
     return cell
