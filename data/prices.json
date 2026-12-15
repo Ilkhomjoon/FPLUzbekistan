@@ -32,7 +32,7 @@
       "team": "BRE"
     },
     "104": {
-      "cost": 48,
+      "cost": 47,
       "name": "Onyeka",
       "team": "COV"
     },
@@ -587,7 +587,7 @@
       "team": "CRY"
     },
     "204": {
-      "cost": 43,
+      "cost": 42,
       "name": "Mitchell",
       "team": "CRY"
     },
@@ -1172,7 +1172,7 @@
       "team": "IPS"
     },
     "31": {
-      "cost": 47,
+      "cost": 46,
       "name": "Konsa",
       "team": "ARS"
     },
@@ -1307,7 +1307,7 @@
       "team": "LEE"
     },
     "334": {
-      "cost": 53,
+      "cost": 54,
       "name": "Muharemović",
       "team": "LEE"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 80,
+      "cost": 81,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -2027,7 +2027,7 @@
       "team": "NEW"
     },
     "464": {
-      "cost": 58,
+      "cost": 57,
       "name": "Wissa",
       "team": "NEW"
     },
@@ -3007,7 +3007,7 @@
       "team": "BOU"
     },
     "640": {
-      "cost": 55,
+      "cost": 54,
       "name": "Flemming",
       "team": "IPS"
     },
@@ -3417,5 +3417,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-14T01:00:00+00:00"
+  "taken_at": "2026-12-15T01:00:00+00:00"
 }
