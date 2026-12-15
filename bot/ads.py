@@ -39,7 +39,12 @@ def files() -> list[Path]:
 
 
 def _font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Matplotlib bilan keladigan DejaVu Sans Bold — alohida shrift fayli kerak emas."""
+    """Barlow Condensed Bold (assets/fonts); u bo'lmasa — matplotlib bilan keladigan DejaVu Sans Bold."""
+    try:
+        return ImageFont.truetype(str(config.ROOT / "assets" / "fonts" / "BarlowCondensed-Bold.ttf"),
+                                  round(size * 1.25))
+    except OSError:
+        pass
     try:
         from matplotlib import font_manager
         return ImageFont.truetype(font_manager.findfont("DejaVu Sans:bold"), size)
@@ -64,23 +69,13 @@ def _mix(a: tuple, b: tuple, t: float) -> tuple:
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def add_strip(path: str | Path, surface: str = "#12161c", ink: str = "#f0efec",
-              grid: str = "#333a44") -> Path:
-    """PNG ostiga reklama tasmasini qo'shadi (faylni o'z joyida qayta yozadi)."""
-    path = Path(path)
-    if not ENABLED:
-        return path
-    bg, fg, line = (ImageColor.getrgb(c) for c in (surface, ink, grid))
-    chart = Image.open(path).convert("RGB")
-    w, h = chart.size
-    strip_h, side = round(w * STRIP_H), round(w * SIDE)
-    gap = round(strip_h * 0.28)
-    img = Image.new("RGB", (w, h + strip_h + 2 * gap), bg)
-    img.paste(chart, (0, 0))
-
+def render(width: int, surface="#12161c", ink="#f0efec", grid="#333a44") -> Image.Image:
+    """Tasmaning o'zi — burchaklari yumaloq RGBA rasm (eni `width`). Ranglar hex yoki (r, g, b)."""
+    bg, fg, line = (ImageColor.getrgb(c) if isinstance(c, str) else tuple(c) for c in (surface, ink, grid))
+    sw = width
+    strip_h = round(sw * STRIP_H / (1 - 2 * SIDE))
     ads = files()
     cells = len(ads) + (1 if len(ads) < FILL_UNTIL else 0)
-    sw = w - 2 * side
     cw = sw / cells
     strip = Image.new("RGB", (sw, strip_h), _mix(bg, fg, 0.06))
     for i, f in enumerate(ads):
@@ -96,7 +91,7 @@ def add_strip(path: str | Path, surface: str = "#12161c", ink: str = "#f0efec",
         x0 = round(cw * len(ads))
         fw = sw - x0
         edge = _mix(bg, fg, 0.38)
-        dash = max(8, round(w * 0.010))
+        dash = max(8, round(sw * 0.011))
         for x in range(x0 + 2 * dash, sw - 2 * dash, 2 * dash):   # uzuq-uzuq hoshiya
             d.line((x, 2, x + dash, 2), fill=edge, width=2)
             d.line((x, strip_h - 3, x + dash, strip_h - 3), fill=edge, width=2)
@@ -116,8 +111,25 @@ def add_strip(path: str | Path, surface: str = "#12161c", ink: str = "#f0efec",
     radius = round(strip_h * 0.26)
     mask = Image.new("L", strip.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, strip_h - 1), radius, fill=255)
-    img.paste(strip, (side, h + gap), mask)
-    ImageDraw.Draw(img).rounded_rectangle((side, h + gap, side + sw - 1, h + gap + strip_h - 1), radius,
-                                          outline=line, width=2)
+    out = strip.convert("RGBA")
+    out.putalpha(mask)
+    ImageDraw.Draw(out).rounded_rectangle((0, 0, sw - 1, strip_h - 1), radius, outline=line + (255,), width=2)
+    return out
+
+
+def add_strip(path: str | Path, surface: str = "#12161c", ink: str = "#f0efec",
+              grid: str = "#333a44") -> Path:
+    """Tayyor PNG ostiga reklama tasmasini qo'shadi (faylni o'z joyida qayta yozadi)."""
+    path = Path(path)
+    if not ENABLED:
+        return path
+    chart = Image.open(path).convert("RGB")
+    w, h = chart.size
+    side = round(w * SIDE)
+    strip = render(w - 2 * side, surface, ink, grid)
+    gap = round(strip.height * 0.28)
+    img = Image.new("RGB", (w, h + strip.height + 2 * gap), ImageColor.getrgb(surface))
+    img.paste(chart, (0, 0))
+    img.paste(strip, (side, h + gap), strip)
     img.save(path)
     return path

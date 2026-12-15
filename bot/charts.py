@@ -27,28 +27,43 @@ import matplotlib
 
 matplotlib.use("Agg")  # ekran yo'q — fayl sifatida chizamiz
 
+import matplotlib.font_manager
 import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
+import matplotlib.text
 from matplotlib.lines import Line2D
 
-from . import ads, config
+from . import config, frame
 
 log = logging.getLogger(__name__)
 
-# Qorong'u mavzu. Post kechqurun (21:00 atrofida) chiqadi — o'sha paytda
-# telefonlar qorong'u rejimda bo'ladi va oq rasm ko'zni qamashtiradi.
+# "Matchday" uslubi (fpl-analytics botidagi kartalar bilan bir xil): to'q binafsha
+# panel, yalpiz va pushti chiziqlar. Qorong'u mavzu saqlangan — post kechqurun
+# chiqadi, o'sha paytda telefonlar qorong'u rejimda bo'ladi.
 PALETTE = {
-    "surface": "#12161c",   # fon
-    "ink": "#f0efec",       # asosiy matn
-    "ink2": "#c3c2b7",      # yordamchi matn
-    "grid": "#333a44",      # to'r chiziqlari
-    "s1": "#3987e5",        # birinchi futbolchi
-    "s2": "#d95926",        # ikkinchi futbolchi
+    "surface": "#17112b",   # panel (matplotlib qismi shuning ustida turadi)
+    "ink": "#f7f5ff",       # asosiy matn
+    "ink2": "#b7aede",      # yordamchi matn
+    "grid": "#3a2f66",      # to'r chiziqlari
+    "s1": "#00f5a0",        # birinchi futbolchi
+    "s2": "#ff5c8f",        # ikkinchi futbolchi
 }
+
+# Shriftlar: Barlow Condensed (assets/fonts, OFL). Tor shrift — shuning uchun
+# hamma yozuv FONT_SCALE marta kattalashtiriladi (o'lchamlar DejaVu ga mo'ljallangan edi).
+FONT_FAMILY = "Barlow Condensed"
+FONT_SCALE = 1.24
+for _file in sorted((config.ROOT / "assets" / "fonts").glob("BarlowCondensed-*.ttf")):
+    matplotlib.font_manager.fontManager.addfont(str(_file))
+# Qirqish chegaralari (figura balandligining ulushi): sarlavha va pastki logotip
+# endi ramkada (bot/frame.py) — matplotlib qismidan faqat grafik va jadval olinadi.
+CROP_MOVERS = (0.840, 0.090)
+CROP_RACE = (0.850, 0.072)
+CROP_COMPARE = (0.900, 0.060)
 
 FIG_W, FIG_H = 7.6, 11.4      # dyuym; 150 dpi da 1140x1710 px
 RADAR = (0.215, 0.505, 0.57, 0.335)   # (x, y, kenglik, balandlik)
-TREND = (0.105, 0.302, 0.845, 0.118)
+TREND = (0.105, 0.314, 0.845, 0.106)   # pastki yorliqlar jadval sarlavhasiga tegmasin
 TREND_TITLE_Y = 0.432
 TABLE_TOP = 0.232
 TABLE_STEP = 0.027
@@ -59,7 +74,7 @@ MIN_METRICS = 3               # uchburchakdan kam radar bo'lmaydi
 # Qorong'u fonda tekshirilgan: eng yaqin juftlik CVD bo'yicha dE 8.4, oddiy
 # ko'rish bo'yicha 19.3, hammasi fon bilan 3:1 dan yuqori kontrastda.
 # Shunga qaramay rang yolg'iz qolmaydi — har chiziqning oxirida ismi yoziladi.
-SERIES = ("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300")
+SERIES = ("#00f5a0", "#22d3ff", "#ffc857", "#ff5c8f", "#a78bfa", "#ff9166")
 
 # Poyga charti
 RACE_FIG = (7.6, 10.0)
@@ -196,7 +211,7 @@ def _radar(fig, metrics: list[Metric], colours: tuple[str, str], c: dict) -> Non
     closed = angles + angles[:1]
 
     x, y, w, h = RADAR
-    ax = fig.add_axes([x, y, w, h], polar=True, facecolor=c["surface"])
+    ax = fig.add_axes([x, y, w, h], polar=True, facecolor="none")
     ax.set_theta_offset(math.pi / 2)   # birinchi ko'rsatkich tepada
     ax.set_theta_direction(-1)         # soat yo'nalishi bo'yicha
     ax.set_ylim(0, 1.0)
@@ -228,7 +243,7 @@ def _radar(fig, metrics: list[Metric], colours: tuple[str, str], c: dict) -> Non
 
 def _trend(fig, gws: list[int], series_a: list[int], series_b: list[int],
            colours: tuple[str, str], c: dict, title: str) -> None:
-    ax = fig.add_axes(list(TREND), facecolor=c["surface"])
+    ax = fig.add_axes(list(TREND), facecolor="none")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(c["grid"])
@@ -291,7 +306,7 @@ def _xticks(limit: float) -> list[int]:
 
 
 def _movers_panel(fig, rows: list[Move], c: dict) -> None:
-    ax = fig.add_axes(list(MOVERS_AX), facecolor=c["surface"])
+    ax = fig.add_axes(list(MOVERS_AX), facecolor="none")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(c["grid"])
@@ -361,6 +376,16 @@ def _movers_table(fig, rows: list[Move], c: dict) -> None:
         y -= MOVERS_TABLE_STEP
 
 
+def _finish(fig, out_path: Path, title: str, subtitle: str, crop: tuple[float, float],
+            tag: str = "") -> Path:
+    """Yozuvlarni Barlow Condensed ga o'tkazib, figurani ramkaga joylaydi (bot/frame.py)."""
+    for text in fig.findobj(matplotlib.text.Text):
+        if text.get_fontfamily()[0] != RACE_CODE_FONT:          # liga kodi — teng enli shriftda qoladi
+            text.set_fontfamily(FONT_FAMILY)
+        text.set_fontsize(text.get_fontsize() * FONT_SCALE)
+    return frame.compose(frame.body_image(fig, crop), out_path, plain(title), plain(subtitle), tag)
+
+
 def movers_chart(out_path: str | Path, title: str, subtitle: str,
                  rows: list[Move],
                  legend: tuple[str, str, str] = ("3 tur oldin", "hozir (top-1000)",
@@ -376,12 +401,6 @@ def movers_chart(out_path: str | Path, title: str, subtitle: str,
 
     fig = plt.figure(figsize=MOVERS_FIG, dpi=150, facecolor=c["surface"])
     try:
-        fig.text(0.5, 0.957, plain(title), ha="center", color=c["ink"],
-                 fontsize=24, fontweight="bold")
-        if subtitle:
-            fig.text(0.5, 0.930, plain(subtitle), ha="center", va="top", color=c["ink2"],
-                     fontsize=12.5, linespacing=1.45)
-
         _movers_legend(fig, c, legend)
         _movers_panel(fig, rows, c)
         _movers_table(fig, rows, c)
@@ -395,19 +414,17 @@ def movers_chart(out_path: str | Path, title: str, subtitle: str,
             height = _logo_height(fig, image, width)
             _logo_axes(fig, 0.5 - width / 2, 0.408 - height / 2, width,
                        image, alpha=0.12, zorder=2.5)
-            _logo_axes(fig, 0.5 - 0.27 / 2, 0.022, 0.27, image)
         else:
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
-        fig.savefig(out_path, facecolor=c["surface"])
-        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
+        _finish(fig, out_path, title, subtitle, CROP_MOVERS, "TOP-1000")
     finally:
         plt.close(fig)
     return out_path
 
 
 def _race_panel(fig, gws: list[int], runners: list[Runner], c: dict) -> None:
-    ax = fig.add_axes(list(RACE_AX), facecolor=c["surface"])
+    ax = fig.add_axes(list(RACE_AX), facecolor="none")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(c["grid"])
@@ -520,12 +537,6 @@ def race_chart(out_path: str | Path, title: str, subtitle: str,
 
     fig = plt.figure(figsize=RACE_FIG, dpi=150, facecolor=c["surface"])
     try:
-        fig.text(0.5, 0.960, plain(title), ha="center", color=c["ink"],
-                 fontsize=24, fontweight="bold")
-        if subtitle:
-            fig.text(0.5, 0.928, plain(subtitle), ha="center", va="top",
-                     color=c["ink2"], fontsize=12.5, linespacing=1.45)
-
         _race_panel(fig, gws, runners, c)
         _race_table(fig, runners, c)
         if code:
@@ -538,12 +549,10 @@ def race_chart(out_path: str | Path, title: str, subtitle: str,
             height = _logo_height(fig, image, width)
             _logo_axes(fig, 0.5 - width / 2, 0.425 - height / 2, width,
                        image, alpha=0.12, zorder=2.5)
-            _logo_axes(fig, 0.5 - 0.24 / 2, 0.014, 0.24, image)
         else:
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
-        fig.savefig(out_path, facecolor=c["surface"])
-        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
+        _finish(fig, out_path, title, subtitle, CROP_RACE, "POYGA")
     finally:
         plt.close(fig)
     return out_path
@@ -567,12 +576,6 @@ def comparison_chart(out_path: str | Path, title: str, subtitle: str,
 
     fig = plt.figure(figsize=(FIG_W, FIG_H), dpi=150, facecolor=c["surface"])
     try:
-        fig.text(0.5, 0.963, plain(title), ha="center", color=c["ink"],
-                 fontsize=24, fontweight="bold")
-        if subtitle:
-            fig.text(0.5, 0.932, plain(subtitle), ha="center", va="top", color=c["ink2"],
-                     fontsize=12.5, linespacing=1.6)
-
         _radar(fig, metrics, colours, c)
 
         mark = logo_path()
@@ -592,13 +595,10 @@ def comparison_chart(out_path: str | Path, title: str, subtitle: str,
 
         _table(fig, name_a, name_b, metrics, colours, c)
 
-        if image is not None:
-            _logo_axes(fig, 0.5 - 0.27 / 2, 0.008, 0.27, image)
-        else:
+        if image is None:
             log.warning("Logotip topilmadi (%s) — rasm logosiz chiqadi", config.CHART_LOGO)
 
-        fig.savefig(out_path, facecolor=c["surface"])
-        ads.add_strip(out_path, c["surface"], c["ink"], c["grid"])   # ostida homiylar qatori
+        _finish(fig, out_path, title, subtitle, CROP_COMPARE, "SOLISHTIRISH")
     finally:
         plt.close(fig)
     return out_path
