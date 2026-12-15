@@ -181,7 +181,7 @@ class BehindTest(unittest.TestCase):
             race.build(managers, race.common_events(managers), "L", Path(tmp) / "x.png")
         self.assertEqual(chart.call_args.kwargs["title"], "FPLUzbekistan Poygasi")
         self.assertEqual(chart.call_args.kwargs["code"], "hv7h9c")
-        self.assertIn("ushbu menejer", chart.call_args.kwargs["subtitle"])
+        self.assertIn("shuncha oldinda", chart.call_args.kwargs["subtitle"])
 
     def test_no_code_means_no_block(self):
         managers = _six()
@@ -382,7 +382,7 @@ class CaptionTest(unittest.TestCase):
         managers = _six()
         text = race.caption(managers, [1, 10])
         self.assertIn("Sardor T.", text)
-        self.assertIn("(7 orqada)", text)
+        self.assertIn("(7 ochko ortda)", text)
         self.assertIn("Team 101", text)      # jamoa nomi ham ko'rinadi
         self.assertIn(config.RACE_HASHTAG, text)
         self.assertLessEqual(len(text), 1024)

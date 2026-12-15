@@ -206,7 +206,7 @@ def _fixture_block(fx: dict, players: dict, teams: dict, defcon: dict[int, int] 
             lines.append(f"<i>… yana {hidden} ta teng natija</i>")
     elif not finished:
         lines.append("")
-        lines.append("<i>hali bonus yo'q</i>")
+        lines.append("<i>bonus ochkolari hozircha yo'q</i>")
 
     if config.SHOW_DEFCON and defcon:
         names = sorted(
@@ -263,8 +263,8 @@ def _live_post(
     else:
         status = config.WAIT_LABEL
 
-    title = f"{status} · GW{gw} — Bonus ochkolar" if gw else f"{status} · Bonus ochkolar"
-    head = f"<b>{title}</b>\n🔄 So'ngi yangilanish: {stamp}"
+    title = f"{status} · GW{gw} — bonus ochkolari" if gw else f"{status} · bonus ochkolari"
+    head = f"<b>{title}</b>\n🔄 So'nggi yangilanish: {stamp}"
 
     all_done = bool(fixtures) and all(_done(f) for f in fixtures)
 
@@ -336,9 +336,9 @@ def deadline_stats_post(gw: int, scans, players: dict, teams: dict,
                         overall_captain=None, overall_chip_counts=None) -> str:
     """scans: [(label, LeagueScan), ...] — liga tartibida."""
     top_n = config.STATS_TOP_N
-    blocks = [f"📊 <b>GW{gw} Statistikasi</b>"]
+    blocks = [f"📊 <b>GW{gw} statistikasi</b>"]
 
-    captain_block = ["👑 <b>Eng ko'p sardor qilinganlar</b>"]
+    captain_block = ["👑 <b>Eng ko'p kapitan etib tanlangan futbolchilar</b>"]
     for label, scan in scans:
         captain_block.append("")
         captain_block.append(f"<b>{label}</b> ({num(scan.scanned)} ta jamoa)")
@@ -389,8 +389,9 @@ def price_watch_post(rises: list[dict], falls: list[dict], stamp: str) -> str:
     blocks.append("\n".join(["📉 <b>Narxi tushishi mumkin</b>"] + _watch_lines(falls)))
 
     blocks.append(
-        f"ℹ️ {config.PRICE_WATCH_SURE}% dan oshganlar o'zgarishi kutiladi. "
-        "Narxlar tunda yangilanadi — oxirgi soatlarda ko'rsatkich o'zgarishi mumkin."
+        f"ℹ️ Ko'rsatkichi {config.PRICE_WATCH_SURE}% dan oshgan futbolchilarning narxi "
+        "o'zgarishi kutilmoqda. Narxlar tunda yangilanadi, ko'rsatkichlar esa "
+        "ungacha o'zgarishi mumkin."
     )
     blocks.append(f"{config.tags(config.PRICE_WATCH_HASHTAG)}\n\n{config.footer()}")
     return "\n\n".join(blocks)
@@ -417,7 +418,7 @@ def _behind(value: int | None) -> str:
 
 def _league_block(review, gw: int) -> str:
     lines = [f"<b>{review.label} · {num(review.total_managers)} ta jamoa</b>",
-             f"O'rtacha: {review.average:.0f} ochko"]
+             f"O'rtacha natija: {review.average:.0f} ochko"]
 
     if review.best:
         lines.append("")
@@ -438,7 +439,7 @@ def _league_block(review, gw: int) -> str:
 
     if review.riser:
         lines.append("")
-        lines.append(f"📈 Eng katta ko'tarilish: {manager_link(review.riser, gw)} — "
+        lines.append(f"📈 Eng ko'p pog'ona ko'tarilgan: {manager_link(review.riser, gw)} — "
                      f"{num(review.riser.last_rank)} → {num(review.riser.rank)} "
                      f"(+{num(review.riser.climb)})")
     return "\n".join(lines)
@@ -454,7 +455,7 @@ def _news_line(change, teams: dict) -> list[str]:
 
     if change.recovered:
         _, was = STATUS_LABELS.get(change.was_status, ("", change.was_status))
-        head = f"{emoji} {who} · {change.owned:.1f}% — tayyor (ilgari: {esc(was)})"
+        head = f"{emoji} {who} · {change.owned:.1f}% — o'yinga tayyor (avvalgi holati: {esc(was)})"
     else:
         head = f"{emoji} {who} · {change.owned:.1f}% — {esc(label)}"
         if change.chance is not None and change.status != "a":
@@ -479,7 +480,7 @@ def team_news_post(changes: list, teams: dict, deadline_in: int | None = None) -
     if deadline_in is not None:
         hours, minutes = divmod(max(0, deadline_in), 60)
         left = f"{hours} soat {minutes} daqiqa" if hours else f"{minutes} daqiqa"
-        head.append(f"⏳ Deadline'gacha {left}")
+        head.append(f"⏳ Deadlinegacha {left}")
     else:
         head.append(f"🕘 {now_local().strftime('%H:%M')} holatiga ko'ra")
 
@@ -496,9 +497,9 @@ def differentials_post(gw: int, next_gw: int, picks, teams: dict) -> str:
               f"<i>GW{gw} natijalari va egalik foizi asosida</i>"]
 
     if picks.low_owned:
-        lines = [f"<b>🔥 Egalik foizi kam ammo ko'proq ochko bergan</b>",
-                 f"<i>Egalik {config.DIFF_MAX_OWN:.0f}% dan past, "
-                 f"GW{gw} da {config.DIFF_MIN_POINTS}+ ochko</i>", ""]
+        lines = [f"<b>🔥 Kam tanlangan, ko'p ochko to'plagan futbolchilar</b>",
+                 f"<i>Egalik foizi {config.DIFF_MAX_OWN:.0f}% dan past, "
+                 f"GW{gw}da {config.DIFF_MIN_POINTS}+ ochko</i>", ""]
         for d in picks.low_owned:
             lines.append(f"{d.points} | {d.label(teams)} {price(d.cost)} — {d.owned:.1f}%")
         blocks.append("\n".join(lines))
@@ -509,8 +510,8 @@ def differentials_post(gw: int, next_gw: int, picks, teams: dict) -> str:
         span = list(getattr(picks, "window", []) or [])
         label = (f"GW{span[0]}-GW{span[-1]}" if len(span) > 1
                  else f"oxirgi {config.DIFF_RECENT_GWS} tur")
-        lines = [f"<b>👑 Top-{size} ning yashirin qurollari</b>",
-                 f"<i>Ularda bor, boshqalarda yo'q — va {label} da "
+        lines = [f"<b>👑 Top-{size} menejerlarining yashirin qurollari</b>",
+                 f"<i>Yetakchilarda ko'p, boshqalarda kam — {label} davomida "
                  f"{config.DIFF_RECENT_MIN}+ ochko to'plagan</i>", ""]
         for d in picks.top100:
             lines.append(f"{d.label(teams)} {price(d.cost)} — "
@@ -522,7 +523,7 @@ def differentials_post(gw: int, next_gw: int, picks, teams: dict) -> str:
 
     if picks.rising:
         lines = ["<b>📈 Kech qolmang</b>",
-                 "<i>Hali differential, lekin tez template'ga aylanyapti</i>", ""]
+                 "<i>Hali differential, ammo tezda ommaviy tanlovga aylanmoqda</i>", ""]
         for d in picks.rising:
             lines.append(f"{d.label(teams)} — bu hafta <b>+{num(d.transfers_in)}</b> transfer "
                          f"({d.owned:.1f}%)")
@@ -536,7 +537,7 @@ def differentials_post(gw: int, next_gw: int, picks, teams: dict) -> str:
 
     if picks.local:
         lines = [f"<b>🇺🇿 {picks.local_label}</b>",
-                 f"<i>{num(picks.local_scanned)} ta jamoa tekshirildi</i>", ""]
+                 f"<i>{num(picks.local_scanned)} ta jamoa tahlil qilindi</i>", ""]
         for d in picks.local:
             lines.append(f"{d.label(teams)} — {num(d.local_count)} ta jamoada "
                          f"({d.local:.1f}%) · dunyoda {d.owned:.1f}%")
@@ -550,8 +551,8 @@ def differentials_poll(next_gw: int, picks, teams: dict) -> tuple[str, list[str]
     """So'rovnoma: savol va variantlar (oddiy matn, HTML emas)."""
     # Ko'p javobli so'rovnomada Telegram buni o'zi aytmaydi — "kim(lar)ni"
     # degan qisqa ishora yetarli.
-    who = "kim(lar)ni" if config.DIFF_POLL_MULTI else "kimni"
-    question = f"GW{next_gw} ga {who} olasiz?"
+    who = "kimlarni" if config.DIFF_POLL_MULTI else "kimni"
+    question = f"GW{next_gw} uchun {who} tarkibingizga qo'shasiz?"
     options: list[str] = []
     seen: set[int] = set()
     # Avval 👑 bo'limi — kuchli menejerlarda bor differentiallar. So'rovnoma
@@ -577,9 +578,9 @@ def gw_review_post(gw: int, event: dict, players: dict, leader, reviews) -> str:
 
     overall = ["<b>🌍 Overall</b>"]
     if event.get("average_entry_score") is not None:
-        overall.append(f"O'rtacha: {num(int(event['average_entry_score']))} ochko")
+        overall.append(f"O'rtacha natija: {num(int(event['average_entry_score']))} ochko")
     if event.get("highest_score") is not None:
-        overall.append(f"Eng yuqori: {num(int(event['highest_score']))} ochko")
+        overall.append(f"Eng yuqori natija: {num(int(event['highest_score']))} ochko")
     if leader:
         overall.append(f"Yetakchi: {esc(leader[0])} — {num(leader[1])} ochko")
     top_el = event.get("top_element_info") or {}

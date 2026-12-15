@@ -217,8 +217,8 @@ def build(managers: list[Manager], events: list[int], league: str,
         title="FPLUzbekistan Poygasi",
         subtitle=(f"Ligamizning eng yaxshi {len(managers)} menejeri · "
                   f"GW{events[0]}—GW{events[-1]}"
-                  "\nChiziq yuqorida bo'lsa — o'shanda ushbu menejer "
-                  "shu ro'yxat ichida oldinda edi"),
+                  "\nChiziq qancha yuqori bo'lsa, menejer shu ro'yxatda "
+                  "shuncha oldinda"),
         gws=events,
         runners=runners,
         code=config.LEAGUE_CODE,
@@ -234,7 +234,7 @@ def caption(managers: list[Manager], events: list[int]) -> str:
         "",
     ]
     for index, m in enumerate(managers, start=1):
-        gap = "" if m.total == leader else f" ({leader - m.total} orqada)"
+        gap = "" if m.total == leader else f" ({leader - m.total} ochko ortda)"
         # Izohda jamoa nomi to'liq ko'rinadi — bu yerda kenglik cheklovi yo'q
         club = f" ({esc(m.team.strip())})" if m.team.strip() else ""
         lines.append(f"{index}. <b>{esc(m.short)}</b>{club} — {m.total} ochko{gap}")

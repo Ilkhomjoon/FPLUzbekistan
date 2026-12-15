@@ -182,7 +182,7 @@ class RunTest(unittest.TestCase):
     def test_the_caption_states_how_the_list_was_frozen(self):
         _, photo, _, _ = self._run()
         text = photo.call_args.kwargs["caption"]
-        self.assertIn("GW9 dan muzlatilgan", text)
+        self.assertIn("GW9 asosida tuzilgan", text)
         self.assertIn("734", text)    # nechtasi hali top-1000 da
 
     def test_a_brand_new_list_says_only_when_it_was_frozen(self):
@@ -190,7 +190,7 @@ class RunTest(unittest.TestCase):
         text = elite_movers.caption(
             elite_movers.movers(HISTORY, [9, 10, 11], BOOTSTRAP),
             [9, 10, 11], cohort=9, survivors=None, size=1000)
-        self.assertIn("Ro'yxat GW9 dan muzlatilgan.", text)
+        self.assertIn("Menejerlar ro'yxati GW9 asosida tuzilgan va o'zgarmaydi.", text)
         self.assertNotIn("hozir ham top-1000 da", text)
 
     def test_missing_rounds_are_filled_in(self):

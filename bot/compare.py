@@ -57,14 +57,14 @@ class Position:
 POSITIONS: dict[int, Position] = {
     1: Position("Darvozabon", "darvozabonlarni", (
         ("Ochko / 90", "points", "{:.1f}"),
-        ("Saqlash / 90", "saves", "{:.1f}"),
-        ("Toza himoya", "clean_sheets", "{:.2f}"),
+        ("Seyv / 90", "saves", "{:.1f}"),
+        ("Quruq o'yin", "clean_sheets", "{:.2f}"),
         ("Bonus / 90", "bonus", "{:.2f}"),
         ("Ta'sir / 90", "influence", "{:.0f}"),
     )),
     2: Position("Himoyachi", "himoyachilarni", (
         ("Ochko / 90", "points", "{:.1f}"),
-        ("Toza himoya", "clean_sheets", "{:.2f}"),
+        ("Quruq o'yin", "clean_sheets", "{:.2f}"),
         ("Himoya hissasi", "defcon", "{:.1f}"),
         ("xG+xA / 90", "xgi", "{:.2f}"),
         ("Tahdid / 90", "threat", "{:.0f}"),
@@ -251,7 +251,7 @@ def thousands(value: int) -> str:
 
 
 def subtitle(position: Position) -> str:
-    return (f"Bu turda eng ko'p sotib olinayotgan {position.plural} solishtiramiz"
+    return (f"Bu turda eng ko'p olinayotgan {position.plural} taqqoslaymiz"
             "\nMarkazdan uzoqroq — ko'rsatkich shunchalik yaxshi")
 
 
@@ -267,12 +267,12 @@ def caption(gw: int, a: Player, b: Player, teams: dict) -> str:
 
     lines = [
         f"🔍 <b>{esc(a.name)} vs {esc(b.name)}</b>",
-        f"{esc(position.name)}lar · GW{gw} oldidan eng ko'p sotib olinayotgan ikkitasi",
+        f"{esc(position.name)}lar · GW{gw} oldidan eng ko'p transfer qilinayotgan ikki futbolchi",
         "",
         row(a),
         row(b),
         "",
-        "Raqamlar — mavsum boshidan, 90 daqiqaga nisbatan hisoblangan.",
+        "Ko'rsatkichlar mavsum boshidan 90 daqiqaga nisbatan hisoblangan.",
         "",
         config.tags(config.COMPARE_HASHTAG),
         "",

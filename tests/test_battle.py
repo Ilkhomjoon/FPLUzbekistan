@@ -45,7 +45,7 @@ class PostTest(unittest.TestCase):
     def test_the_round_winner_and_the_experts(self):
         self.assertIn("🔥 Tur g'olibi: Zenso team — 39 ochko", self.text)
         self.assertIn("🎓 Ekspertlar: 13 ochko · 4-o'rin (▼1)", self.text)
-        self.assertIn("Bu tur 4 jamoadan 3 tasi ekspertlardan ko'p oldi", self.text)
+        self.assertIn("Bu turda 4 jamoadan 3 tasi ekspertlardan ko'proq ochko to'pladi", self.text)
 
     def test_rank_moves_are_shown(self):
         self.assertIn("3. Zenso team — 860 (+39) ▲1", self.text)
@@ -66,7 +66,7 @@ class PostTest(unittest.TestCase):
     def test_experts_on_top_of_the_round(self):
         rows = [_m(1, 1, SELF, "FPLUzbekistan", 80, 900), _m(2, 2, 5, "Boshqa", 40, 850)]
         text = battle.battle_post(15, rows, SELF, {})
-        self.assertIn("hech kim ekspertlardan ko'p ololmadi", text)
+        self.assertIn("hech bir jamoa ekspertlardan ko'proq ochko to'play olmadi", text)
 
     def test_the_post_fits_telegram(self):
         rows = [_m(i, i, i, f"Jamoa nomi juda uzun {i}", 50, 900 - i) for i in range(1, 41)]

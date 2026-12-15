@@ -23,12 +23,12 @@ log = logging.getLogger("news_uz")
 MONTHS = {
     "jan": "yanvar", "feb": "fevral", "mar": "mart", "apr": "aprel",
     "may": "may", "jun": "iyun", "jul": "iyul", "aug": "avgust",
-    "sep": "sentyabr", "oct": "oktyabr", "nov": "noyabr", "dec": "dekabr",
+    "sep": "sentabr", "oct": "oktabr", "nov": "noyabr", "dec": "dekabr",
 }
 
 # Tana a'zolari — "<a'zo> injury" qolipi uchun
 BODY = {
-    "hamstring": "son orqa mushagi",
+    "hamstring": "sonning orqa mushagi",
     "calf": "boldir",
     "thigh": "son",
     "groin": "chov",
@@ -54,7 +54,7 @@ BODY = {
     "achilles": "axill payi",
     "muscle": "mushak",
     "abdominal": "qorin mushagi",
-    "quad": "son old mushagi",
+    "quad": "sonning old mushagi",
     "hernia": "churra",
     "leg": "oyoq",
     "eye": "ko'z",
@@ -64,22 +64,22 @@ BODY = {
 
 # To'liq iboralar (kichik harflarda solishtiriladi)
 PHRASES = {
-    "knock": "zarba olgan",
-    "minor knock": "kichik zarba olgan",
+    "knock": "zarba tufayli jarohatlangan",
+    "minor knock": "yengil jarohat olgan",
     "injury": "jarohat",
     # FPL ba'zan tafsilotni yozmaydi — "falon joyi" deb taxmin qilmaymiz
-    "unspecified injury": "jarohat tafsilotlari hali ochiqlanganicha yo'q",
-    "unspecified illness": "kasallik tafsilotlari hali ochiqlanganicha yo'q",
+    "unspecified injury": "jarohat tafsilotlari hozircha noma'lum",
+    "unspecified illness": "kasallik tafsilotlari hozircha noma'lum",
     "illness": "kasallik",
     "virus": "virus",
-    "fitness": "jismoniy holati yetarli emas",
-    "lack of match fitness": "o'yin holatiga kirmagan",
-    "match fitness": "o'yin holatiga kirmagan",
+    "fitness": "jismoniy tayyorgarligi yetarli emas",
+    "lack of match fitness": "o'yinga jismonan tayyor emas",
+    "match fitness": "o'yinga jismonan tayyor emas",
     "concussion": "miya chayqalishi",
     "suspended": "diskvalifikatsiya",
     "suspension": "diskvalifikatsiya",
     "red card": "qizil kartochka",
-    "international duty": "terma jamoada",
+    "international duty": "terma jamoa safida",
     "personal reasons": "shaxsiy sabablar",
     "family reasons": "oilaviy sabablar",
     "compassionate leave": "oilaviy sabablarga ko'ra ta'tilda",
@@ -89,23 +89,23 @@ PHRASES = {
     "left the club": "klubni tark etgan",
     "not in squad": "qaydnomada yo'q",
     "not in the squad": "qaydnomada yo'q",
-    "lack of fitness": "jismoniy holati yetarli emas",
+    "lack of fitness": "jismoniy tayyorgarligi yetarli emas",
     "unavailable": "o'ynay olmaydi",
     "doubtful": "shubhali",
-    "rested": "dam olmoqda",
+    "rested": "dam berilgan",
     "returned to training": "mashg'ulotlarga qaytdi",
     "in training": "mashg'ulotlarda",
     "unknown return date": "qaytish sanasi noma'lum",
     "no return date": "qaytish sanasi noma'lum",
     "out for season": "mavsum oxirigacha o'ynamaydi",
     "out for the season": "mavsum oxirigacha o'ynamaydi",
-    "season ending injury": "mavsumni yakunlagan jarohat",
+    "season ending injury": "mavsum oxirigacha safdan chiqargan jarohat",
     "unknown": "noma'lum",
     "knee surgery": "tizza operatsiyasi",
     "surgery": "operatsiya",
     "ill": "kasal",
     "injured": "jarohatlangan",
-    "fit": "sog'lom",
+    "fit": "o'yinga tayyor",
 }
 
 # Boshlanishiga qarab tanaladigan iboralar: FPL ularning oxiriga "ahead of
@@ -115,12 +115,12 @@ PREFIXES = (
     ("being assessed", "holati baholanmoqda"),
     ("awaiting scan", "tekshiruv natijasi kutilmoqda"),
     ("awaiting results", "tekshiruv natijasi kutilmoqda"),
-    ("late fitness test", "o'yin oldidan tekshiriladi"),
-    ("has not trained", "mashg'ulot qilmagan"),
-    ("not trained", "mashg'ulot qilmagan"),
+    ("late fitness test", "o'yin oldidan jismoniy holati tekshiriladi"),
+    ("has not trained", "mashg'ulotlarda qatnashmagan"),
+    ("not trained", "mashg'ulotlarda qatnashmagan"),
     ("expected to be fit", "o'yinga tayyor bo'lishi kutilmoqda"),
     ("doubt for", "o'ynashi shubhali"),
-    ("out of favour", "murabbiy rejasida yo'q"),
+    ("out of favour", "murabbiyning rejalariga kirmaydi"),
 )
 
 # "75% chance of playing" — bu ma'lumot postda alohida qator bilan chiqadi,
@@ -128,6 +128,9 @@ PREFIXES = (
 _CHANCE = re.compile(r"^\d{1,3}%\s+chance of playing", re.I)
 _EXPECTED = re.compile(r"^expected back\s+(\d{1,2})\s+([a-z]{3})", re.I)
 _EXPECTED_BARE = re.compile(r"^expected back\s*$", re.I)
+_SUSPENDED_UNTIL = re.compile(r"^suspended until\s+(\d{1,2})\s+([a-z]{3})", re.I)
+# "Loan to Leeds" — klub nomi asl yozilishida qoladi
+_LOAN_TO = re.compile(r"^(?:on\s+)?loan to\s+(.+)$", re.I)
 _INJURY = re.compile(r"^(.+?)\s+injury$", re.I)
 _SURGERY = re.compile(r"^(.+?)\s+surgery$", re.I)
 
@@ -153,6 +156,16 @@ def _part(text: str) -> str | None:
 
     if _EXPECTED_BARE.match(low):
         return "qaytishi kutilmoqda"
+
+    m = _SUSPENDED_UNTIL.match(low)
+    if m:
+        day, mon = m.group(1), MONTHS.get(m.group(2).lower())
+        if mon:
+            return f"{int(day)}-{mon}gacha diskvalifikatsiya qilingan"
+
+    m = _LOAN_TO.match(raw)
+    if m:
+        return f"{m.group(1).strip()} klubiga ijaraga berilgan"
 
     m = _INJURY.match(low)
     if m:

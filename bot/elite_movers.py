@@ -177,17 +177,17 @@ def build(rows: list[Mover], events: list[int], out_path: Path,
     # Matn qo'lda ikki qatorga bo'lingan: bitta qatorga sig'maydi (12.5 pt
     # da ~1143 px, sahifa esa 1140 px). Oxirgi qator — o'lchovning izohi;
     # batafsili (nechtasi hali top-1000 da) Telegram izohida beriladi.
-    subtitle = ("TOP-1000 likdagi menejerlarning differential dan\n"
-                f"tezda templatega aylanayotgan {len(rows)} futbolchisi")
+    subtitle = ("TOP-1000 menejerlari orasida differentialdan\n"
+                f"templatega aylanayotgan {len(rows)} futbolchi")
     if cohort:
-        subtitle += f"\nO'lchov: GW{cohort} holatidagi TOP-1000lik bilan o'lchanadi"
+        subtitle += f"\nHisob GW{cohort}dagi TOP-1000 asosida"
     return charts.movers_chart(
         out_path,
         title="Kuchlilar kimlarni olyapti?",
         subtitle=subtitle,
         rows=moves,
         # ikkita doira — bitta ko'rsatkich ikki paytda, romb esa boshqasi
-        legend=(f"GW{events[0]} da", f"GW{events[-1]} da", "umumiy egalik"),
+        legend=(f"GW{events[0]}da", f"GW{events[-1]}da", "umumiy egalik"),
     )
 
 
@@ -195,8 +195,8 @@ def caption(rows: list[Mover], events: list[int], cohort: int = 0,
             survivors: int | None = None, size: int = 0) -> str:
     esc = telegram.esc
     lines = [
-        "📈 <b>Kuchlilar kimlarni olyapti?</b>",
-        f"GW{events[0]} → GW{events[-1]} · top-1000 menejerdagi egalik o'zgarishi",
+        "📈 <b>Yetakchilar kimlarni olyapti?</b>",
+        f"GW{events[0]} → GW{events[-1]} · top-1000 menejerlari orasida egalik foizining o'zgarishi",
         "",
     ]
     for m in rows:
@@ -204,15 +204,15 @@ def caption(rows: list[Mover], events: list[int], cohort: int = 0,
                      f"(+{m.rise:.1f}), umumiy {m.owned:.1f}%")
     lines += [
         "",
-        "Umumiy egalik hali pastda qolgan bo'lsa — differential shu yerda tug'iladi.",
+        "Umumiy egalik foizi hali past bo'lsa, bu yaxshi differential tanlov bo'lishi mumkin.",
     ]
     if cohort:
         # O'lchov qanday olinganini yashirmaymiz: ro'yxat muzlatilgan, chunki
         # har hafta yangi ro'yxat olinsa, o'sish ro'yxat almashuvi bilan
         # aralashib ketadi.
-        note = f"Ro'yxat GW{cohort} dan muzlatilgan"
+        note = f"Menejerlar ro'yxati GW{cohort} asosida tuzilgan va o'zgarmaydi"
         if survivors is not None and size:
-            note += f" — o'sha {size} menejerdan {survivors} tasi hozir ham top-1000 da"
+            note += f" — o'sha {size} menejerning {survivors} nafari hozir ham top-1000 da"
         lines += ["", note + "."]
     # Hashtaglar va kanal nomi alohida qatorlarda — matnli postlarda ham
     # shunday, rasm izohi ulardan farq qilib turmasin

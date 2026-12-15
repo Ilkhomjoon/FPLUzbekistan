@@ -76,8 +76,8 @@ log = logging.getLogger("team_news")
 
 # status -> (emoji, nima deb yoziladi)
 STATUS_LABELS = {
-    "a": ("🟢", "tayyor"),
-    "d": ("🟡", "shubhali"),
+    "a": ("🟢", "o'yinga tayyor"),
+    "d": ("🟡", "o'ynashi shubhali"),
     "i": ("🔴", "jarohat"),
     "s": ("🟠", "diskvalifikatsiya"),
     "u": ("⚫️", "jamoadan chiqarilgan"),

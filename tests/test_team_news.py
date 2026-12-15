@@ -136,19 +136,19 @@ class PostTest(unittest.TestCase):
     def test_the_post_shows_status_chance_and_ownership(self):
         text = team_news_post(self._rows(), TEAMS)
         self.assertIn("🔴 <b>Haaland</b> (MCI) · 54.2% — jarohat, o'ynash ehtimoli 25%", text)
-        self.assertIn("🟡 <b>Saka</b> (ARS) · 31.0% — shubhali, o'ynash ehtimoli 75%", text)
-        self.assertIn("<i>Zarba olgan, holati baholanmoqda</i>", text)
+        self.assertIn("🟡 <b>Saka</b> (ARS) · 31.0% — o'ynashi shubhali, o'ynash ehtimoli 75%", text)
+        self.assertIn("<i>Zarba tufayli jarohatlangan, holati baholanmoqda</i>", text)
         self.assertTrue(text.rstrip().endswith(config.CHANNEL_TAG))
 
     def test_a_recovery_names_the_previous_state(self):
         text = team_news_post(self._rows(), TEAMS)
-        self.assertIn("🟢 <b>Isak</b> (NEW) · 18.4% — tayyor (ilgari: jarohat)", text)
+        self.assertIn("🟢 <b>Isak</b> (NEW) · 18.4% — o'yinga tayyor (avvalgi holati: jarohat)", text)
 
     def test_the_deadline_line_appears_only_when_close(self):
         rows = self._rows()
-        self.assertIn("⏳ Deadline'gacha 2 soat 10 daqiqa",
+        self.assertIn("⏳ Deadlinegacha 2 soat 10 daqiqa",
                       team_news_post(rows, TEAMS, deadline_in=130))
-        self.assertIn("⏳ Deadline'gacha 45 daqiqa",
+        self.assertIn("⏳ Deadlinegacha 45 daqiqa",
                       team_news_post(rows, TEAMS, deadline_in=45))
         self.assertNotIn("Deadline", team_news_post(rows, TEAMS))
 

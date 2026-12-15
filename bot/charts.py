@@ -76,7 +76,7 @@ RACE_HEAD_SIZE = 11
 # Oxirgi uchta ustun — uchta turli yetakchidan orqada qolgan ochko. Sarlavhalarni
 # "Ligadan / O'zbekistondan / Overalldan" deb yozsak jadval sig'maydi, shuning
 # uchun ularning ustiga bitta umumiy izoh qo'yiladi.
-RACE_GROUP = (0.812, "yetakchidan orqada", 0.650, 0.980)
+RACE_GROUP = (0.812, "yetakchidan ortda", 0.650, 0.980)
 # Tur yorliqlari: raqamlar orasida kamida shuncha (yorliq kengligiga
 # nisbatan) bo'sh joy qolsin; sig'masa har k-tur ko'rsatiladi.
 RACE_TICK_SIZE = 11

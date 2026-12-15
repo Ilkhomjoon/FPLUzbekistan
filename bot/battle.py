@@ -109,10 +109,10 @@ def battle_post(gw: int, rows: list[Manager], self_entry: int, hrefs: dict[int, 
         others = [m for m in rows if m.entry != self_entry]
         beat = sum(1 for m in others if m.event_total > me.event_total)
         if beat == 0:
-            lines.append("💪 Bu tur hech kim ekspertlardan ko'p ololmadi")
+            lines.append("💪 Bu turda hech bir jamoa ekspertlardan ko'proq ochko to'play olmadi")
         else:
-            lines.append(f"💪 Bu tur {len(others)} jamoadan {beat} tasi "
-                         "ekspertlardan ko'p oldi")
+            lines.append(f"💪 Bu turda {len(others)} jamoadan {beat} tasi "
+                         "ekspertlardan ko'proq ochko to'pladi")
 
     lines.append("")
     for m in rows:

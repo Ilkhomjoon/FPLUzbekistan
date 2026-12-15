@@ -94,7 +94,7 @@ class MetricsTest(unittest.TestCase):
             _element(1, "Raya", 1, 0), _element(2, "Sels", 1, 0)]})
         rows = compare.metrics(players, players[0], players[1])
         labels = [m.label for m in rows]
-        self.assertIn("Saqlash / 90", labels)     # darvozabon ko'rsatkichi
+        self.assertIn("Seyv / 90", labels)     # darvozabon ko'rsatkichi
         self.assertNotIn("xG / 90", labels)       # hujumchiniki emas
         self.assertGreaterEqual(len(rows), charts.MIN_METRICS)
 

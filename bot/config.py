@@ -129,8 +129,8 @@ SHOW_BPS = _bool("SHOW_BPS", True)                   # bonus yonida BPS ham ko'r
 # savol juda ko'p kelgani uchun. Bo'sh qilib qo'yilsa umuman chiqmaydi.
 BPS_NOTE = os.getenv(
     "BPS_NOTE",
-    "BPS — Bonus ochkolar hisoblanishi uchun ishlatiladi, "
-    "eng ko'p BPS to'plagan futbolchilar bonuslarga ega chiqadi.",
+    "BPS — bonus ochkolarini hisoblash tizimi. Eng yuqori BPS "
+    "ko'rsatkichiga ega futbolchilar bonus ochkolarini oladi.",
 )
 SHOW_DEFCON = _bool("SHOW_DEFCON", True)             # DefCon oluvchilar qatori chiqsinmi
 SHOW_GOALS = _bool("SHOW_GOALS", True)               # gol va assistlar qatori chiqsinmi
