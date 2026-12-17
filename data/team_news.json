@@ -1,6 +1,23 @@
 {
-  "checked_at": "2026-12-17T13:35:29+00:00",
-  "pending": {},
+  "checked_at": "2026-12-17T14:35:32+00:00",
+  "pending": {
+    "165": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Thigh injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "295": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Thigh injury - Unknown return date",
+        "status": "i"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
