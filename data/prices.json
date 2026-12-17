@@ -282,7 +282,7 @@
       "team": "CHE"
     },
     "15": {
-      "cost": 66,
+      "cost": 67,
       "name": "Ødegaard",
       "team": "ARS"
     },
@@ -1202,7 +1202,7 @@
       "team": "IPS"
     },
     "315": {
-      "cost": 54,
+      "cost": 53,
       "name": "Fatawu",
       "team": "IPS"
     },
@@ -1217,7 +1217,7 @@
       "team": "IPS"
     },
     "318": {
-      "cost": 54,
+      "cost": 53,
       "name": "Philogene",
       "team": "IPS"
     },
@@ -3052,7 +3052,7 @@
       "team": "LEE"
     },
     "649": {
-      "cost": 44,
+      "cost": 43,
       "name": "Maitland-Niles",
       "team": "EVE"
     },
@@ -3417,5 +3417,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-16T01:00:00+00:00"
+  "taken_at": "2026-12-17T01:00:00+00:00"
 }
