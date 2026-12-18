@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T17:35:23+00:00",
+  "checked_at": "2026-12-18T09:35:23+00:00",
   "pending": {},
   "players": {
     "1": {
@@ -116,11 +116,6 @@
       "chance": null,
       "news": "",
       "status": "a"
-    },
-    "204": {
-      "chance": 75,
-      "news": "Knee injury - 75% chance of playing",
-      "status": "d"
     },
     "212": {
       "chance": null,
