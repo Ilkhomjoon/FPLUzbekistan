@@ -1,20 +1,12 @@
 {
-  "checked_at": "2026-12-18T15:35:51+00:00",
+  "checked_at": "2026-12-18T16:35:26+00:00",
   "pending": {
-    "112": {
+    "87": {
       "seen": 1,
       "state": {
         "chance": 100,
         "news": "",
         "status": "a"
-      }
-    },
-    "356": {
-      "seen": 1,
-      "state": {
-        "chance": 25,
-        "news": "Knee injury - 25% chance of playing",
-        "status": "d"
       }
     }
   },
@@ -45,9 +37,9 @@
       "status": "a"
     },
     "112": {
-      "chance": 75,
-      "news": "Illness - 75% chance of playing",
-      "status": "d"
+      "chance": 100,
+      "news": "",
+      "status": "a"
     },
     "115": {
       "chance": null,
@@ -260,8 +252,8 @@
       "status": "a"
     },
     "356": {
-      "chance": 50,
-      "news": "Knee injury - 50% chance of playing",
+      "chance": 25,
+      "news": "Knee injury - 25% chance of playing",
       "status": "d"
     },
     "362": {
