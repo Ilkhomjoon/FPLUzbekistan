@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T17:35:27+00:00",
+  "checked_at": "2026-12-19T10:30:51+00:00",
   "pending": {},
   "players": {
     "1": {
@@ -196,11 +196,6 @@
       "chance": null,
       "news": "",
       "status": "a"
-    },
-    "295": {
-      "chance": 0,
-      "news": "Thigh injury - Unknown return date",
-      "status": "i"
     },
     "305": {
       "chance": 100,
@@ -414,6 +409,11 @@
     },
     "53": {
       "chance": 100,
+      "news": "",
+      "status": "a"
+    },
+    "539": {
+      "chance": null,
       "news": "",
       "status": "a"
     },
