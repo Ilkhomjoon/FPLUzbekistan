@@ -1,5 +1,5 @@
 {
-  "event": 15,
+  "event": 16,
   "players": {
     "1": {
       "cost": 62,
@@ -92,7 +92,7 @@
       "team": "BHA"
     },
     "115": {
-      "cost": 57,
+      "cost": 58,
       "name": "De Cuyper",
       "team": "BHA"
     },
@@ -407,7 +407,7 @@
       "team": "COV"
     },
     "172": {
-      "cost": 44,
+      "cost": 43,
       "name": "Wilson",
       "team": "COV"
     },
@@ -1037,7 +1037,7 @@
       "team": "HUL"
     },
     "286": {
-      "cost": 51,
+      "cost": 50,
       "name": "Belloumi",
       "team": "HUL"
     },
@@ -1462,7 +1462,7 @@
       "team": "LIV"
     },
     "362": {
-      "cost": 52,
+      "cost": 53,
       "name": "Jacquet",
       "team": "LIV"
     },
@@ -1552,7 +1552,7 @@
       "team": "LIV"
     },
     "379": {
-      "cost": 93,
+      "cost": 92,
       "name": "Isak",
       "team": "LIV"
     },
@@ -1597,7 +1597,7 @@
       "team": "MCI"
     },
     "387": {
-      "cost": 62,
+      "cost": 61,
       "name": "O'Reilly",
       "team": "MCI"
     },
@@ -1737,7 +1737,7 @@
       "team": "MCI"
     },
     "411": {
-      "cost": 158,
+      "cost": 159,
       "name": "Haaland",
       "team": "MCI"
     },
@@ -1827,7 +1827,7 @@
       "team": "MUN"
     },
     "428": {
-      "cost": 78,
+      "cost": 77,
       "name": "Cunha",
       "team": "MUN"
     },
@@ -1947,7 +1947,7 @@
       "team": "NEW"
     },
     "45": {
-      "cost": 54,
+      "cost": 53,
       "name": "McGinn",
       "team": "AVL"
     },
@@ -2077,7 +2077,7 @@
       "team": "NFO"
     },
     "473": {
-      "cost": 41,
+      "cost": 40,
       "name": "Aina",
       "team": "NFO"
     },
@@ -2297,7 +2297,7 @@
       "team": "TOT"
     },
     "512": {
-      "cost": 65,
+      "cost": 64,
       "name": "Kudus",
       "team": "TOT"
     },
@@ -2367,7 +2367,7 @@
       "team": "TOT"
     },
     "525": {
-      "cost": 56,
+      "cost": 55,
       "name": "Fernandes",
       "team": "TOT"
     },
@@ -2477,7 +2477,7 @@
       "team": "SUN"
     },
     "545": {
-      "cost": 48,
+      "cost": 47,
       "name": "Sadiki",
       "team": "SUN"
     },
@@ -2592,7 +2592,7 @@
       "team": "BRE"
     },
     "566": {
-      "cost": 52,
+      "cost": 53,
       "name": "Silva",
       "team": "BOU"
     },
@@ -3062,7 +3062,7 @@
       "team": "BOU"
     },
     "650": {
-      "cost": 44,
+      "cost": 43,
       "name": "Affengruber",
       "team": "FUL"
     },
@@ -3342,7 +3342,7 @@
       "team": "BRE"
     },
     "86": {
-      "cost": 56,
+      "cost": 57,
       "name": "Lewis-Potter",
       "team": "BRE"
     },
@@ -3417,5 +3417,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-19T01:00:00+00:00"
+  "taken_at": "2026-12-20T01:00:00+00:00"
 }
