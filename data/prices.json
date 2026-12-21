@@ -282,7 +282,7 @@
       "team": "CHE"
     },
     "15": {
-      "cost": 67,
+      "cost": 68,
       "name": "Ødegaard",
       "team": "ARS"
     },
@@ -317,7 +317,7 @@
       "team": "MCI"
     },
     "156": {
-      "cost": 65,
+      "cost": 66,
       "name": "Neto",
       "team": "CHE"
     },
@@ -1087,7 +1087,7 @@
       "team": "HUL"
     },
     "295": {
-      "cost": 56,
+      "cost": 55,
       "name": "McBurnie",
       "team": "HUL"
     },
@@ -1372,7 +1372,7 @@
       "team": "LEE"
     },
     "346": {
-      "cost": 64,
+      "cost": 65,
       "name": "Calvert-Lewin",
       "team": "LEE"
     },
@@ -1617,7 +1617,7 @@
       "team": "AVL"
     },
     "390": {
-      "cost": 55,
+      "cost": 54,
       "name": "Rúben",
       "team": "MCI"
     },
@@ -1657,12 +1657,12 @@
       "team": "MCI"
     },
     "398": {
-      "cost": 68,
+      "cost": 67,
       "name": "Foden",
       "team": "MCI"
     },
     "399": {
-      "cost": 75,
+      "cost": 74,
       "name": "Cherki",
       "team": "MCI"
     },
@@ -1822,7 +1822,7 @@
       "team": "MUN"
     },
     "427": {
-      "cost": 76,
+      "cost": 75,
       "name": "Mbeumo",
       "team": "MUN"
     },
@@ -2352,7 +2352,7 @@
       "team": "TOT"
     },
     "522": {
-      "cost": 49,
+      "cost": 48,
       "name": "Gray",
       "team": "TOT"
     },
@@ -2647,7 +2647,7 @@
       "team": "COV"
     },
     "576": {
-      "cost": 49,
+      "cost": 48,
       "name": "Stroud",
       "team": "HUL"
     },
@@ -2887,7 +2887,7 @@
       "team": "AVL"
     },
     "619": {
-      "cost": 50,
+      "cost": 49,
       "name": "Palacios",
       "team": "IPS"
     },
@@ -3082,7 +3082,7 @@
       "team": "MCI"
     },
     "654": {
-      "cost": 44,
+      "cost": 43,
       "name": "Graham",
       "team": "EVE"
     },
@@ -3245,6 +3245,21 @@
       "cost": 40,
       "name": "Armer",
       "team": "MUN"
+    },
+    "684": {
+      "cost": 40,
+      "name": "Munro",
+      "team": "MUN"
+    },
+    "685": {
+      "cost": 45,
+      "name": "Whittaker",
+      "team": "SUN"
+    },
+    "686": {
+      "cost": 40,
+      "name": "Benetton",
+      "team": "CRY"
     },
     "69": {
       "cost": 59,
@@ -3417,5 +3432,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-20T01:00:00+00:00"
+  "taken_at": "2026-12-21T01:00:00+00:00"
 }
