@@ -57,7 +57,7 @@
       "team": "BRE"
     },
     "109": {
-      "cost": 49,
+      "cost": 50,
       "name": "Verbruggen",
       "team": "BHA"
     },
@@ -2057,7 +2057,7 @@
       "team": "NFO"
     },
     "47": {
-      "cost": 50,
+      "cost": 49,
       "name": "Kamara",
       "team": "AVL"
     },
@@ -2812,7 +2812,7 @@
       "team": "LEE"
     },
     "605": {
-      "cost": 43,
+      "cost": 42,
       "name": "Yalcouyé",
       "team": "BHA"
     },
@@ -3222,7 +3222,7 @@
       "team": "NFO"
     },
     "68": {
-      "cost": 69,
+      "cost": 68,
       "name": "Tavernier",
       "team": "BOU"
     },
@@ -3322,7 +3322,7 @@
       "team": "BOU"
     },
     "8": {
-      "cost": 56,
+      "cost": 55,
       "name": "Calafiori",
       "team": "ARS"
     },
@@ -3432,5 +3432,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-21T01:00:00+00:00"
+  "taken_at": "2026-12-22T01:00:00+00:00"
 }
