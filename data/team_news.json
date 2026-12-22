@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T12:35:28+00:00",
+  "checked_at": "2026-12-22T13:35:41+00:00",
   "pending": {},
   "players": {
     "1": {
@@ -403,6 +403,11 @@
       "status": "a"
     },
     "504": {
+      "chance": 100,
+      "news": "",
+      "status": "a"
+    },
+    "52": {
       "chance": 100,
       "news": "",
       "status": "a"
