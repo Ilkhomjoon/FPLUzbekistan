@@ -1,55 +1,6 @@
 {
-  "checked_at": "2026-12-22T09:35:28+00:00",
-  "pending": {
-    "223": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Thigh injury - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "305": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Illness - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "464": {
-      "seen": 1,
-      "state": {
-        "chance": 0,
-        "news": "Suspended until 30 Dec",
-        "status": "s"
-      }
-    },
-    "552": {
-      "seen": 1,
-      "state": {
-        "chance": 75,
-        "news": "Hamstring injury - 75% chance of playing",
-        "status": "d"
-      }
-    },
-    "579": {
-      "seen": 1,
-      "state": {
-        "chance": 0,
-        "news": "Suspended until 30 Dec",
-        "status": "s"
-      }
-    },
-    "82": {
-      "seen": 1,
-      "state": {
-        "chance": 0,
-        "news": "Suspended until 30 Dec",
-        "status": "s"
-      }
-    }
-  },
+  "checked_at": "2026-12-22T10:35:30+00:00",
+  "pending": {},
   "players": {
     "1": {
       "chance": 100,
@@ -172,9 +123,9 @@
       "status": "a"
     },
     "223": {
-      "chance": 100,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Thigh injury - 75% chance of playing",
+      "status": "d"
     },
     "226": {
       "chance": null,
@@ -247,9 +198,9 @@
       "status": "a"
     },
     "305": {
-      "chance": 100,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Illness - 75% chance of playing",
+      "status": "d"
     },
     "31": {
       "chance": 100,
@@ -407,9 +358,9 @@
       "status": "a"
     },
     "464": {
-      "chance": null,
-      "news": "",
-      "status": "a"
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "status": "s"
     },
     "469": {
       "chance": 100,
@@ -467,9 +418,9 @@
       "status": "a"
     },
     "552": {
-      "chance": 100,
-      "news": "",
-      "status": "a"
+      "chance": 75,
+      "news": "Hamstring injury - 75% chance of playing",
+      "status": "d"
     },
     "557": {
       "chance": 100,
@@ -497,9 +448,9 @@
       "status": "a"
     },
     "579": {
-      "chance": null,
-      "news": "",
-      "status": "a"
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "status": "s"
     },
     "586": {
       "chance": 100,
@@ -537,9 +488,9 @@
       "status": "a"
     },
     "82": {
-      "chance": null,
-      "news": "",
-      "status": "a"
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "status": "s"
     },
     "86": {
       "chance": null,
