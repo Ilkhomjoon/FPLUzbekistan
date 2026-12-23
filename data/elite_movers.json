@@ -1,19 +1,19 @@
 {
   "cohort": 14,
-  "event": 15,
-  "message_id": 4433,
+  "event": 16,
+  "message_id": 4507,
   "players": [
-    "Barnes",
-    "B.Fernandes",
+    "De Cuyper",
+    "Groß",
     "Gibbs-White",
-    "Calvert-Lewin",
-    "Wirtz"
+    "Rogers",
+    "Ødegaard"
   ],
-  "posted_at": "2026-12-16T14:40:01+00:00",
-  "survivors": 607,
+  "posted_at": "2026-12-23T14:40:01+00:00",
+  "survivors": 508,
   "window": [
-    13,
     14,
-    15
+    15,
+    16
   ]
 }
