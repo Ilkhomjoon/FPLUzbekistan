@@ -42,7 +42,7 @@
       "team": "BRE"
     },
     "106": {
-      "cost": 78,
+      "cost": 79,
       "name": "Thiago",
       "team": "BRE"
     },
@@ -97,7 +97,7 @@
       "team": "BHA"
     },
     "116": {
-      "cost": 45,
+      "cost": 44,
       "name": "Dunk",
       "team": "BHA"
     },
@@ -147,7 +147,7 @@
       "team": "BHA"
     },
     "125": {
-      "cost": 52,
+      "cost": 51,
       "name": "Georginio",
       "team": "BHA"
     },
@@ -372,7 +372,7 @@
       "team": "CHE"
     },
     "166": {
-      "cost": 71,
+      "cost": 70,
       "name": "N.Jackson",
       "team": "AVL"
     },
@@ -497,7 +497,7 @@
       "team": "COV"
     },
     "189": {
-      "cost": 43,
+      "cost": 42,
       "name": "Shepherd",
       "team": "COV"
     },
@@ -892,7 +892,7 @@
       "team": "IPS"
     },
     "26": {
-      "cost": 74,
+      "cost": 75,
       "name": "Havertz",
       "team": "ARS"
     },
@@ -1307,7 +1307,7 @@
       "team": "LEE"
     },
     "334": {
-      "cost": 54,
+      "cost": 55,
       "name": "Muharemović",
       "team": "LEE"
     },
@@ -1582,7 +1582,7 @@
       "team": "LIV"
     },
     "384": {
-      "cost": 54,
+      "cost": 53,
       "name": "Donnarumma",
       "team": "MCI"
     },
@@ -1837,7 +1837,7 @@
       "team": "MUN"
     },
     "43": {
-      "cost": 56,
+      "cost": 55,
       "name": "Tielemans",
       "team": "MUN"
     },
@@ -1847,7 +1847,7 @@
       "team": "MUN"
     },
     "431": {
-      "cost": 57,
+      "cost": 56,
       "name": "Amad",
       "team": "MUN"
     },
@@ -1967,7 +1967,7 @@
       "team": "ARS"
     },
     "453": {
-      "cost": 65,
+      "cost": 66,
       "name": "Barnes",
       "team": "NEW"
     },
@@ -2337,7 +2337,7 @@
       "team": "TOT"
     },
     "52": {
-      "cost": 50,
+      "cost": 51,
       "name": "Alysson",
       "team": "AVL"
     },
@@ -2782,7 +2782,7 @@
       "team": "ARS"
     },
     "60": {
-      "cost": 59,
+      "cost": 60,
       "name": "Hill",
       "team": "BOU"
     },
@@ -3317,7 +3317,7 @@
       "team": "BOU"
     },
     "79": {
-      "cost": 68,
+      "cost": 67,
       "name": "Evanilson",
       "team": "BOU"
     },
@@ -3407,7 +3407,7 @@
       "team": "BRE"
     },
     "95": {
-      "cost": 63,
+      "cost": 64,
       "name": "O.Dango",
       "team": "BRE"
     },
@@ -3432,5 +3432,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-22T01:00:00+00:00"
+  "taken_at": "2026-12-23T01:00:00+00:00"
 }
