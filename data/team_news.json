@@ -1,6 +1,15 @@
 {
-  "checked_at": "2026-12-23T15:40:01+00:00",
-  "pending": {},
+  "checked_at": "2026-12-23T16:35:29+00:00",
+  "pending": {
+    "183": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Shoulder injury - 75% chance of playing",
+        "status": "d"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
