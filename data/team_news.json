@@ -1,6 +1,15 @@
 {
-  "checked_at": "2026-12-23T13:35:49+00:00",
-  "pending": {},
+  "checked_at": "2026-12-23T14:35:29+00:00",
+  "pending": {
+    "552": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Unspecified injury - Unknown return date",
+        "status": "i"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
