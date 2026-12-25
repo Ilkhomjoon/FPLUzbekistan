@@ -1047,7 +1047,7 @@
       "team": "HUL"
     },
     "288": {
-      "cost": 43,
+      "cost": 42,
       "name": "Dowell",
       "team": "HUL"
     },
@@ -1172,7 +1172,7 @@
       "team": "IPS"
     },
     "31": {
-      "cost": 46,
+      "cost": 45,
       "name": "Konsa",
       "team": "ARS"
     },
@@ -1977,7 +1977,7 @@
       "team": "NEW"
     },
     "455": {
-      "cost": 52,
+      "cost": 51,
       "name": "Tonali",
       "team": "TOT"
     },
@@ -3432,5 +3432,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-24T01:00:00+00:00"
+  "taken_at": "2026-12-25T01:00:00+00:00"
 }
