@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T12:35:28+00:00",
+  "checked_at": "2026-12-28T13:35:32+00:00",
   "pending": {},
   "players": {
     "1": {
@@ -18,6 +18,11 @@
       "status": "a"
     },
     "109": {
+      "chance": null,
+      "news": "",
+      "status": "a"
+    },
+    "111": {
       "chance": null,
       "news": "",
       "status": "a"
@@ -466,11 +471,6 @@
       "chance": null,
       "news": "",
       "status": "a"
-    },
-    "61": {
-      "chance": 0,
-      "news": "Suspended until 2 Jan",
-      "status": "s"
     },
     "68": {
       "chance": null,
