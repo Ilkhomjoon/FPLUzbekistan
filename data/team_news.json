@@ -1,6 +1,87 @@
 {
-  "checked_at": "2026-12-26T10:56:34+00:00",
-  "pending": {},
+  "checked_at": "2026-12-28T09:35:46+00:00",
+  "pending": {
+    "165": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Knee injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "183": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "367": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Unspecified injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "428": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Unspecified injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "464": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "52": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Unspecified injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "579": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    },
+    "586": {
+      "seen": 1,
+      "state": {
+        "chance": 75,
+        "news": "Thigh injury - 75% chance of playing",
+        "status": "d"
+      }
+    },
+    "61": {
+      "seen": 1,
+      "state": {
+        "chance": 0,
+        "news": "Suspended until 2 Jan",
+        "status": "s"
+      }
+    },
+    "82": {
+      "seen": 1,
+      "state": {
+        "chance": 100,
+        "news": "",
+        "status": "a"
+      }
+    }
+  },
   "players": {
     "1": {
       "chance": 100,
@@ -18,11 +99,6 @@
       "status": "a"
     },
     "109": {
-      "chance": null,
-      "news": "",
-      "status": "a"
-    },
-    "111": {
       "chance": null,
       "news": "",
       "status": "a"
@@ -302,6 +378,11 @@
       "news": "",
       "status": "a"
     },
+    "400": {
+      "chance": 100,
+      "news": "",
+      "status": "a"
+    },
     "411": {
       "chance": 100,
       "news": "",
@@ -518,5 +599,5 @@
       "status": "a"
     }
   },
-  "settled_event": 16
+  "settled_event": 17
 }
