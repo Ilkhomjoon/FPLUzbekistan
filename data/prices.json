@@ -367,7 +367,7 @@
       "team": "CHE"
     },
     "165": {
-      "cost": 76,
+      "cost": 77,
       "name": "João Pedro",
       "team": "CHE"
     },
@@ -687,7 +687,7 @@
       "team": "CRY"
     },
     "222": {
-      "cost": 59,
+      "cost": 58,
       "name": "Strand Larsen",
       "team": "CRY"
     },
@@ -747,7 +747,7 @@
       "team": "EVE"
     },
     "233": {
-      "cost": 45,
+      "cost": 44,
       "name": "Mykolenko",
       "team": "EVE"
     },
@@ -762,7 +762,7 @@
       "team": "EVE"
     },
     "236": {
-      "cost": 67,
+      "cost": 66,
       "name": "Dewsbury-Hall",
       "team": "EVE"
     },
@@ -1057,7 +1057,7 @@
       "team": "HUL"
     },
     "29": {
-      "cost": 45,
+      "cost": 44,
       "name": "M.Bizot",
       "team": "AVL"
     },
@@ -1112,7 +1112,7 @@
       "team": "HUL"
     },
     "3": {
-      "cost": 49,
+      "cost": 48,
       "name": "Meslier",
       "team": "ARS"
     },
@@ -1162,7 +1162,7 @@
       "team": "IPS"
     },
     "308": {
-      "cost": 39,
+      "cost": 38,
       "name": "Furlong",
       "team": "IPS"
     },
@@ -1967,7 +1967,7 @@
       "team": "ARS"
     },
     "453": {
-      "cost": 66,
+      "cost": 67,
       "name": "Barnes",
       "team": "NEW"
     },
@@ -2117,7 +2117,7 @@
       "team": "AVL"
     },
     "480": {
-      "cost": 80,
+      "cost": 79,
       "name": "Gibbs-White",
       "team": "NFO"
     },
@@ -2927,7 +2927,7 @@
       "team": "LEE"
     },
     "626": {
-      "cost": 44,
+      "cost": 43,
       "name": "Zepa",
       "team": "FUL"
     },
@@ -3177,7 +3177,7 @@
       "team": "CHE"
     },
     "671": {
-      "cost": 40,
+      "cost": 39,
       "name": "Gunter",
       "team": "TOT"
     },
@@ -3281,6 +3281,16 @@
       "name": "Scott",
       "team": "BOU"
     },
+    "690": {
+      "cost": 45,
+      "name": "Watson",
+      "team": "CHE"
+    },
+    "691": {
+      "cost": 40,
+      "name": "Benamar",
+      "team": "CRY"
+    },
     "7": {
       "cost": 52,
       "name": "Lewis-Skelly",
@@ -3377,7 +3387,7 @@
       "team": "BRE"
     },
     "87": {
-      "cost": 47,
+      "cost": 48,
       "name": "Ajer",
       "team": "BRE"
     },
@@ -3447,5 +3457,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-27T01:00:00+00:00"
+  "taken_at": "2026-12-28T01:00:00+00:00"
 }
