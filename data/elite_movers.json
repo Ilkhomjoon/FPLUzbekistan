@@ -1,19 +1,19 @@
 {
-  "cohort": 14,
-  "event": 16,
-  "message_id": 4507,
+  "cohort": 17,
+  "event": 17,
+  "message_id": 4590,
   "players": [
-    "De Cuyper",
-    "Groß",
-    "Gibbs-White",
+    "João Pedro",
+    "Thiago",
     "Rogers",
-    "Ødegaard"
+    "Ødegaard",
+    "O.Dango"
   ],
-  "posted_at": "2026-12-23T14:40:01+00:00",
-  "survivors": 508,
+  "posted_at": "2026-12-29T14:40:52+00:00",
+  "survivors": null,
   "window": [
-    14,
     15,
-    16
+    16,
+    17
   ]
 }
