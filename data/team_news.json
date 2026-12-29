@@ -1,15 +1,6 @@
 {
-  "checked_at": "2026-12-29T09:35:46+00:00",
-  "pending": {
-    "497": {
-      "seen": 1,
-      "state": {
-        "chance": 0,
-        "news": "Knee injury - Expected back 3 Jan",
-        "status": "i"
-      }
-    }
-  },
+  "checked_at": "2026-12-29T11:12:42+00:00",
+  "pending": {},
   "players": {
     "1": {
       "chance": 100,
@@ -393,7 +384,7 @@
     },
     "497": {
       "chance": 0,
-      "news": "Unspecified injury - Expected back 3 Jan",
+      "news": "Knee injury - Expected back 3 Jan",
       "status": "i"
     },
     "499": {
