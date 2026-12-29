@@ -632,7 +632,7 @@
       "team": "CRY"
     },
     "212": {
-      "cost": 42,
+      "cost": 41,
       "name": "Hughes",
       "team": "CRY"
     },
@@ -797,7 +797,7 @@
       "team": "CRY"
     },
     "242": {
-      "cost": 55,
+      "cost": 54,
       "name": "George",
       "team": "EVE"
     },
@@ -1192,7 +1192,7 @@
       "team": "IPS"
     },
     "313": {
-      "cost": 52,
+      "cost": 51,
       "name": "Clarke",
       "team": "IPS"
     },
@@ -1267,7 +1267,7 @@
       "team": "LEE"
     },
     "327": {
-      "cost": 49,
+      "cost": 48,
       "name": "Bijol",
       "team": "LEE"
     },
@@ -2422,7 +2422,7 @@
       "team": "SUN"
     },
     "535": {
-      "cost": 48,
+      "cost": 47,
       "name": "Alderete",
       "team": "SUN"
     },
@@ -2607,7 +2607,7 @@
       "team": "CHE"
     },
     "569": {
-      "cost": 56,
+      "cost": 55,
       "name": "Gonzalo",
       "team": "FUL"
     },
@@ -2777,7 +2777,7 @@
       "team": "COV"
     },
     "6": {
-      "cost": 59,
+      "cost": 60,
       "name": "Saliba",
       "team": "ARS"
     },
@@ -2817,7 +2817,7 @@
       "team": "BHA"
     },
     "606": {
-      "cost": 40,
+      "cost": 39,
       "name": "Rowe",
       "team": "AVL"
     },
@@ -3392,7 +3392,7 @@
       "team": "BRE"
     },
     "88": {
-      "cost": 45,
+      "cost": 46,
       "name": "Kayode",
       "team": "BRE"
     },
@@ -3457,5 +3457,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-28T01:00:00+00:00"
+  "taken_at": "2026-12-29T01:00:00+00:00"
 }
