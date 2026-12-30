@@ -1,5 +1,5 @@
 {
-  "event": 17,
+  "event": 18,
   "players": {
     "1": {
       "cost": 62,
@@ -42,7 +42,7 @@
       "team": "BRE"
     },
     "106": {
-      "cost": 79,
+      "cost": 80,
       "name": "Thiago",
       "team": "BRE"
     },
@@ -92,7 +92,7 @@
       "team": "BHA"
     },
     "115": {
-      "cost": 58,
+      "cost": 59,
       "name": "De Cuyper",
       "team": "BHA"
     },
@@ -197,7 +197,7 @@
       "team": "BHA"
     },
     "134": {
-      "cost": 43,
+      "cost": 42,
       "name": "Oriola",
       "team": "BHA"
     },
@@ -282,7 +282,7 @@
       "team": "CHE"
     },
     "15": {
-      "cost": 68,
+      "cost": 69,
       "name": "Ødegaard",
       "team": "ARS"
     },
@@ -707,7 +707,7 @@
       "team": "CRY"
     },
     "226": {
-      "cost": 55,
+      "cost": 54,
       "name": "Pickford",
       "team": "EVE"
     },
@@ -832,7 +832,7 @@
       "team": "EVE"
     },
     "249": {
-      "cost": 57,
+      "cost": 56,
       "name": "Barry",
       "team": "EVE"
     },
@@ -882,7 +882,7 @@
       "team": "FUL"
     },
     "258": {
-      "cost": 45,
+      "cost": 44,
       "name": "Castagne",
       "team": "FUL"
     },
@@ -892,7 +892,7 @@
       "team": "IPS"
     },
     "26": {
-      "cost": 75,
+      "cost": 76,
       "name": "Havertz",
       "team": "ARS"
     },
@@ -937,7 +937,7 @@
       "team": "IPS"
     },
     "268": {
-      "cost": 51,
+      "cost": 50,
       "name": "King",
       "team": "FUL"
     },
@@ -1207,7 +1207,7 @@
       "team": "IPS"
     },
     "316": {
-      "cost": 53,
+      "cost": 52,
       "name": "Emersonn",
       "team": "IPS"
     },
@@ -1237,7 +1237,7 @@
       "team": "IPS"
     },
     "321": {
-      "cost": 43,
+      "cost": 42,
       "name": "Walle Egeli",
       "team": "IPS"
     },
@@ -1372,7 +1372,7 @@
       "team": "LEE"
     },
     "346": {
-      "cost": 65,
+      "cost": 66,
       "name": "Calvert-Lewin",
       "team": "LEE"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 81,
+      "cost": 80,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -1817,7 +1817,7 @@
       "team": "MUN"
     },
     "426": {
-      "cost": 117,
+      "cost": 118,
       "name": "B.Fernandes",
       "team": "MUN"
     },
@@ -1832,7 +1832,7 @@
       "team": "MUN"
     },
     "429": {
-      "cost": 68,
+      "cost": 69,
       "name": "Rashford",
       "team": "MUN"
     },
@@ -1932,7 +1932,7 @@
       "team": "NEW"
     },
     "447": {
-      "cost": 50,
+      "cost": 49,
       "name": "Botman",
       "team": "NEW"
     },
@@ -1942,7 +1942,7 @@
       "team": "NEW"
     },
     "449": {
-      "cost": 52,
+      "cost": 53,
       "name": "Hall",
       "team": "NEW"
     },
@@ -2252,7 +2252,7 @@
       "team": "TOT"
     },
     "504": {
-      "cost": 56,
+      "cost": 57,
       "name": "Vuskovic",
       "team": "BHA"
     },
@@ -2627,7 +2627,7 @@
       "team": "IPS"
     },
     "572": {
-      "cost": 47,
+      "cost": 48,
       "name": "Tzolakis",
       "team": "HUL"
     },
@@ -2802,7 +2802,7 @@
       "team": "IPS"
     },
     "603": {
-      "cost": 40,
+      "cost": 39,
       "name": "Lienou",
       "team": "LEE"
     },
@@ -3027,7 +3027,7 @@
       "team": "CRY"
     },
     "644": {
-      "cost": 49,
+      "cost": 48,
       "name": "Timber",
       "team": "CRY"
     },
@@ -3062,7 +3062,7 @@
       "team": "BOU"
     },
     "650": {
-      "cost": 43,
+      "cost": 42,
       "name": "Affengruber",
       "team": "FUL"
     },
@@ -3291,6 +3291,11 @@
       "name": "Benamar",
       "team": "CRY"
     },
+    "692": {
+      "cost": 40,
+      "name": "Robinson",
+      "team": "HUL"
+    },
     "7": {
       "cost": 52,
       "name": "Lewis-Skelly",
@@ -3342,7 +3347,7 @@
       "team": "BOU"
     },
     "79": {
-      "cost": 66,
+      "cost": 65,
       "name": "Evanilson",
       "team": "BOU"
     },
@@ -3457,5 +3462,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-29T01:00:00+00:00"
+  "taken_at": "2026-12-30T01:00:00+00:00"
 }
