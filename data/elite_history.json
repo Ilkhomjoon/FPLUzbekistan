@@ -3154,6 +3154,435 @@
       "scanned": 1000,
       "source": "live"
     },
+    "18": {
+      "at": "2026-12-31T15:00:03+00:00",
+      "cohort": 17,
+      "players": {
+        "1": {
+          "elite": 34.4,
+          "name": "Raya",
+          "owned": 42.7
+        },
+        "105": {
+          "elite": 1.0,
+          "name": "Anthony",
+          "owned": 0.7
+        },
+        "106": {
+          "elite": 43.7,
+          "name": "Thiago",
+          "owned": 13.3
+        },
+        "109": {
+          "elite": 50.2,
+          "name": "Verbruggen",
+          "owned": 29.2
+        },
+        "110": {
+          "elite": 1.0,
+          "name": "Rushworth",
+          "owned": 0.8
+        },
+        "111": {
+          "elite": 4.7,
+          "name": "Steele",
+          "owned": 3.0
+        },
+        "112": {
+          "elite": 40.0,
+          "name": "Van Hecke",
+          "owned": 18.9
+        },
+        "115": {
+          "elite": 90.4,
+          "name": "De Cuyper",
+          "owned": 56.9
+        },
+        "124": {
+          "elite": 78.7,
+          "name": "Groß",
+          "owned": 49.4
+        },
+        "127": {
+          "elite": 10.1,
+          "name": "Gomez",
+          "owned": 7.5
+        },
+        "15": {
+          "elite": 28.8,
+          "name": "Ødegaard",
+          "owned": 22.7
+        },
+        "154": {
+          "elite": 18.9,
+          "name": "Palmer",
+          "owned": 16.3
+        },
+        "156": {
+          "elite": 3.7,
+          "name": "Neto",
+          "owned": 5.6
+        },
+        "165": {
+          "elite": 36.9,
+          "name": "João Pedro",
+          "owned": 38.3
+        },
+        "166": {
+          "elite": 21.9,
+          "name": "N.Jackson",
+          "owned": 29.4
+        },
+        "173": {
+          "elite": 7.0,
+          "name": "Thomas",
+          "owned": 5.8
+        },
+        "175": {
+          "elite": 4.7,
+          "name": "van Ewijk",
+          "owned": 6.1
+        },
+        "183": {
+          "elite": 8.5,
+          "name": "Rudoni",
+          "owned": 3.2
+        },
+        "212": {
+          "elite": 2.9,
+          "name": "Hughes",
+          "owned": 4.8
+        },
+        "236": {
+          "elite": 1.8,
+          "name": "Dewsbury-Hall",
+          "owned": 5.2
+        },
+        "249": {
+          "elite": 9.8,
+          "name": "Barry",
+          "owned": 9.0
+        },
+        "250": {
+          "elite": 2.7,
+          "name": "Leno",
+          "owned": 3.6
+        },
+        "251": {
+          "elite": 1.1,
+          "name": "Lecomte",
+          "owned": 0.8
+        },
+        "259": {
+          "elite": 4.0,
+          "name": "Diop",
+          "owned": 8.0
+        },
+        "26": {
+          "elite": 2.0,
+          "name": "Havertz",
+          "owned": 9.1
+        },
+        "272": {
+          "elite": 3.1,
+          "name": "Kusi-Asare",
+          "owned": 3.6
+        },
+        "277": {
+          "elite": 5.4,
+          "name": "Egan",
+          "owned": 5.4
+        },
+        "279": {
+          "elite": 2.4,
+          "name": "Ajayi",
+          "owned": 12.6
+        },
+        "289": {
+          "elite": 1.0,
+          "name": "Crooks",
+          "owned": 0.6
+        },
+        "290": {
+          "elite": 2.4,
+          "name": "Slater",
+          "owned": 3.6
+        },
+        "301": {
+          "elite": 5.5,
+          "name": "Palmer",
+          "owned": 3.2
+        },
+        "302": {
+          "elite": 2.5,
+          "name": "Button",
+          "owned": 0.5
+        },
+        "304": {
+          "elite": 2.8,
+          "name": "O'Shea",
+          "owned": 2.2
+        },
+        "305": {
+          "elite": 1.1,
+          "name": "Davis",
+          "owned": 4.6
+        },
+        "31": {
+          "elite": 12.7,
+          "name": "Konsa",
+          "owned": 14.1
+        },
+        "330": {
+          "elite": 7.6,
+          "name": "Bogle",
+          "owned": 13.1
+        },
+        "332": {
+          "elite": 1.0,
+          "name": "Justin",
+          "owned": 3.6
+        },
+        "334": {
+          "elite": 78.5,
+          "name": "Muharemović",
+          "owned": 17.4
+        },
+        "346": {
+          "elite": 71.7,
+          "name": "Calvert-Lewin",
+          "owned": 32.1
+        },
+        "356": {
+          "elite": 1.3,
+          "name": "Virgil",
+          "owned": 10.5
+        },
+        "362": {
+          "elite": 35.8,
+          "name": "Jacquet",
+          "owned": 10.7
+        },
+        "366": {
+          "elite": 62.5,
+          "name": "Wirtz",
+          "owned": 36.9
+        },
+        "367": {
+          "elite": 1.3,
+          "name": "Gakpo",
+          "owned": 5.2
+        },
+        "368": {
+          "elite": 10.0,
+          "name": "Szoboszlai",
+          "owned": 17.1
+        },
+        "379": {
+          "elite": 2.9,
+          "name": "Isak",
+          "owned": 17.7
+        },
+        "385": {
+          "elite": 19.4,
+          "name": "Trafford",
+          "owned": 12.0
+        },
+        "391": {
+          "elite": 1.9,
+          "name": "Gvardiol",
+          "owned": 17.6
+        },
+        "4": {
+          "elite": 32.3,
+          "name": "Gabriel",
+          "owned": 31.5
+        },
+        "40": {
+          "elite": 66.5,
+          "name": "Rogers",
+          "owned": 44.5
+        },
+        "411": {
+          "elite": 98.8,
+          "name": "Haaland",
+          "owned": 79.0
+        },
+        "423": {
+          "elite": 1.1,
+          "name": "Shaw",
+          "owned": 2.8
+        },
+        "426": {
+          "elite": 34.1,
+          "name": "B.Fernandes",
+          "owned": 22.1
+        },
+        "427": {
+          "elite": 1.3,
+          "name": "Mbeumo",
+          "owned": 10.4
+        },
+        "429": {
+          "elite": 5.5,
+          "name": "Rashford",
+          "owned": 3.3
+        },
+        "449": {
+          "elite": 6.8,
+          "name": "Hall",
+          "owned": 18.4
+        },
+        "453": {
+          "elite": 51.0,
+          "name": "Barnes",
+          "owned": 30.1
+        },
+        "480": {
+          "elite": 26.9,
+          "name": "Gibbs-White",
+          "owned": 12.7
+        },
+        "496": {
+          "elite": 38.0,
+          "name": "Kinsky",
+          "owned": 16.1
+        },
+        "497": {
+          "elite": 14.3,
+          "name": "Dubravka",
+          "owned": 12.2
+        },
+        "504": {
+          "elite": 25.3,
+          "name": "Vuskovic",
+          "owned": 15.6
+        },
+        "52": {
+          "elite": 3.2,
+          "name": "Alysson",
+          "owned": 4.2
+        },
+        "53": {
+          "elite": 20.6,
+          "name": "Manzambi",
+          "owned": 12.7
+        },
+        "534": {
+          "elite": 3.0,
+          "name": "Hume",
+          "owned": 3.9
+        },
+        "539": {
+          "elite": 1.5,
+          "name": "O'Nien",
+          "owned": 3.5
+        },
+        "566": {
+          "elite": 59.3,
+          "name": "Silva",
+          "owned": 8.0
+        },
+        "57": {
+          "elite": 4.3,
+          "name": "Petrović",
+          "owned": 3.9
+        },
+        "572": {
+          "elite": 2.8,
+          "name": "Tzolakis",
+          "owned": 15.4
+        },
+        "58": {
+          "elite": 1.7,
+          "name": "Forster",
+          "owned": 2.8
+        },
+        "586": {
+          "elite": 1.3,
+          "name": "Mendy",
+          "owned": 4.1
+        },
+        "597": {
+          "elite": 1.5,
+          "name": "Suzuki",
+          "owned": 3.7
+        },
+        "598": {
+          "elite": 5.3,
+          "name": "Elvedi",
+          "owned": 1.8
+        },
+        "60": {
+          "elite": 22.3,
+          "name": "Hill",
+          "owned": 12.2
+        },
+        "613": {
+          "elite": 1.3,
+          "name": "Ahoka",
+          "owned": 0.5
+        },
+        "623": {
+          "elite": 4.9,
+          "name": "Bentley",
+          "owned": 0.8
+        },
+        "661": {
+          "elite": 1.0,
+          "name": "Balcombe",
+          "owned": 0.2
+        },
+        "68": {
+          "elite": 34.5,
+          "name": "Tavernier",
+          "owned": 24.7
+        },
+        "79": {
+          "elite": 7.1,
+          "name": "Evanilson",
+          "owned": 18.3
+        },
+        "8": {
+          "elite": 9.5,
+          "name": "Calafiori",
+          "owned": 32.4
+        },
+        "82": {
+          "elite": 3.3,
+          "name": "Kelleher",
+          "owned": 5.9
+        },
+        "85": {
+          "elite": 2.0,
+          "name": "Van den Berg",
+          "owned": 1.0
+        },
+        "86": {
+          "elite": 1.7,
+          "name": "Lewis-Potter",
+          "owned": 4.8
+        },
+        "87": {
+          "elite": 21.6,
+          "name": "Ajer",
+          "owned": 8.6
+        },
+        "88": {
+          "elite": 3.4,
+          "name": "Kayode",
+          "owned": 8.0
+        },
+        "95": {
+          "elite": 12.7,
+          "name": "O.Dango",
+          "owned": 5.9
+        }
+      },
+      "scanned": 1000,
+      "source": "live",
+      "survivors": 600
+    },
     "7": {
       "at": "2026-11-05T08:18:23+00:00",
       "cohort": 9,
@@ -4614,5 +5043,5 @@
       "source": "backfill"
     }
   },
-  "updated_at": "2026-12-29T14:40:50+00:00"
+  "updated_at": "2026-12-31T15:00:03+00:00"
 }
