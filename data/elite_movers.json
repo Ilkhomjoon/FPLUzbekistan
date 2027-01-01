@@ -1,19 +1,19 @@
 {
   "cohort": 17,
-  "event": 17,
-  "message_id": 4590,
+  "event": 18,
+  "message_id": 4636,
   "players": [
-    "João Pedro",
     "Thiago",
+    "João Pedro",
     "Rogers",
-    "Ødegaard",
-    "O.Dango"
+    "Ajer",
+    "Ødegaard"
   ],
-  "posted_at": "2026-12-29T14:40:52+00:00",
-  "survivors": null,
+  "posted_at": "2027-01-01T14:40:01+00:00",
+  "survivors": 600,
   "window": [
-    15,
     16,
-    17
+    17,
+    18
   ]
 }
