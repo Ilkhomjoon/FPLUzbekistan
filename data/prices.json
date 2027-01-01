@@ -427,7 +427,7 @@
       "team": "COV"
     },
     "176": {
-      "cost": 40,
+      "cost": 39,
       "name": "Dasilva",
       "team": "COV"
     },
@@ -902,7 +902,7 @@
       "team": "LEE"
     },
     "261": {
-      "cost": 54,
+      "cost": 53,
       "name": "Iwobi",
       "team": "FUL"
     },
@@ -942,7 +942,7 @@
       "team": "FUL"
     },
     "269": {
-      "cost": 43,
+      "cost": 42,
       "name": "Sessegnon",
       "team": "FUL"
     },
@@ -1147,7 +1147,7 @@
       "team": "IPS"
     },
     "305": {
-      "cost": 39,
+      "cost": 38,
       "name": "Davis",
       "team": "IPS"
     },
@@ -1172,7 +1172,7 @@
       "team": "IPS"
     },
     "31": {
-      "cost": 45,
+      "cost": 44,
       "name": "Konsa",
       "team": "ARS"
     },
@@ -1287,7 +1287,7 @@
       "team": "AVL"
     },
     "330": {
-      "cost": 49,
+      "cost": 50,
       "name": "Bogle",
       "team": "LEE"
     },
@@ -1307,7 +1307,7 @@
       "team": "LEE"
     },
     "334": {
-      "cost": 55,
+      "cost": 56,
       "name": "Muharemović",
       "team": "LEE"
     },
@@ -1427,7 +1427,7 @@
       "team": "LIV"
     },
     "356": {
-      "cost": 64,
+      "cost": 63,
       "name": "Virgil",
       "team": "LIV"
     },
@@ -1462,7 +1462,7 @@
       "team": "LIV"
     },
     "362": {
-      "cost": 53,
+      "cost": 54,
       "name": "Jacquet",
       "team": "LIV"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 80,
+      "cost": 81,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -1552,7 +1552,7 @@
       "team": "LIV"
     },
     "379": {
-      "cost": 91,
+      "cost": 90,
       "name": "Isak",
       "team": "LIV"
     },
@@ -1672,7 +1672,7 @@
       "team": "ARS"
     },
     "40": {
-      "cost": 81,
+      "cost": 82,
       "name": "Rogers",
       "team": "CHE"
     },
@@ -1827,7 +1827,7 @@
       "team": "MUN"
     },
     "428": {
-      "cost": 77,
+      "cost": 76,
       "name": "Cunha",
       "team": "MUN"
     },
@@ -2347,7 +2347,7 @@
       "team": "TOT"
     },
     "521": {
-      "cost": 65,
+      "cost": 64,
       "name": "Kulusevski",
       "team": "TOT"
     },
@@ -2742,7 +2742,7 @@
       "team": "IPS"
     },
     "593": {
-      "cost": 43,
+      "cost": 42,
       "name": "Dedić",
       "team": "NEW"
     },
@@ -2767,7 +2767,7 @@
       "team": "AVL"
     },
     "598": {
-      "cost": 45,
+      "cost": 46,
       "name": "Elvedi",
       "team": "LEE"
     },
@@ -2942,7 +2942,7 @@
       "team": "MCI"
     },
     "629": {
-      "cost": 40,
+      "cost": 39,
       "name": "Zetterer",
       "team": "LEE"
     },
@@ -2967,7 +2967,7 @@
       "team": "HUL"
     },
     "633": {
-      "cost": 45,
+      "cost": 44,
       "name": "Ahanor",
       "team": "CRY"
     },
@@ -3477,5 +3477,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2026-12-31T01:00:00+00:00"
+  "taken_at": "2027-01-01T01:00:00+00:00"
 }
