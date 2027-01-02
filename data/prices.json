@@ -1,5 +1,5 @@
 {
-  "event": 18,
+  "event": 19,
   "players": {
     "1": {
       "cost": 62,
@@ -167,7 +167,7 @@
       "team": "BHA"
     },
     "129": {
-      "cost": 52,
+      "cost": 51,
       "name": "Ayari",
       "team": "BHA"
     },
@@ -367,7 +367,7 @@
       "team": "CHE"
     },
     "165": {
-      "cost": 78,
+      "cost": 79,
       "name": "João Pedro",
       "team": "CHE"
     },
@@ -377,7 +377,7 @@
       "team": "AVL"
     },
     "167": {
-      "cost": 53,
+      "cost": 54,
       "name": "Delap",
       "team": "NFO"
     },
@@ -472,7 +472,7 @@
       "team": "COV"
     },
     "184": {
-      "cost": 47,
+      "cost": 46,
       "name": "Grimes",
       "team": "COV"
     },
@@ -572,7 +572,7 @@
       "team": "CHE"
     },
     "201": {
-      "cost": 52,
+      "cost": 51,
       "name": "Muñoz",
       "team": "NFO"
     },
@@ -762,12 +762,12 @@
       "team": "EVE"
     },
     "236": {
-      "cost": 66,
+      "cost": 65,
       "name": "Dewsbury-Hall",
       "team": "EVE"
     },
     "237": {
-      "cost": 56,
+      "cost": 55,
       "name": "Ndiaye",
       "team": "MCI"
     },
@@ -867,7 +867,7 @@
       "team": "FUL"
     },
     "255": {
-      "cost": 44,
+      "cost": 43,
       "name": "J.Cuenca",
       "team": "FUL"
     },
@@ -1037,7 +1037,7 @@
       "team": "HUL"
     },
     "286": {
-      "cost": 50,
+      "cost": 49,
       "name": "Belloumi",
       "team": "HUL"
     },
@@ -1482,7 +1482,7 @@
       "team": "LIV"
     },
     "366": {
-      "cost": 81,
+      "cost": 82,
       "name": "Wirtz",
       "team": "LIV"
     },
@@ -2782,7 +2782,7 @@
       "team": "ARS"
     },
     "60": {
-      "cost": 60,
+      "cost": 59,
       "name": "Hill",
       "team": "BOU"
     },
@@ -3037,7 +3037,7 @@
       "team": "HUL"
     },
     "646": {
-      "cost": 53,
+      "cost": 52,
       "name": "Fofana",
       "team": "SUN"
     },
@@ -3077,7 +3077,7 @@
       "team": "BHA"
     },
     "653": {
-      "cost": 44,
+      "cost": 43,
       "name": "Samba",
       "team": "MCI"
     },
@@ -3222,7 +3222,7 @@
       "team": "NFO"
     },
     "68": {
-      "cost": 66,
+      "cost": 65,
       "name": "Tavernier",
       "team": "BOU"
     },
@@ -3362,7 +3362,7 @@
       "team": "BOU"
     },
     "79": {
-      "cost": 65,
+      "cost": 64,
       "name": "Evanilson",
       "team": "BOU"
     },
@@ -3477,5 +3477,5 @@
       "team": "BRE"
     }
   },
-  "taken_at": "2027-01-01T01:00:00+00:00"
+  "taken_at": "2027-01-02T01:00:00+00:00"
 }
